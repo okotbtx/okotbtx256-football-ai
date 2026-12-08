@@ -1,0 +1,100 @@
+
+import csv
+import json
+import os
+import urllib.request
+import urllib.error
+from pathlib import Path
+
+BASE = "https://api.football-data.org/v4"
+TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN")
+
+DATA = Path("data")
+DATA.mkdir(exist_ok=True)
+
+PREFERRED = ["PL", "PD", "BL1", "SA", "FL1", "CL"]
+
+def get_api(path):
+    request = urllib.request.Request(
+        BASE + path,
+        headers={"X-Auth-Token": TOKEN}
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def save_csv(path, columns, rows):
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(rows)
+
+def main():
+    if not TOKEN:
+        raise RuntimeError("FOOTBALL_DATA_TOKEN secret is missing.")
+
+    available = get_api("/competitions/").get("competitions", [])
+    available_codes = {c.get("code") for c in available}
+
+    selected = [c for c in PREFERRED if c in available_codes]
+
+    if not selected:
+        raise RuntimeError("No preferred competitions are available.")
+
+    results = []
+    fixtures = []
+
+    for code in selected:
+        try:
+            data = get_api(f"/competitions/{code}/matches")
+
+            for match in data.get("matches", []):
+                home = match.get("homeTeam", {}).get("name")
+                away = match.get("awayTeam", {}).get("name")
+                status = match.get("status")
+                date = match.get("utcDate", "")[:10]
+
+                if not home or not away:
+                    continue
+
+                if status == "FINISHED":
+                    score = match.get("score", {}).get("fullTime", {})
+                    hg = score.get("home")
+                    ag = score.get("away")
+
+                    if hg is not None and ag is not None:
+                        results.append({
+                            "date": date,
+                            "home_team": home,
+                            "away_team": away,
+                            "home_goals": hg,
+                            "away_goals": ag
+                        })
+
+                elif status in ("SCHEDULED", "TIMED"):
+                    fixtures.append({
+                        "date": date,
+                        "home_team": home,
+                        "away_team": away
+                    })
+
+        except Exception as error:
+            print(f"{code}: could not download matches: {error}")
+
+    save_csv(
+        DATA / "results.csv",
+        ["date", "home_team", "away_team", "home_goals", "away_goals"],
+        results
+    )
+
+    save_csv(
+        DATA / "fixtures.csv",
+        ["date", "home_team", "away_team"],
+        fixtures
+    )
+
+    print("Competitions checked:", ", ".join(selected))
+    print("Completed matches:", len(results))
+    print("Upcoming matches:", len(fixtures))
+
+if __name__ == "__main__":
+    main()
