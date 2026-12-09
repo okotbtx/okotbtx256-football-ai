@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate-model:
@@ -31,3 +31,14 @@ jobs:
         run: python evaluate.py
       - name: Generate predictions
         run: python predict.py
+      - name: Save evaluation report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/evaluation.json; then
+            echo "Evaluation report is unchanged."
+          else
+            git add data/evaluation.json
+            git commit -m "Update model evaluation report"
+            git push
+          fi
