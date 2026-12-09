@@ -80,6 +80,15 @@ def main():
         except Exception as error:
             print(f"{code}: could not download matches: {error}")
 
+    # Do not destroy the last good dataset when the API is unavailable or
+    # returns no completed matches (for example, a token/plan problem).
+    if not results:
+        raise RuntimeError("No completed matches were returned; existing data files were left unchanged.")
+
+    # De-duplicate matches in case a competition appears more than once.
+    results = list({(r["date"], r["home_team"], r["away_team"]): r for r in results}.values())
+    fixtures = list({(r["date"], r["home_team"], r["away_team"]): r for r in fixtures}.values())
+
     save_csv(
         DATA / "results.csv",
         ["date", "home_team", "away_team", "home_goals", "away_goals"],
