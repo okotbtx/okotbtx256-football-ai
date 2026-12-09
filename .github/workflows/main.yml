@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '17 3 * * *'
 
+# Avoid two scheduled/manual runs trying to update data at the same time.
+concurrency:
+  group: okot-football-ai-data-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -15,6 +20,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -37,5 +44,28 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data/
-          git diff --cached --quiet || git commit -m "Update football data and model evaluation"
-          git push
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+            exit 0
+          fi
+          git commit -m "Update football data and model evaluation"
+
+          # Rebase on the newest main before pushing. Retry if another update
+          # reaches main between the fetch and push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "Could not safely rebase data changes onto main."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Updated data successfully saved to main."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying with the latest main."
+            sleep 2
+          done
+
+          echo "Could not push after 3 attempts."
+          exit 1
