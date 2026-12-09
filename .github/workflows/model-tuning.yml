@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - test/model-parameter-tuning
+      - test/weaker-recent-form
     paths:
       - "predict.py"
       - "evaluate.py"
