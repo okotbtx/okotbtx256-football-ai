@@ -48,6 +48,7 @@ def score_predictions(records):
 def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0):
     records = []
     baseline_records = []
+    no_form_records = []
     skipped = 0
     for match_date, row, hg, ag in target_rows:
         history = [item[1] for item in rows if item[0] < match_date]
@@ -85,11 +86,13 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
         # Append both models only after candidate eligibility is confirmed, so
         # the baseline and candidate are scored on exactly the same matches.
         baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
+        no_form_records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
         records.append((make_prediction(
             row, stats, avg_home, avg_away,
             recent_form=recent_form, form_strength=form_strength
         ), hg, ag))
-    return score_predictions(records), score_predictions(baseline_records), skipped
+    return (score_predictions(records), score_predictions(baseline_records),
+            score_predictions(no_form_records), skipped)
 
 
 def main():
@@ -137,7 +140,7 @@ def main():
     selected_prior = best["prior_matches"]
     selected_form_strength = best["recent_form_strength"]
 
-    tuned_test, baseline_test, test_skipped = evaluate_configuration(
+    tuned_test, baseline_test, no_form_test, test_skipped = evaluate_configuration(
         rows, test_rows, selected_half_life, selected_prior, selected_form_strength
     )
     if not tuned_test or not baseline_test:
@@ -169,17 +172,18 @@ def main():
         "final_test": {
             "matches_skipped_for_insufficient_history": test_skipped,
             "pooled_baseline": baseline_test,
+            "no_form_model_same_settings": no_form_test,
             "recent_form_model": tuned_test,
             "change_vs_baseline": {
-                "accuracy_percentage_points": round(tuned_test["accuracy_pct"] - baseline_test["accuracy_pct"], 2),
-                "1x2_brier": round(tuned_test["1x2_brier"] - baseline_test["1x2_brier"], 4),
-                "1x2_log_loss": round(tuned_test["1x2_log_loss"] - baseline_test["1x2_log_loss"], 4),
-                "over_2_5_brier": round(tuned_test["over_2_5_brier"] - baseline_test["over_2_5_brier"], 4),
-                "btts_yes_brier": round(tuned_test["btts_yes_brier"] - baseline_test["btts_yes_brier"], 4),
+                "accuracy_percentage_points": round(tuned_test["accuracy_pct"] - no_form_test["accuracy_pct"], 2),
+                "1x2_brier": round(tuned_test["1x2_brier"] - no_form_test["1x2_brier"], 4),
+                "1x2_log_loss": round(tuned_test["1x2_log_loss"] - no_form_test["1x2_log_loss"], 4),
+                "over_2_5_brier": round(tuned_test["over_2_5_brier"] - no_form_test["over_2_5_brier"], 4),
+                "btts_yes_brier": round(tuned_test["btts_yes_brier"] - no_form_test["btts_yes_brier"], 4),
             },
         },
         "interpretation": (
-            "Positive accuracy change is better; negative Brier/log-loss changes are better. "
+            "Changes compare recent form with the same selected model settings without form; positive accuracy and negative Brier/log-loss changes are better. "
             "The final test was not used to choose settings. Results are still limited by "
             "the size and coverage of the historical dataset and do not guarantee future accuracy."
         ),
