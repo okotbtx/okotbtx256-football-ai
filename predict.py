@@ -1,9 +1,4 @@
-"""Generate football probabilities using a recency-weighted, venue-aware Poisson model.
-
-Input: data/results.csv and data/fixtures.csv
-Output: data/predictions.json
-No third-party dependencies are required.
-"""
+"""Generate football probabilities using competition-aware Poisson statistics."""
 import csv
 import json
 import math
@@ -43,13 +38,16 @@ def poisson_probability(mean, goals):
 
 
 def weighted_rate(total, weight, prior_rate, prior_weight=PRIOR_MATCHES):
-    """Bayesian-style shrinkage prevents extreme rates from tiny samples."""
+    """Shrink small samples toward the competition scoring baseline."""
     return (total + prior_rate * prior_weight) / (weight + prior_weight)
 
 
-def build_team_stats(results, today):
-    # Venue-specific weighted totals. Each match contributes only to the
-    # corresponding home/away split, with exponential recency weighting.
+def build_team_stats(results, today, competition=None):
+    """Build venue-specific team rates and scoring baselines.
+
+    If competition is supplied, only that competition contributes. Legacy
+    datasets without competition labels remain supported by the global call.
+    """
     league = {"home_goals": 0.0, "away_goals": 0.0, "weight": 0.0}
     teams = defaultdict(lambda: {
         "home_scored": 0.0, "home_conceded": 0.0, "home_weight": 0.0,
@@ -59,12 +57,15 @@ def build_team_stats(results, today):
 
     valid = []
     for row in results:
+        if competition and (row.get("competition") or "").strip() != competition:
+            continue
         match_date = parse_date(row.get("date"))
         try:
             hg, ag = int(row["home_goals"]), int(row["away_goals"])
         except (KeyError, TypeError, ValueError):
             continue
-        home, away = (row.get("home_team") or "").strip(), (row.get("away_team") or "").strip()
+        home = (row.get("home_team") or "").strip()
+        away = (row.get("away_team") or "").strip()
         if not match_date or not home or not away or hg < 0 or ag < 0:
             continue
         if match_date > today:
@@ -92,7 +93,6 @@ def build_team_stats(results, today):
         a["away_weight"] += weight
         a["played"] += 1
 
-    # Shrink venue rates toward league scoring rates to reduce overfitting.
     stats = {}
     for name, s in teams.items():
         hw, aw = s["home_weight"], s["away_weight"]
@@ -111,14 +111,12 @@ def make_prediction(match, stats, avg_home, avg_away):
     hs, aws = stats[home], stats[away]
     home_xg = avg_home * hs["home_attack"] * aws["away_defence"]
     away_xg = avg_away * aws["away_attack"] * hs["home_defence"]
-    # Keep pathological estimates bounded while preserving meaningful differences.
     home_xg = min(4.5, max(0.15, home_xg))
     away_xg = min(4.5, max(0.15, away_xg))
 
     hp = [poisson_probability(home_xg, g) for g in range(MAX_GOALS + 1)]
     ap = [poisson_probability(away_xg, g) for g in range(MAX_GOALS + 1)]
     matrix = [[x * y for y in ap] for x in hp]
-    # Normalize the finite score grid so every market sums to 100%.
     mass = sum(map(sum, matrix))
     matrix = [[v / mass for v in row] for row in matrix]
 
@@ -140,32 +138,59 @@ def make_prediction(match, stats, avg_home, avg_away):
     scorelines.sort(reverse=True)
 
     return {
-        "date": match.get("date", ""), "home_team": home, "away_team": away,
-        "home_win": round(home_win * 100, 2), "draw": round(draw * 100, 2),
+        "date": match.get("date", ""),
+        "competition": match.get("competition", ""),
+        "home_team": home, "away_team": away,
+        "home_win": round(home_win * 100, 2),
+        "draw": round(draw * 100, 2),
         "away_win": round(away_win * 100, 2),
-        "over_2_5": round(over * 100, 2), "under_2_5": round((1 - over) * 100, 2),
-        "btts_yes": round(btts * 100, 2), "btts_no": round((1 - btts) * 100, 2),
+        "over_2_5": round(over * 100, 2),
+        "under_2_5": round((1 - over) * 100, 2),
+        "btts_yes": round(btts * 100, 2),
+        "btts_no": round((1 - btts) * 100, 2),
         "home_xg": round(home_xg, 2), "away_xg": round(away_xg, 2),
         "most_likely_score": f"{scorelines[0][1]}-{scorelines[0][2]}",
-        "model": "Recency-weighted venue Poisson",
+        "model": "Competition-aware recency-weighted venue Poisson",
     }
 
 
 def predict():
     results, fixtures = read_csv(RESULTS), read_csv(FIXTURES)
     today = datetime.now(timezone.utc).date()
-    stats, used_results, avg_home, avg_away = build_team_stats(results, today)
-    predictions, skipped = [], 0
+    global_stats, used_results, global_home, global_away = build_team_stats(results, today)
+    competition_cache = {}
+    predictions, skipped, global_fallbacks = [], 0, 0
+
     for match in fixtures:
-        home, away = (match.get("home_team") or "").strip(), (match.get("away_team") or "").strip()
+        home = (match.get("home_team") or "").strip()
+        away = (match.get("away_team") or "").strip()
         fixture_date = parse_date(match.get("date"))
         if not home or not away or not fixture_date or fixture_date < today:
             skipped += 1
             continue
-        if home not in stats or away not in stats:
-            skipped += 1
-            continue
-        if stats[home]["played"] < MIN_TEAM_MATCHES or stats[away]["played"] < MIN_TEAM_MATCHES:
+
+        competition = (match.get("competition") or "").strip()
+        if competition:
+            if competition not in competition_cache:
+                competition_cache[competition] = build_team_stats(
+                    results, today, competition=competition
+                )
+            comp_stats, _, comp_home, comp_away = competition_cache[competition]
+        else:
+            comp_stats, comp_home, comp_away = {}, 0.0, 0.0
+
+        # Prefer competition-specific rates only when both clubs have enough
+        # history there. Otherwise use the global fallback rather than mixing
+        # incompatible competition baselines within one prediction.
+        if (home in comp_stats and away in comp_stats
+                and min(comp_stats[home]["played"], comp_stats[away]["played"]) >= MIN_TEAM_MATCHES):
+            stats, avg_home, avg_away = comp_stats, comp_home, comp_away
+        else:
+            stats, avg_home, avg_away = global_stats, global_home, global_away
+            global_fallbacks += 1
+
+        if (home not in stats or away not in stats
+                or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
         predictions.append(make_prediction(match, stats, avg_home, avg_away))
@@ -173,15 +198,23 @@ def predict():
     DATA.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "Recency-weighted venue-specific Poisson with Bayesian shrinkage",
+        "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage",
         "training_matches": used_results,
         "fixtures_considered": len(fixtures),
         "fixtures_skipped": skipped,
-        "settings": {"half_life_days": HALF_LIFE_DAYS, "prior_matches": PRIOR_MATCHES},
+        "global_fallback_predictions": global_fallbacks,
+        "settings": {
+            "half_life_days": HALF_LIFE_DAYS,
+            "prior_matches": PRIOR_MATCHES,
+            "minimum_team_matches": MIN_TEAM_MATCHES,
+        },
         "predictions": predictions,
     }
     OUTPUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Generated {len(predictions)} predictions; skipped {skipped}; trained on {used_results} results.")
+    print(
+        f"Generated {len(predictions)} predictions; skipped {skipped}; "
+        f"trained on {used_results} results; global fallbacks {global_fallbacks}."
+    )
     return payload
 
 
