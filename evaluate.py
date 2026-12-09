@@ -148,16 +148,16 @@ def main():
                             rows, validation_rows, half_life, prior, form_strength, home_edge_strength,
                             elo_strength, elo_snapshots
                         )
-                    if metrics:
-                        validation_results.append({
-                            "half_life_days": half_life,
-                            "prior_matches": prior,
-                            "recent_form_strength": form_strength,
-                            "home_advantage_strength": home_edge_strength,
-                            "elo_strength": elo_strength,
-                            "validation": metrics,
-                            "skipped": skipped,
-                        })
+                        if metrics:
+                            validation_results.append({
+                                "half_life_days": half_life,
+                                "prior_matches": prior,
+                                "recent_form_strength": form_strength,
+                                "home_advantage_strength": home_edge_strength,
+                                "elo_strength": elo_strength,
+                                "validation": metrics,
+                                "skipped": skipped,
+                            })
     if not validation_results:
         raise SystemExit("No validation matches had enough prior team history.")
 
