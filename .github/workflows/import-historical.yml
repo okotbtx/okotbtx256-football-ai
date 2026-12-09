@@ -1,0 +1,40 @@
+name: Import historical results
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: okot-football-ai-data-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  import-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download historical match results
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python import_historical.py
+
+      - name: Save historical dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/historical_results.csv
+          git commit -m "Import historical football results"
+          git push origin HEAD:main
