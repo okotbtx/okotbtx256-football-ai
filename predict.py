@@ -12,7 +12,7 @@ RESULTS = DATA / "results.csv"
 FIXTURES = DATA / "fixtures.csv"
 OUTPUT = DATA / "predictions.json"
 HALF_LIFE_DAYS = 240.0
-PRIOR_MATCHES = 5.0
+PRIOR_MATCHES = 10.0
 MIN_TEAM_MATCHES = 3
 MAX_GOALS = 10
 
@@ -285,6 +285,23 @@ def predict():
     competition_cache = {}
     predictions, skipped, global_fallbacks = [], 0, 0
 
+    # Keep live predictions aligned with the settings selected by evaluation.
+    evaluation_path = DATA / "evaluation.json"
+    selected_settings = {}
+    if evaluation_path.exists():
+        try:
+            selected_settings = json.loads(evaluation_path.read_text(encoding="utf-8")).get(
+                "selected_settings", {}
+            )
+        except (OSError, json.JSONDecodeError):
+            selected_settings = {}
+    elo_strength = float(selected_settings.get("elo_strength", 0.25))
+    fixture_dates = [
+        parsed for row in fixtures
+        if (parsed := parse_date(row.get("date"))) is not None and parsed >= today
+    ]
+    elo_snapshots = build_elo_snapshots(results, fixture_dates)
+
     for match in fixtures:
         home = (match.get("home_team") or "").strip()
         away = (match.get("away_team") or "").strip()
@@ -319,12 +336,20 @@ def predict():
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        predictions.append(make_prediction(match, stats, avg_home, avg_away, recent_form=recent_form, form_strength=0.1))
+        elo_ratings = elo_snapshots.get(fixture_date, {})
+        predictions.append(make_prediction(
+            match, stats, avg_home, avg_away,
+            recent_form=recent_form,
+            form_strength=float(selected_settings.get("recent_form_strength", 0.1)),
+            home_advantage_strength=float(selected_settings.get("home_advantage_strength", 0.0)),
+            elo_ratings=elo_ratings,
+            elo_strength=elo_strength,
+        ))
 
     DATA.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage",
+        "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage and Elo",
         "training_matches": used_results,
         "fixtures_considered": len(fixtures),
         "fixtures_skipped": skipped,
@@ -334,7 +359,10 @@ def predict():
             "prior_matches": PRIOR_MATCHES,
             "minimum_team_matches": MIN_TEAM_MATCHES,
             "recent_form_matches": 5,
-            "recent_form_strength": 0.1,
+            "recent_form_strength": float(selected_settings.get("recent_form_strength", 0.1)),
+            "home_advantage_strength": float(selected_settings.get("home_advantage_strength", 0.0)),
+            "elo_strength": elo_strength,
+            "elo_method": "Elo ratings start at 1500, K=20; only matches on earlier calendar dates are used.",
         },
         "predictions": predictions,
     }
