@@ -1,27 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827"><meta name="description" content="Daily football match probabilities and predictions."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>Okot Football AI</title>
-  <style>
-    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:18px;font-family:system-ui,Arial,sans-serif;background:#101827;color:#f8fafc;max-width:1000px;margin:auto}
-    header{text-align:center;padding:22px 0}h1{color:#38d98a;margin-bottom:6px}.muted,.meta{color:#9ca3af}.toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin:14px 0}.toolbar input{background:#1e293b;color:white;border:1px solid #475569;border-radius:8px;padding:11px;min-width:220px}
-    .card{background:#1e293b;padding:17px;margin:13px 0;border-radius:12px;border:1px solid #334155}.match-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.teams{font-size:18px;font-weight:700}.date{color:#9ca3af;font-size:13px}.markets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.market{background:#0f172a;padding:10px;border-radius:8px}.market b{display:block;color:#38d98a;font-size:19px;margin-top:4px}.meta{font-size:12px;margin-top:12px}.error{color:#fca5a5}.empty{text-align:center;padding:24px;color:#cbd5e1}footer{text-align:center;color:#9ca3af;margin:30px 0;font-size:13px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<meta name="description" content="Okot Football AI — football match probabilities and predictions.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Okot Football AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07131f;--panel:#0e2030;--panel2:#12283a;--line:#20394c;--muted:#91a7b8;--text:#eff7fb;--green:#4be0a0;--cyan:#69c9ef;--amber:#f5c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#123b42 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,100% - 32px);margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0 14px;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#164e45,#0c2936);display:grid;place-items:center;font-size:23px;border:1px solid #286052}.brand h1{font-size:19px;letter-spacing:-.4px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.live{border:1px solid #245b49;background:#102d29;color:#8df0bd;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:700;letter-spacing:.6px}
+.hero{padding:30px 0 20px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero h2{font-size:clamp(27px,5vw,42px);letter-spacing:-1.5px;line-height:1.1;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat{background:linear-gradient(145deg,#112b3b,#0c1d2b);border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}.stat strong{display:block;font-size:25px;letter-spacing:-.7px;margin-top:5px}.stat small{color:#7f9aab;font-size:11px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:27px 0 14px}.tabs{display:flex;gap:6px;background:#0b1c29;border:1px solid var(--line);padding:5px;border-radius:12px}.tab{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}.tab.active{background:#1c493e;color:#a5f4ce;font-weight:700}.tools{display:flex;gap:8px;flex:1;justify-content:flex-end}.tools input,.tools select{min-width:0;background:#0d2030;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;outline:none}.tools input{width:min(250px,100%)}.tools input:focus,.tools select:focus{border-color:#3a9d79}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px}.section-head h3{font-size:15px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.match{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;transition:border-color .18s,transform .18s}.match:hover{border-color:#376c65;transform:translateY(-1px)}.match-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px}.league{color:#a8c7d7;font-weight:700;letter-spacing:.5px}.date{white-space:nowrap}.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:18px 0 16px}.team{font-size:15px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}.team:last-child{text-align:right}.versus{font-size:10px;color:#7892a4;font-weight:800}.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.market{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:9px 8px;min-width:0}.market label{display:block;color:#8ea5b5;font-size:10px;white-space:nowrap}.market b{display:block;font-size:18px;margin-top:2px;letter-spacing:-.4px}.market.primary b{color:var(--green)}.market.secondary b{color:var(--cyan)}.match-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #1b3446;color:#8ea5b5;font-size:11px}.match-foot strong{color:#d9e8ef;font-weight:650}.empty,.error{grid-column:1/-1;text-align:center;padding:35px 18px;color:var(--muted);background:var(--panel);border:1px dashed #2b4558;border-radius:15px}
+footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer strong{color:#a9c2d0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:24px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.tools{width:100%;justify-content:stretch}.tools input{flex:1;width:auto}.tools select{max-width:125px}.toolbar{margin-top:22px}.topbar{padding-top:16px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tab{padding:8px 10px}.match{padding:13px}.team{font-size:14px}}
+</style>
 </head>
 <body>
-<header><h1>⚽ Okot Football AI</h1><p class="muted">Daily football probability dashboard</p></header>
-<div class="toolbar"><div id="status" class="muted">Loading predictions…</div><input id="search" type="search" placeholder="Search teams or date" aria-label="Search predictions"></div>
-<main id="matches" aria-live="polite"></main>
-<footer>Okot Football AI · Probabilities are statistical estimates, not guarantees. Bet responsibly.</footer>
+<div class="wrap">
+<header class="topbar">
+ <div class="brand"><div class="logo">⚽</div><div><h1>Okot Football AI</h1><p>Match intelligence · probability dashboard</p></div></div>
+ <div class="live">● MODEL ACTIVE</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Football, backed by data</div>
+ <h2>Know the numbers<br>before kick-off.</h2>
+ <p>Explore match probabilities, goal markets and expected scores from the Okot Football AI model.</p>
+</section>
+<section class="stats" aria-label="Prediction summary">
+ <div class="stat"><span>Fixtures available</span><strong id="totalStat">—</strong><small>In the current forecast</small></div>
+ <div class="stat"><span>Training matches</span><strong id="trainingStat">—</strong><small>Historical results used</small></div>
+ <div class="stat"><span>Last refreshed</span><strong id="updatedStat" style="font-size:17px">—</strong><small id="modelStat">Model information loading</small></div>
+</section>
+<div class="toolbar">
+ <div class="tabs" role="tablist" aria-label="Fixture filter">
+  <button class="tab active" data-filter="all" type="button">All matches</button>
+  <button class="tab" data-filter="today" type="button">Today</button>
+  <button class="tab" data-filter="upcoming" type="button">Upcoming</button>
+ </div>
+ <div class="tools"><input id="search" type="search" placeholder="Search a team…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
+</div>
+<div class="section-head"><h3 id="listTitle">Available predictions</h3><span id="countLabel">Loading…</span></div>
+<main id="matches" class="grid" aria-live="polite"><div class="empty">Loading match predictions…</div></main>
+<footer><strong>Okot Football AI</strong> · Probabilities are statistical estimates, not guarantees. Please use responsibly.</footer>
+</div>
 <script>
-const statusEl=document.getElementById('status'),matchesEl=document.getElementById('matches'),searchEl=document.getElementById('search');let all=[];
-const pct=v=>Number.isFinite(Number(v))?`${Number(v).toFixed(1)}%`:'—';
-function localDateKey(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
-function sortPredictionsByDate(predictions){const today=localDateKey();return [...predictions].sort((a,b)=>{const da=a.date||'',db=b.date||'';const groupA=da===today?0:da>today?1:2;const groupB=db===today?0:db>today?1:2;if(groupA!==groupB)return groupA-groupB;if(groupA===2)return db.localeCompare(da);return da.localeCompare(db);});}
-function render(){const q=searchEl.value.trim().toLowerCase();const rows=all.filter(m=>`${m.home_team} ${m.away_team} ${m.date}`.toLowerCase().includes(q));matchesEl.innerHTML='';if(!rows.length){matchesEl.innerHTML='<div class="card empty">No matching predictions found.</div>';return;}for(const m of rows){const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='match-head';const teams=document.createElement('div');teams.className='teams';teams.textContent=`${m.home_team} vs ${m.away_team}`;const date=document.createElement('div');date.className='date';date.textContent=m.date||'Date unavailable';head.append(teams,date);card.append(head);const markets=document.createElement('div');markets.className='markets';[['Home win',m.home_win],['Draw',m.draw],['Away win',m.away_win],['Over 2.5',m.over_2_5],['Under 2.5',m.under_2_5],['BTTS Yes',m.btts_yes],['BTTS No',m.btts_no]].forEach(([label,value])=>{const box=document.createElement('div');box.className='market';const name=document.createElement('span');name.textContent=label;const val=document.createElement('b');val.textContent=pct(value);box.append(name,val);markets.append(box)});card.append(markets);const meta=document.createElement('div');meta.className='meta';meta.textContent=`Expected goals: ${m.home_xg??'—'} – ${m.away_xg??'—'} · Most likely score: ${m.most_likely_score??'—'}`;card.append(meta);matchesEl.append(card)}}
-searchEl.addEventListener('input',render);
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.error('App offline setup failed:',err)));}
-fetch('./data/predictions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json()}).then(data=>{all=sortPredictionsByDate(Array.isArray(data.predictions)?data.predictions:[]);statusEl.textContent=`${all.length} predictions · Updated ${data.generated_at?new Date(data.generated_at).toLocaleString():'time unavailable'} · ${data.model||'Model unavailable'}`;render()}).catch(e=>{statusEl.className='error';statusEl.textContent='Could not load predictions.';matchesEl.innerHTML='<div class="card error">Check that data/predictions.json exists and the site is served from the repository root.</div>';console.error(e)});
+const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
+let all=[],filter='all',generatedAt=null;
+const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
+const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=dateKey(new Date());
+const fmtDate=s=>{if(!s)return 'Date unavailable';const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}).format(d)};
+function render(){
+ const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
+ let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
+ if(filter==='today')rows=rows.filter(m=>m.date===today);
+ if(filter==='upcoming')rows=rows.filter(m=>m.date>=today);
+ rows.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ $('listTitle').textContent=filter==='today'?'Today’s matches':filter==='upcoming'?'Upcoming matches':'Available predictions';
+ $('countLabel').textContent=rows.length+' matches';
+ matchesEl.innerHTML='';
+ if(!rows.length){matchesEl.innerHTML='<div class="empty">No matches found. Try another filter or search.</div>';return;}
+ for(const m of rows){
+  const card=document.createElement('article');card.className='match';
+  const top=document.createElement('div');top.className='match-top';
+  const leagueName=document.createElement('span');leagueName.className='league';leagueName.textContent=m.competition||'FOOTBALL';
+  const date=document.createElement('span');date.className='date';date.textContent=fmtDate(m.date);top.append(leagueName,date);
+  const teams=document.createElement('div');teams.className='teams';
+  const home=document.createElement('div');home.className='team';home.textContent=m.home_team||'Home';
+  const vs=document.createElement('span');vs.className='versus';vs.textContent='VS';
+  const away=document.createElement('div');away.className='team';away.textContent=m.away_team||'Away';
+  teams.append(home,vs,away);
+  const markets=document.createElement('div');markets.className='markets';
+  [['Home',m.home_win,'primary'],['Draw',m.draw,''],['Away',m.away_win,''],['Over 2.5',m.over_2_5,'secondary'],['Under 2.5',m.under_2_5,''],['BTTS Yes',m.btts_yes,'secondary']].forEach(([label,value,style])=>{
+   const box=document.createElement('div');box.className='market '+style;
+   const name=document.createElement('label');name.textContent=label;
+   const val=document.createElement('b');val.textContent=pct(value);
+   box.append(name,val);markets.append(box);
+  });
+  const foot=document.createElement('div');foot.className='match-foot';
+  const xg=document.createElement('span');xg.textContent='Expected goals  ';
+  const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
+  const score=document.createElement('span');score.textContent='Likely score  ';
+  const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
+  foot.append(xg,score);card.append(top,teams,markets,foot);matchesEl.append(card);
+ }
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
+searchEl.addEventListener('input',render);competitionEl.addEventListener('change',render);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+fetch('./data/predictions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{
+ all=Array.isArray(data.predictions)?data.predictions:[];
+ $('totalStat').textContent=all.length.toLocaleString();
+ $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
+ $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
+ $('modelStat').textContent=data.model||'Prediction model';
+ [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
+ render();
+}).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 </script>
 </body></html>
