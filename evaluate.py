@@ -13,7 +13,7 @@ from datetime import timedelta
 
 from predict import (
     DATA, RESULTS, HALF_LIFE_DAYS, PRIOR_MATCHES, MIN_TEAM_MATCHES,
-    read_csv, parse_date, build_team_stats, build_recent_form, make_prediction,
+    read_csv, load_results, parse_date, build_team_stats, build_recent_form, make_prediction,
 )
 
 EPSILON = 1e-12
@@ -114,7 +114,7 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
 
 def main():
     rows = []
-    for row in read_csv(RESULTS):
+    for row in load_results():
         match_date = parse_date(row.get("date"))
         try:
             hg, ag = int(row["home_goals"]), int(row["away_goals"])
