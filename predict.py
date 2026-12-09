@@ -11,7 +11,7 @@ DATA = ROOT / "data"
 RESULTS = DATA / "results.csv"
 FIXTURES = DATA / "fixtures.csv"
 OUTPUT = DATA / "predictions.json"
-HALF_LIFE_DAYS = 120.0
+HALF_LIFE_DAYS = 240.0
 PRIOR_MATCHES = 5.0
 MIN_TEAM_MATCHES = 3
 MAX_GOALS = 10
@@ -280,7 +280,7 @@ def predict():
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        predictions.append(make_prediction(match, stats, avg_home, avg_away, recent_form=recent_form, form_strength=0.2))
+        predictions.append(make_prediction(match, stats, avg_home, avg_away, recent_form=recent_form, form_strength=0.1))
 
     DATA.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -295,7 +295,7 @@ def predict():
             "prior_matches": PRIOR_MATCHES,
             "minimum_team_matches": MIN_TEAM_MATCHES,
             "recent_form_matches": 5,
-            "recent_form_strength": 0.2,
+            "recent_form_strength": 0.1,
         },
         "predictions": predictions,
     }
