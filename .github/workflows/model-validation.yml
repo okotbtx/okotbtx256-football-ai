@@ -16,6 +16,12 @@ on:
     - cron: '15 0 * * *'
   workflow_dispatch:
 
+# Share the same lock as the daily data updater so both workflows cannot
+# calculate from one revision and push over the other's data changes.
+concurrency:
+  group: okot-football-ai-data-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -25,6 +31,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -43,8 +51,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet -- data/evaluation.json data/predictions.json data/prediction_history.csv; then
             echo "Reports and prediction history are unchanged."
-          else
-            git add data/evaluation.json data/predictions.json data/prediction_history.csv
-            git commit -m "Update model reports and prospective prediction history"
-            git push
+            exit 0
           fi
+
+          git add data/evaluation.json data/predictions.json data/prediction_history.csv
+          git commit -m "Update model reports and prospective prediction history"
+
+          # Integrate any newer main commit without overwriting its changes.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "Could not safely rebase generated reports onto main."
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "Model reports and prediction history saved successfully."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying with the latest main."
+            sleep 2
+          done
+
+          echo "Could not push model reports after 3 attempts."
+          exit 1
