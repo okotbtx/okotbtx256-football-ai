@@ -12,12 +12,13 @@ from datetime import timedelta
 
 from predict import (
     DATA, RESULTS, HALF_LIFE_DAYS, PRIOR_MATCHES, MIN_TEAM_MATCHES,
-    read_csv, parse_date, build_team_stats, make_prediction,
+    read_csv, parse_date, build_team_stats, build_recent_form, make_prediction,
 )
 
 EPSILON = 1e-12
 HALF_LIFE_GRID = (60.0, 120.0, 240.0)
 PRIOR_GRID = (2.0, 5.0, 10.0)
+FORM_STRENGTH_GRID = (0.1, 0.2, 0.3)
 
 
 def score_predictions(records):
@@ -44,7 +45,7 @@ def score_predictions(records):
     }
 
 
-def evaluate_configuration(rows, target_rows, half_life, prior):
+def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0):
     records = []
     baseline_records = []
     skipped = 0
@@ -70,11 +71,13 @@ def evaluate_configuration(rows, target_rows, half_life, prior):
         if (home in comp and away in comp
                 and min(comp[home]["played"], comp[away]["played"]) >= MIN_TEAM_MATCHES):
             stats, avg_home, avg_away = comp, comp_home, comp_away
+            recent_form = build_recent_form(history, match_date, competition=competition)
         else:
-            # Apply the same candidate settings to the pooled fallback too.
+            # Apply the same candidate settings and global form fallback.
             stats, _, avg_home, avg_away = build_team_stats(
                 history, cutoff, half_life_days=half_life, prior_matches=prior
             )
+            recent_form = build_recent_form(history, match_date)
         if (home not in stats or away not in stats
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
@@ -82,7 +85,10 @@ def evaluate_configuration(rows, target_rows, half_life, prior):
         # Append both models only after candidate eligibility is confirmed, so
         # the baseline and candidate are scored on exactly the same matches.
         baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
-        records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
+        records.append((make_prediction(
+            row, stats, avg_home, avg_away,
+            recent_form=recent_form, form_strength=form_strength
+        ), hg, ag))
     return score_predictions(records), score_predictions(baseline_records), skipped
 
 
@@ -109,14 +115,18 @@ def main():
     validation_results = []
     for half_life in HALF_LIFE_GRID:
         for prior in PRIOR_GRID:
-            metrics, _, skipped = evaluate_configuration(rows, validation_rows, half_life, prior)
-            if metrics:
-                validation_results.append({
-                    "half_life_days": half_life,
-                    "prior_matches": prior,
-                    "validation": metrics,
-                    "skipped": skipped,
-                })
+            for form_strength in FORM_STRENGTH_GRID:
+                metrics, _, skipped = evaluate_configuration(
+                    rows, validation_rows, half_life, prior, form_strength
+                )
+                if metrics:
+                    validation_results.append({
+                        "half_life_days": half_life,
+                        "prior_matches": prior,
+                        "recent_form_strength": form_strength,
+                        "validation": metrics,
+                        "skipped": skipped,
+                    })
     if not validation_results:
         raise SystemExit("No validation matches had enough prior team history.")
 
@@ -125,9 +135,10 @@ def main():
                                                   x["validation"]["1x2_log_loss"]))
     selected_half_life = best["half_life_days"]
     selected_prior = best["prior_matches"]
+    selected_form_strength = best["recent_form_strength"]
 
     tuned_test, baseline_test, test_skipped = evaluate_configuration(
-        rows, test_rows, selected_half_life, selected_prior
+        rows, test_rows, selected_half_life, selected_prior, selected_form_strength
     )
     if not tuned_test or not baseline_test:
         raise SystemExit("No final-test matches had enough prior team history.")
@@ -151,12 +162,14 @@ def main():
         "selected_settings": {
             "half_life_days": selected_half_life,
             "prior_matches": selected_prior,
-            "selection_rule": "Lowest validation 1X2 Brier; log loss breaks ties.",
+            "recent_form_matches": 5,
+            "recent_form_strength": selected_form_strength,
+            "selection_rule": "Lowest validation 1X2 Brier; log loss breaks ties across the parameter and form-strength grid.",
         },
         "final_test": {
             "matches_skipped_for_insufficient_history": test_skipped,
             "pooled_baseline": baseline_test,
-            "selected_model": tuned_test,
+            "recent_form_model": tuned_test,
             "change_vs_baseline": {
                 "accuracy_percentage_points": round(tuned_test["accuracy_pct"] - baseline_test["accuracy_pct"], 2),
                 "1x2_brier": round(tuned_test["1x2_brier"] - baseline_test["1x2_brier"], 4),
