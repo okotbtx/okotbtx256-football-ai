@@ -1,4 +1,4 @@
-"""Record first-seen predictions and attach final scores when results arrive."""
+""""Record first-seen predictions and attach final scores when results arrive."""
 import csv
 from datetime import datetime, timezone
 from pathlib import Path
@@ -6,7 +6,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 PREDICTIONS = DATA / "predictions.json"
-RESULTS = DATA / "results.csv"
 HISTORY = DATA / "prediction_history.csv"
 FIELDS = [
     "prediction_recorded_at", "date", "competition", "home_team", "away_team",
@@ -36,17 +35,20 @@ def main():
     now = datetime.now(timezone.utc)
     recorded_at = now.isoformat()
 
-    # Attach scores to predictions already stored; never use a result to create
-    # a prediction retrospectively.
-    results = read_rows(RESULTS)
-    result_by_key = {key(row): row for row in results}
+    # Merge both result sources; current results take precedence.
+    result_by_key = {}
+    for filename in ("historical_results.csv", "results.csv"):
+        for result in read_rows(DATA / filename):
+            if result.get("home_goals") not in (None, "") and result.get("away_goals") not in (None, ""):
+                result_by_key[key(result)] = result
+
+    # Attach scores only to previously recorded predictions.
     for record in existing:
         result = result_by_key.get(key(record))
-        if result and result.get("home_goals") not in (None, "") and result.get("away_goals") not in (None, ""):
-            if not record.get("actual_home_goals"):
-                record["actual_home_goals"] = result["home_goals"]
-                record["actual_away_goals"] = result["away_goals"]
-                record["result_recorded_at"] = recorded_at
+        if result and not record.get("actual_home_goals"):
+            record["actual_home_goals"] = result["home_goals"]
+            record["actual_away_goals"] = result["away_goals"]
+            record["result_recorded_at"] = recorded_at
 
     added = 0
     for prediction in payload.get("predictions", []):
@@ -54,7 +56,7 @@ def main():
         # later UTC calendar day, so the first recorded estimate is pre-match.
         try:
             fixture_date = datetime.strptime(prediction.get("date", ""), "%Y-%m-%d").date()
-        except ValueError:
+        except (TypeError, ValueError):
             continue
         if fixture_date <= now.date():
             continue
@@ -63,7 +65,6 @@ def main():
             continue
         record = {
             "prediction_recorded_at": recorded_at,
-            **{field: prediction.get(field, "") for field in FIELDS if field in prediction},
             "date": prediction.get("date", ""),
             "competition": prediction.get("competition", ""),
             "home_team": prediction.get("home_team", ""),
