@@ -119,7 +119,7 @@ def main():
     for half_life in HALF_LIFE_GRID:
         for prior in PRIOR_GRID:
             for form_strength in FORM_STRENGTH_GRID:
-                metrics, _, skipped = evaluate_configuration(
+                metrics, _, _, skipped = evaluate_configuration(
                     rows, validation_rows, half_life, prior, form_strength
                 )
                 if metrics:
