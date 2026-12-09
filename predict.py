@@ -144,11 +144,17 @@ def build_recent_form(results, today, competition=None, last_n=5, prior_matches=
     return form
 
 
-def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0):
+def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0, home_advantage_ratio=1.0, home_advantage_strength=0.0):
     home, away = match["home_team"], match["away_team"]
     hs, aws = stats[home], stats[away]
     home_xg = avg_home * hs["home_attack"] * aws["away_defence"]
     away_xg = avg_away * aws["away_attack"] * hs["home_defence"]
+    # Apply only the competition-specific home-edge difference versus the pooled baseline.
+    # The base model already includes home advantage in its home/away scoring averages.
+    if home_advantage_strength > 0 and home_advantage_ratio > 0:
+        edge = min(1.5, max(0.67, home_advantage_ratio))
+        home_xg *= edge ** (0.5 * home_advantage_strength)
+        away_xg *= edge ** (-0.5 * home_advantage_strength)
     if recent_form and form_strength > 0:
         hf = recent_form.get(home, {"attack": 1.0, "defence": 1.0})
         af = recent_form.get(away, {"attack": 1.0, "defence": 1.0})
