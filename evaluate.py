@@ -79,7 +79,10 @@ def evaluate_configuration(rows, target_rows, half_life, prior):
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        # Append both models only after candidate eligibility is confirmed, so\n        # the baseline and candidate are scored on exactly the same matches.\n        baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))\n        records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
+        # Append both models only after candidate eligibility is confirmed, so
+        # the baseline and candidate are scored on exactly the same matches.
+        baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
+        records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
     return score_predictions(records), score_predictions(baseline_records), skipped
 
 
