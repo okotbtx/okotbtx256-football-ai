@@ -1,0 +1,28 @@
+name: Model Parameter Tuning Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - test/model-parameter-tuning
+    paths:
+      - "predict.py"
+      - "evaluate.py"
+      - "data/results.csv"
+      - ".github/workflows/model-tuning.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out testing branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run parameter tuning evaluation
+        run: python evaluate.py
