@@ -13,7 +13,7 @@ from datetime import timedelta
 
 from predict import (
     DATA, RESULTS, HALF_LIFE_DAYS, PRIOR_MATCHES, MIN_TEAM_MATCHES,
-    read_csv, load_results, parse_date, build_team_stats, build_recent_form, make_prediction,
+    read_csv, load_results, parse_date, build_team_stats, build_recent_form, build_elo_snapshots, make_prediction,
 )
 
 EPSILON = 1e-12
@@ -21,6 +21,7 @@ HALF_LIFE_GRID = (60.0, 120.0, 240.0)
 PRIOR_GRID = (2.0, 5.0, 10.0)
 FORM_STRENGTH_GRID = (0.1, 0.2, 0.3)
 HOME_ADVANTAGE_STRENGTH_GRID = (0.0, 0.25, 0.5, 1.0)
+ELO_STRENGTH_GRID = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 
 def score_predictions(records):
@@ -47,7 +48,7 @@ def score_predictions(records):
     }
 
 
-def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0, home_advantage_strength=0.0):
+def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0, home_advantage_strength=0.0, elo_strength=0.0, elo_snapshots=None):
     records = []
     baseline_records = []
     no_form_records = []
@@ -92,20 +93,24 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
         # Append both models only after candidate eligibility is confirmed, so
         # the baseline and candidate are scored on exactly the same matches.
         baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
+        pre_match_elo = (elo_snapshots or {}).get(match_date, {})
         no_form_records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
         same_form_no_home_edge_records.append((make_prediction(
             row, stats, avg_home, avg_away,
-            recent_form=recent_form, form_strength=form_strength
+            recent_form=recent_form, form_strength=form_strength,
+            elo_ratings=pre_match_elo, elo_strength=elo_strength
         ), hg, ag))
         home_edge_records.append((make_prediction(
             row, stats, avg_home, avg_away,
             recent_form=recent_form, form_strength=form_strength,
             home_advantage_ratio=home_edge_ratio,
-            home_advantage_strength=home_advantage_strength
+            home_advantage_strength=home_advantage_strength,
+            elo_ratings=pre_match_elo, elo_strength=elo_strength
         ), hg, ag))
         records.append((make_prediction(
             row, stats, avg_home, avg_away,
-            recent_form=recent_form, form_strength=form_strength
+            recent_form=recent_form, form_strength=form_strength,
+            elo_ratings=pre_match_elo, elo_strength=elo_strength
         ), hg, ag))
     return (score_predictions(records), score_predictions(baseline_records),
             score_predictions(no_form_records), score_predictions(same_form_no_home_edge_records),
@@ -123,6 +128,7 @@ def main():
         if match_date and hg >= 0 and ag >= 0 and row.get("home_team") and row.get("away_team"):
             rows.append((match_date, row, hg, ag))
     rows.sort(key=lambda item: item[0])
+    elo_snapshots = build_elo_snapshots([item[1] for item in rows], [item[0] for item in rows])
     if len(rows) < 80:
         raise SystemExit("Need at least 80 valid historical matches for tuning and a final test.")
 
@@ -137,15 +143,18 @@ def main():
         for prior in PRIOR_GRID:
             for form_strength in FORM_STRENGTH_GRID:
                 for home_edge_strength in HOME_ADVANTAGE_STRENGTH_GRID:
-                    metrics, _, _, _, _, skipped, _ = evaluate_configuration(
-                        rows, validation_rows, half_life, prior, form_strength, home_edge_strength
-                    )
+                    for elo_strength in ELO_STRENGTH_GRID:
+                        metrics, _, _, _, _, skipped, _ = evaluate_configuration(
+                            rows, validation_rows, half_life, prior, form_strength, home_edge_strength,
+                            elo_strength, elo_snapshots
+                        )
                     if metrics:
                         validation_results.append({
                             "half_life_days": half_life,
                             "prior_matches": prior,
                             "recent_form_strength": form_strength,
                             "home_advantage_strength": home_edge_strength,
+                            "elo_strength": elo_strength,
                             "validation": metrics,
                             "skipped": skipped,
                         })
@@ -159,14 +168,15 @@ def main():
     selected_prior = best["prior_matches"]
     selected_form_strength = best["recent_form_strength"]
     selected_home_edge_strength = best["home_advantage_strength"]
+    selected_elo_strength = best["elo_strength"]
 
     tuned_test, baseline_test, no_form_test, same_form_no_edge_test, home_edge_test, test_skipped, test_records = evaluate_configuration(
         rows, test_rows, selected_half_life, selected_prior, selected_form_strength,
-        selected_home_edge_strength
+        selected_home_edge_strength, selected_elo_strength, elo_snapshots
     )
     val_result = evaluate_configuration(
         rows, validation_rows, selected_half_life, selected_prior, selected_form_strength,
-        selected_home_edge_strength
+        selected_home_edge_strength, selected_elo_strength, elo_snapshots
     )
     validation_records = val_result[6]
 
@@ -235,6 +245,7 @@ def main():
             "prior_matches": list(PRIOR_GRID),
             "minimum_team_matches": MIN_TEAM_MATCHES,
             "home_advantage_strength": list(HOME_ADVANTAGE_STRENGTH_GRID),
+            "elo_strength": list(ELO_STRENGTH_GRID),
         },
         "validation_results": validation_results,
         "selected_settings": {
@@ -243,6 +254,8 @@ def main():
             "recent_form_matches": 5,
             "recent_form_strength": selected_form_strength,
             "home_advantage_strength": selected_home_edge_strength,
+            "elo_strength": selected_elo_strength,
+            "elo_method": "Elo ratings start at 1500, K=20; only matches on earlier calendar dates are used.",
             "selection_rule": "Lowest validation 1X2 Brier; log loss breaks ties across all tested settings.",
         },
         "calibration": {
