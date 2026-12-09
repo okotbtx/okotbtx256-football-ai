@@ -52,6 +52,34 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 <footer><strong>Okot Football AI</strong> · Probabilities are statistical estimates, not guarantees. Please use responsibly.</footer>
 </div>
 <script>
+(function(){
+  function report(message){
+    var target=document.getElementById('matches');
+    if(!target)return;
+    target.innerHTML='';
+    var box=document.createElement('div');
+    box.className='error';
+    box.textContent=message;
+    target.appendChild(box);
+    var count=document.getElementById('countLabel');
+    if(count)count.textContent='Diagnostic';
+  }
+  window.addEventListener('error',function(event){
+    report('Dashboard JavaScript error: '+(event.message||'Script failed to start')+(event.lineno?' (line '+event.lineno+')':''));
+  });
+  window.addEventListener('unhandledrejection',function(event){
+    var reason=event.reason;
+    report('Dashboard loading error: '+(reason&&reason.message?reason.message:String(reason||'Unknown error')));
+  });
+  window.setTimeout(function(){
+    var target=document.getElementById('matches');
+    if(target&&target.textContent.indexOf('Loading match predictions')!==-1){
+      report('Dashboard JavaScript did not finish loading the matches. Please send a screenshot of this message.');
+    }
+  },10000);
+})();
+</script>
+<script>
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
