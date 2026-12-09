@@ -178,7 +178,41 @@ def build_recent_form(results, today, competition=None, last_n=5, prior_matches=
     return form
 
 
-def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0, home_advantage_ratio=1.0, home_advantage_strength=0.0):
+
+def build_elo_snapshots(rows, target_dates, initial_rating=1500.0, k_factor=20.0):
+    """Return pre-match Elo ratings for target dates, using strictly earlier dates."""
+    grouped = defaultdict(list)
+    for row in rows:
+        match_date = parse_date(row.get("date"))
+        try:
+            hg, ag = int(row["home_goals"]), int(row["away_goals"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        home = (row.get("home_team") or "").strip()
+        away = (row.get("away_team") or "").strip()
+        if match_date and home and away and hg >= 0 and ag >= 0:
+            grouped[match_date].append((home, away, hg, ag))
+    ratings = defaultdict(lambda: initial_rating)
+    snapshots = {}
+    wanted = set(target_dates)
+    for match_date in sorted(grouped):
+        if match_date in wanted:
+            snapshots[match_date] = dict(ratings)
+        # All matches on a date are processed only after that date's snapshot.
+        for home, away, hg, ag in sorted(grouped[match_date]):
+            home_rating, away_rating = ratings[home], ratings[away]
+            expected_home = 1.0 / (1.0 + 10.0 ** ((away_rating - home_rating) / 400.0))
+            actual_home = 1.0 if hg > ag else (0.5 if hg == ag else 0.0)
+            change = k_factor * (actual_home - expected_home)
+            ratings[home] += change
+            ratings[away] -= change
+    for match_date in wanted:
+        snapshots.setdefault(match_date, dict(ratings) if not grouped else {})
+    return snapshots
+
+
+
+def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0, home_advantage_ratio=1.0, home_advantage_strength=0.0, elo_ratings=None, elo_strength=0.0):
     home, away = match["home_team"], match["away_team"]
     hs, aws = stats[home], stats[away]
     home_xg = avg_home * hs["home_attack"] * aws["away_defence"]
@@ -196,6 +230,11 @@ def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_str
         away_factor = min(1.3, max(0.7, af["attack"] * hf["defence"]))
         home_xg *= 1.0 + form_strength * (home_factor - 1.0)
         away_xg *= 1.0 + form_strength * (away_factor - 1.0)
+    if elo_ratings is not None and elo_strength > 0:
+        rating_gap = elo_ratings.get(home, 1500.0) - elo_ratings.get(away, 1500.0)
+        elo_factor = math.exp(max(-0.35, min(0.35, rating_gap / 400.0 * elo_strength)))
+        home_xg *= elo_factor
+        away_xg /= elo_factor
     home_xg = min(4.5, max(0.15, home_xg))
     away_xg = min(4.5, max(0.15, away_xg))
 
@@ -235,7 +274,7 @@ def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_str
         "btts_no": round((1 - btts) * 100, 2),
         "home_xg": round(home_xg, 2), "away_xg": round(away_xg, 2),
         "most_likely_score": f"{scorelines[0][1]}-{scorelines[0][2]}",
-        "model": "Competition-aware recency-weighted venue Poisson",
+        "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
     }
 
 
