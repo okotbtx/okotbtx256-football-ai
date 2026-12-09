@@ -126,18 +126,27 @@ function render(){
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
 searchEl.addEventListener('input',render);competitionEl.addEventListener('change',render);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-Promise.all([
- fetch('./data/prediction_history.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(err=>{console.warn('Played-match history unavailable:',err);return '';}),
- fetch('./data/predictions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
-]).then(([csv,data])=>{
- played=csv?csvRows(csv).filter(m=>m.actual_home_goals!==''&&m.actual_away_goals!==''):[];
- all=Array.isArray(data.predictions)?data.predictions:[];
- $('totalStat').textContent=all.length.toLocaleString();
- $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
- $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
- $('modelStat').textContent=data.model||'Prediction model';
- [...new Set([...all.map(m=>m.competition),...played.map(m=>m.competition)].filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
- render();
-}).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
+// Load the essential predictions first; optional played history must never block fixtures.
+fetch('./data/predictions.json',{cache:'no-store'})
+ .then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
+ .then(data=>{
+  all=Array.isArray(data.predictions)?data.predictions:[];
+  $('totalStat').textContent=all.length.toLocaleString();
+  $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
+  $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
+  $('modelStat').textContent=data.model||'Prediction model';
+  [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
+  render();
+ })
+ .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
+fetch('./data/prediction_history.csv',{cache:'no-store'})
+ .then(r=>r.ok?r.text():'')
+ .then(csv=>{
+  played=csv?csvRows(csv).filter(m=>m.actual_home_goals!==''&&m.actual_away_goals!==''):[];
+  const known=new Set([...competitionEl.options].map(o=>o.value));
+  [...new Set(played.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{if(!known.has(code)){const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)}});
+  if(filter==='played')render();
+ })
+ .catch(err=>console.warn('Played-match history unavailable:',err));
 </script>
 </body></html>
