@@ -60,8 +60,6 @@ def evaluate_configuration(rows, target_rows, half_life, prior):
                 or min(pooled[home]["played"], pooled[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
-
         competition = (row.get("competition") or "").strip()
         comp, _, comp_home, comp_away = ({}, 0, 0.0, 0.0)
         if competition:
@@ -81,7 +79,7 @@ def evaluate_configuration(rows, target_rows, half_life, prior):
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
+        # Append both models only after candidate eligibility is confirmed, so\n        # the baseline and candidate are scored on exactly the same matches.\n        baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))\n        records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
     return score_predictions(records), score_predictions(baseline_records), skipped
 
 
