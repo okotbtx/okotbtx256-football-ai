@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:55:15.729844+00:00",
+  "generated_at": "2026-12-09T23:57:04.100879+00:00",
   "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage and Elo",
   "training_matches": 6511,
   "fixtures_considered": 1140,

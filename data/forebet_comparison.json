@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-09T23:57:04.247716+00:00",
+  "matched_completed_matches": 0,
+  "okot": {
+    "accuracy": null,
+    "brier": null
+  },
+  "forebet": {
+    "accuracy": null,
+    "brier": null
+  },
+  "method": "Same completed fixtures; 1X2 accuracy and multiclass Brier score. Forebet probabilities are manually entered."
+}
