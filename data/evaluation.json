@@ -1,12 +1,34 @@
 {
-  "method": "Chronological 80/20 holdout; only matches before each test date used",
+  "method": "Expanding chronological holdout (last 20% of matches); strictly earlier dates only; both models scored on identical matches",
+  "historical_matches": 755,
   "holdout_matches_available": 151,
-  "matches_evaluated": 151,
+  "matches_skipped_for_insufficient_history": 0,
   "competition_specific_predictions": 151,
   "global_fallback_predictions": 0,
-  "one_x2_accuracy_pct": 49.01,
-  "one_x2_brier_score": 0.6399,
-  "over_2_5_brier_score": 0.2408,
-  "btts_yes_brier_score": 0.2418,
-  "interpretation": "Lower Brier scores are better; accuracy alone does not measure probability quality."
+  "baseline": {
+    "name": "Pooled all-competition recency-weighted venue Poisson",
+    "matches": 151,
+    "accuracy_pct": 49.01,
+    "1x2_brier": 0.6259,
+    "1x2_log_loss": 1.0437,
+    "over_2_5_brier": 0.2365,
+    "btts_yes_brier": 0.2408
+  },
+  "competition_aware": {
+    "name": "Competition-aware recency-weighted venue Poisson with pooled fallback",
+    "matches": 151,
+    "accuracy_pct": 49.01,
+    "1x2_brier": 0.6399,
+    "1x2_log_loss": 1.062,
+    "over_2_5_brier": 0.2408,
+    "btts_yes_brier": 0.2418
+  },
+  "change_vs_baseline": {
+    "accuracy_percentage_points": 0.0,
+    "1x2_brier": 0.014,
+    "1x2_log_loss": 0.0183,
+    "over_2_5_brier": 0.0043,
+    "btts_yes_brier": 0.001
+  },
+  "interpretation": "Positive accuracy change is better. Negative Brier/log-loss changes are better. A zero change means the competition-aware model made no difference on this sample. This is a single holdout comparison, not proof of future performance."
 }
