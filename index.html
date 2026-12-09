@@ -43,6 +43,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
   <button class="tab active" data-filter="all" type="button">All matches</button>
   <button class="tab" data-filter="today" type="button">Today</button>
   <button class="tab" data-filter="upcoming" type="button">Upcoming</button>
+  <button class="tab" data-filter="played" type="button">Played</button>
  </div>
  <div class="tools"><input id="search" type="search" placeholder="Search a team…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
 </div>
@@ -52,12 +53,42 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 </div>
 <script>
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
-let all=[],filter='all',generatedAt=null;
+let all=[],played=[],filter='all',generatedAt=null;
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=dateKey(new Date());
 const fmtDate=s=>{if(!s)return 'Date unavailable';const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}).format(d)};
+function csvRows(text){
+ const lines=text.trim().split(/\r?\n/);if(lines.length<2)return [];
+ const split=line=>{const out=[];let value='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&quoted){value+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===','&&!quoted){out.push(value);value='';}else value+=c;}out.push(value);return out;};
+ const headers=split(lines[0]);return lines.slice(1).filter(Boolean).map(line=>{const values=split(line),row={};headers.forEach((h,i)=>row[h]=values[i]??'');return row;});
+}
+function renderPlayed(){
+ const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
+ const rows=played.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
+ rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('listTitle').textContent='Played matches · prediction results';$('countLabel').textContent=rows.length+' completed predictions';matchesEl.innerHTML='';
+ if(!rows.length){matchesEl.innerHTML='<div class="empty">No completed tracked predictions yet. Results will appear here after the matches finish and the tracker updates.</div>';return;}
+ for(const m of rows){
+  const hg=Number(m.actual_home_goals),ag=Number(m.actual_away_goals);
+  const actual=hg>ag?'Home win':hg<ag?'Away win':'Draw';
+  const probs=[['Home win',Number(m.home_win)],['Draw',Number(m.draw)],['Away win',Number(m.away_win)]].sort((a,b)=>b[1]-a[1]);
+  const predicted=probs[0][0],correct=predicted===actual;
+  const card=document.createElement('article');card.className='match';
+  const top=document.createElement('div');top.className='match-top';
+  const leagueName=document.createElement('span');leagueName.className='league';leagueName.textContent=m.competition||'FOOTBALL';
+  const date=document.createElement('span');date.className='date';date.textContent=fmtDate(m.date);top.append(leagueName,date);
+  const teams=document.createElement('div');teams.className='teams';
+  const home=document.createElement('div');home.className='team';home.textContent=m.home_team;
+  const score=document.createElement('strong');score.className='versus';score.style.fontSize='17px';score.style.color='#eff7fb';score.textContent=hg+' – '+ag;
+  const away=document.createElement('div');away.className='team';away.textContent=m.away_team;teams.append(home,score,away);
+  const markets=document.createElement('div');markets.className='markets';
+  [['Predicted',predicted],['Actual result',actual],['Outcome',correct?'CORRECT':'MISSED']].forEach(([label,value],i)=>{const box=document.createElement('div');box.className='market '+(i===2?(correct?'primary':'':'secondary'));const name=document.createElement('label');name.textContent=label;const val=document.createElement('b');val.style.fontSize=i===2?'14px':'15px';val.textContent=value;if(i===2&&!correct)val.style.color='var(--amber)';box.append(name,val);markets.append(box);});
+  const foot=document.createElement('div');foot.className='match-foot';const confidence=document.createElement('span');confidence.textContent='Prediction confidence ';const strong=document.createElement('strong');strong.textContent=probs[0][1].toFixed(1)+'%';confidence.append(strong);const goals=document.createElement('span');goals.textContent='Goals ';const goalsVal=document.createElement('strong');goalsVal.textContent=String(hg+ag);goals.append(goalsVal);foot.append(confidence,goals);card.append(top,teams,markets,foot);matchesEl.append(card);
+ }
+}
 function render(){
+ if(filter==='played'){renderPlayed();return;}
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
  let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
  if(filter==='today')rows=rows.filter(m=>m.date===today);
@@ -95,13 +126,13 @@ function render(){
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
 searchEl.addEventListener('input',render);competitionEl.addEventListener('change',render);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-fetch('./data/predictions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{
+fetch('./data/prediction_history.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('History HTTP '+r.status);return r.text()}).then(csv=>{played=csvRows(csv).filter(m=>m.actual_home_goals!==''&&m.actual_away_goals!=='');return fetch('./data/predictions.json',{cache:'no-store'})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{
  all=Array.isArray(data.predictions)?data.predictions:[];
  $('totalStat').textContent=all.length.toLocaleString();
  $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
  $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
  $('modelStat').textContent=data.model||'Prediction model';
- [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
+ [...new Set([...all.map(m=>m.competition),...played.map(m=>m.competition)].filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
  render();
 }).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 </script>
