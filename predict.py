@@ -42,7 +42,7 @@ def weighted_rate(total, weight, prior_rate, prior_weight=PRIOR_MATCHES):
     return (total + prior_rate * prior_weight) / (weight + prior_weight)
 
 
-def build_team_stats(results, today, competition=None):
+def build_team_stats(results, today, competition=None, half_life_days=HALF_LIFE_DAYS, prior_matches=PRIOR_MATCHES):
     """Build venue-specific team rates and scoring baselines.
 
     If competition is supplied, only that competition contributes. Legacy
@@ -71,7 +71,7 @@ def build_team_stats(results, today, competition=None):
         if match_date > today:
             continue
         age = max(0, (today - match_date).days)
-        weight = 0.5 ** (age / HALF_LIFE_DAYS)
+        weight = 0.5 ** (age / half_life_days)
         valid.append((home, away, hg, ag, weight))
         league["home_goals"] += hg * weight
         league["away_goals"] += ag * weight
@@ -98,10 +98,10 @@ def build_team_stats(results, today, competition=None):
         hw, aw = s["home_weight"], s["away_weight"]
         stats[name] = {
             "played": s["played"],
-            "home_attack": weighted_rate(s["home_scored"], hw, avg_home) / avg_home,
-            "home_defence": weighted_rate(s["home_conceded"], hw, avg_away) / avg_away,
-            "away_attack": weighted_rate(s["away_scored"], aw, avg_away) / avg_away,
-            "away_defence": weighted_rate(s["away_conceded"], aw, avg_home) / avg_home,
+            "home_attack": weighted_rate(s["home_scored"], hw, avg_home, prior_matches) / avg_home,
+            "home_defence": weighted_rate(s["home_conceded"], hw, avg_away, prior_matches) / avg_away,
+            "away_attack": weighted_rate(s["away_scored"], aw, avg_away, prior_matches) / avg_away,
+            "away_defence": weighted_rate(s["away_conceded"], aw, avg_home, prior_matches) / avg_home,
         }
     return stats, len(valid), avg_home, avg_away
 
