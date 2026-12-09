@@ -8738,11 +8738,11 @@
     "matches_skipped_for_insufficient_history": 24,
     "pooled_baseline": {
       "matches": 628,
-      "accuracy_pct": 52.23,
-      "1x2_brier": 0.5868,
-      "1x2_log_loss": 0.9867,
-      "over_2_5_brier": 0.2408,
-      "btts_yes_brier": 0.2446
+      "accuracy_pct": 51.91,
+      "1x2_brier": 0.591,
+      "1x2_log_loss": 0.9925,
+      "over_2_5_brier": 0.2388,
+      "btts_yes_brier": 0.2428
     },
     "no_form_model_same_settings": {
       "matches": 628,
@@ -8800,11 +8800,11 @@
       "btts_yes_brier": -0.0003
     },
     "change_vs_baseline": {
-      "accuracy_percentage_points": 0.8,
-      "1x2_brier": -0.007,
-      "1x2_log_loss": -0.0095,
-      "over_2_5_brier": -0.0037,
-      "btts_yes_brier": -0.0008
+      "accuracy_percentage_points": 1.12,
+      "1x2_brier": -0.0112,
+      "1x2_log_loss": -0.0153,
+      "over_2_5_brier": -0.0017,
+      "btts_yes_brier": 0.001
     },
     "home_advantage_change_vs_same_model_without_it": {
       "accuracy_percentage_points": 0.0,
