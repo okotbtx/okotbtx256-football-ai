@@ -19,7 +19,7 @@ from predict import (
 EPSILON = 1e-12
 HALF_LIFE_GRID = (60.0, 120.0, 240.0)
 PRIOR_GRID = (2.0, 5.0, 10.0)
-FORM_STRENGTH_GRID = (0.1, 0.2, 0.3)
+FORM_STRENGTH_GRID = (0.1, 0.2)  # Test weaker recent-form adjustments only
 HOME_ADVANTAGE_STRENGTH_GRID = (0.0, 0.25, 0.5, 1.0)
 
 
