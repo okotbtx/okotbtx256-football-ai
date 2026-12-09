@@ -1,10 +1,12 @@
 {
   "method": "Chronological 80/20 holdout; only matches before each test date used",
-  "holdout_matches_available": 150,
-  "matches_evaluated": 150,
-  "one_x2_accuracy_pct": 48.67,
-  "one_x2_brier_score": 0.6204,
-  "over_2_5_brier_score": 0.2394,
-  "btts_yes_brier_score": 0.2455,
+  "holdout_matches_available": 151,
+  "matches_evaluated": 151,
+  "competition_specific_predictions": 151,
+  "global_fallback_predictions": 0,
+  "one_x2_accuracy_pct": 49.01,
+  "one_x2_brier_score": 0.6399,
+  "over_2_5_brier_score": 0.2408,
+  "btts_yes_brier_score": 0.2418,
   "interpretation": "Lower Brier scores are better; accuracy alone does not measure probability quality."
 }
