@@ -106,11 +106,56 @@ def build_team_stats(results, today, competition=None, half_life_days=HALF_LIFE_
     return stats, len(valid), avg_home, avg_away
 
 
-def make_prediction(match, stats, avg_home, avg_away):
+
+def build_recent_form(results, today, competition=None, last_n=5, prior_matches=3.0):
+    """Return smoothed recent scoring/conceding multipliers from prior matches only."""
+    matches = []
+    for row in results:
+        if competition and (row.get("competition") or "").strip() != competition:
+            continue
+        match_date = parse_date(row.get("date"))
+        try:
+            hg, ag = int(row["home_goals"]), int(row["away_goals"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        home, away = (row.get("home_team") or "").strip(), (row.get("away_team") or "").strip()
+        if match_date and match_date < today and home and away and hg >= 0 and ag >= 0:
+            matches.append((match_date, home, away, hg, ag))
+    if not matches:
+        return {}
+    total_goals = sum(hg + ag for _, _, _, hg, ag in matches)
+    league_rate = total_goals / (2 * len(matches))
+    team_matches = defaultdict(list)
+    for match_date, home, away, hg, ag in matches:
+        team_matches[home].append((match_date, hg, ag))
+        team_matches[away].append((match_date, ag, hg))
+    form = {}
+    for name, games in team_matches.items():
+        recent = sorted(games, key=lambda x: x[0], reverse=True)[:last_n]
+        n = len(recent)
+        scored = sum(x[1] for x in recent)
+        conceded = sum(x[2] for x in recent)
+        avg_scored = (scored + league_rate * prior_matches) / (n + prior_matches)
+        avg_conceded = (conceded + league_rate * prior_matches) / (n + prior_matches)
+        form[name] = {
+            "attack": avg_scored / max(0.1, league_rate),
+            "defence": avg_conceded / max(0.1, league_rate),
+        }
+    return form
+
+
+def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0):
     home, away = match["home_team"], match["away_team"]
     hs, aws = stats[home], stats[away]
     home_xg = avg_home * hs["home_attack"] * aws["away_defence"]
     away_xg = avg_away * aws["away_attack"] * hs["home_defence"]
+    if recent_form and form_strength > 0:
+        hf = recent_form.get(home, {"attack": 1.0, "defence": 1.0})
+        af = recent_form.get(away, {"attack": 1.0, "defence": 1.0})
+        home_factor = min(1.3, max(0.7, hf["attack"] * af["defence"]))
+        away_factor = min(1.3, max(0.7, af["attack"] * hf["defence"]))
+        home_xg *= 1.0 + form_strength * (home_factor - 1.0)
+        away_xg *= 1.0 + form_strength * (away_factor - 1.0)
     home_xg = min(4.5, max(0.15, home_xg))
     away_xg = min(4.5, max(0.15, away_xg))
 
@@ -185,15 +230,17 @@ def predict():
         if (home in comp_stats and away in comp_stats
                 and min(comp_stats[home]["played"], comp_stats[away]["played"]) >= MIN_TEAM_MATCHES):
             stats, avg_home, avg_away = comp_stats, comp_home, comp_away
+            recent_form = build_recent_form(results, today, competition=competition)
         else:
             stats, avg_home, avg_away = global_stats, global_home, global_away
+            recent_form = build_recent_form(results, today)
             global_fallbacks += 1
 
         if (home not in stats or away not in stats
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
             continue
-        predictions.append(make_prediction(match, stats, avg_home, avg_away))
+        predictions.append(make_prediction(match, stats, avg_home, avg_away, recent_form=recent_form, form_strength=0.2))
 
     DATA.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -207,6 +254,8 @@ def predict():
             "half_life_days": HALF_LIFE_DAYS,
             "prior_matches": PRIOR_MATCHES,
             "minimum_team_matches": MIN_TEAM_MATCHES,
+            "recent_form_matches": 5,
+            "recent_form_strength": 0.2,
         },
         "predictions": predictions,
     }
