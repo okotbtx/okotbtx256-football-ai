@@ -1,3 +1,4 @@
+# Home-advantage experiment: isolate the added competition-relative adjustment.
 """Tune recency and Bayesian shrinkage without testing on the tuning sample.
 
 Matches are sorted chronologically. The latest 20% are reserved as an outer
