@@ -1709,10 +1709,10 @@
     "matches_skipped_for_insufficient_history": 24,
     "pooled_baseline": {
       "matches": 628,
-      "accuracy_pct": 50.16,
-      "1x2_brier": 0.5951,
-      "1x2_log_loss": 0.9974,
-      "over_2_5_brier": 0.2392,
+      "accuracy_pct": 52.23,
+      "1x2_brier": 0.5868,
+      "1x2_log_loss": 0.9867,
+      "over_2_5_brier": 0.2408,
       "btts_yes_brier": 0.2446
     },
     "no_form_model_same_settings": {
@@ -1771,10 +1771,10 @@
       "btts_yes_brier": -0.0008
     },
     "change_vs_baseline": {
-      "accuracy_percentage_points": 1.27,
-      "1x2_brier": -0.0071,
-      "1x2_log_loss": -0.0095,
-      "over_2_5_brier": -0.0003,
+      "accuracy_percentage_points": -0.8,
+      "1x2_brier": 0.0012,
+      "1x2_log_loss": 0.0012,
+      "over_2_5_brier": -0.0019,
       "btts_yes_brier": -0.0001
     },
     "home_advantage_change_vs_same_model_without_it": {
