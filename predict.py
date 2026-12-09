@@ -24,6 +24,40 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def load_results():
+    """Combine expanded historical and current results without duplicate fixtures.
+
+    Current results take precedence when the same match appears in both files.
+    The exact match key includes date, competition, and both team names.
+    """
+    historical_path = DATA / "historical_results.csv"
+    combined = {}
+    for path in (historical_path, RESULTS):
+        for row in read_csv(path):
+            match_date = parse_date(row.get("date"))
+            home = (row.get("home_team") or "").strip()
+            away = (row.get("away_team") or "").strip()
+            competition = (row.get("competition") or "").strip()
+            try:
+                hg, ag = int(row["home_goals"]), int(row["away_goals"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not match_date or not home or not away or hg < 0 or ag < 0:
+                continue
+            key = (match_date.isoformat(), competition.casefold(),
+                   home.casefold(), away.casefold())
+            cleaned = dict(row)
+            cleaned.update({
+                "date": match_date.isoformat(), "competition": competition,
+                "home_team": home, "away_team": away,
+                "home_goals": str(hg), "away_goals": str(ag),
+            })
+            combined[key] = cleaned
+    return sorted(combined.values(), key=lambda row: (
+        row["date"], row["competition"], row["home_team"], row["away_team"]
+    ))
+
+
 def parse_date(value):
     try:
         return date.fromisoformat((value or "")[:10])
@@ -206,7 +240,7 @@ def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_str
 
 
 def predict():
-    results, fixtures = read_csv(RESULTS), read_csv(FIXTURES)
+    results, fixtures = load_results(), read_csv(FIXTURES)
     today = datetime.now(timezone.utc).date()
     global_stats, used_results, global_home, global_away = build_team_stats(results, today)
     competition_cache = {}
