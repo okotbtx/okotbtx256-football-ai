@@ -109,7 +109,7 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
         ), hg, ag))
     return (score_predictions(records), score_predictions(baseline_records),
             score_predictions(no_form_records), score_predictions(same_form_no_home_edge_records),
-            score_predictions(home_edge_records), skipped)
+            score_predictions(home_edge_records), skipped, same_form_no_home_edge_records)
 
 
 def main():
@@ -137,7 +137,7 @@ def main():
         for prior in PRIOR_GRID:
             for form_strength in FORM_STRENGTH_GRID:
                 for home_edge_strength in HOME_ADVANTAGE_STRENGTH_GRID:
-                    metrics, _, _, _, _, skipped = evaluate_configuration(
+                    metrics, _, _, _, _, skipped, _ = evaluate_configuration(
                         rows, validation_rows, half_life, prior, form_strength, home_edge_strength
                     )
                     if metrics:
@@ -160,10 +160,63 @@ def main():
     selected_form_strength = best["recent_form_strength"]
     selected_home_edge_strength = best["home_advantage_strength"]
 
-    tuned_test, baseline_test, no_form_test, same_form_no_edge_test, home_edge_test, test_skipped = evaluate_configuration(
+    tuned_test, baseline_test, no_form_test, same_form_no_edge_test, home_edge_test, test_skipped, test_records = evaluate_configuration(
         rows, test_rows, selected_half_life, selected_prior, selected_form_strength,
         selected_home_edge_strength
     )
+    val_result = evaluate_configuration(
+        rows, validation_rows, selected_half_life, selected_prior, selected_form_strength,
+        selected_home_edge_strength
+    )
+    validation_records = val_result[6]
+
+    # Fit each calibration temperature on validation only; never inspect final-test outcomes.
+    def softmax_temperature(probs, temperature):
+        logits = [math.log(max(EPSILON, p)) / temperature for p in probs]
+        peak = max(logits)
+        exps = [math.exp(x - peak) for x in logits]
+        total = sum(exps)
+        return [x / total for x in exps]
+
+    def binary_temperature(prob, temperature):
+        p = min(1.0 - EPSILON, max(EPSILON, prob))
+        logit = math.log(p / (1.0 - p)) / temperature
+        return 1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, logit))))
+
+    temperatures = [round(0.5 + 0.05 * i, 2) for i in range(41)]
+    def fit_temperature(records, kind):
+        best_temp, best_loss = 1.0, float("inf")
+        for temp in temperatures:
+            loss = 0.0
+            for pred, hg, ag in records:
+                if kind == "1x2":
+                    probs = softmax_temperature([pred["home_win"]/100, pred["draw"]/100, pred["away_win"]/100], temp)
+                    actual = 0 if hg > ag else (1 if hg == ag else 2)
+                    loss += sum((p - (1.0 if i == actual else 0.0))**2 for i, p in enumerate(probs))
+                else:
+                    key = "over_2_5" if kind == "over" else "btts_yes"
+                    actual = float(hg + ag >= 3) if kind == "over" else float(hg > 0 and ag > 0)
+                    p = binary_temperature(pred[key]/100, temp)
+                    loss += (p - actual)**2
+            loss /= max(1, len(records))
+            if loss < best_loss:
+                best_temp, best_loss = temp, loss
+        return best_temp
+
+    fitted = {kind: fit_temperature(validation_records, kind) for kind in ("1x2", "over", "btts")}
+    def calibrated_records(records):
+        output = []
+        for pred, hg, ag in records:
+            p = dict(pred)
+            probs = softmax_temperature([p["home_win"]/100, p["draw"]/100, p["away_win"]/100], fitted["1x2"])
+            p["home_win"], p["draw"], p["away_win"] = [round(x*100, 8) for x in probs]
+            over = binary_temperature(p["over_2_5"]/100, fitted["over"])
+            btts = binary_temperature(p["btts_yes"]/100, fitted["btts"])
+            p["over_2_5"], p["under_2_5"] = round(over*100, 8), round((1-over)*100, 8)
+            p["btts_yes"], p["btts_no"] = round(btts*100, 8), round((1-btts)*100, 8)
+            output.append((p, hg, ag))
+        return output
+    calibrated_test = score_predictions(calibrated_records(test_records))
     if not tuned_test or not baseline_test:
         raise SystemExit("No final-test matches had enough prior team history.")
 
@@ -192,6 +245,12 @@ def main():
             "home_advantage_strength": selected_home_edge_strength,
             "selection_rule": "Lowest validation 1X2 Brier; log loss breaks ties across all tested settings.",
         },
+        "calibration": {
+            "method": "Temperature scaling for 1X2 (softmax) and binary Over 2.5/BTTS probabilities; temperatures selected by validation Brier score only.",
+            "temperature_grid": temperatures,
+            "selected_temperatures": fitted,
+            "validation_matches_used": len(validation_records),
+        },
         "final_test": {
             "matches_skipped_for_insufficient_history": test_skipped,
             "pooled_baseline": baseline_test,
@@ -199,6 +258,15 @@ def main():
             "recent_form_model_without_extra_home_advantage": same_form_no_edge_test,
             "same_model_without_extra_home_advantage": same_form_no_edge_test,
             "model_with_extra_home_advantage": home_edge_test,
+            "uncalibrated_selected_model": same_form_no_edge_test,
+            "calibrated_selected_model": calibrated_test,
+            "calibration_change_vs_uncalibrated": {
+                "accuracy_percentage_points": round(calibrated_test["accuracy_pct"] - same_form_no_edge_test["accuracy_pct"], 2),
+                "1x2_brier": round(calibrated_test["1x2_brier"] - same_form_no_edge_test["1x2_brier"], 4),
+                "1x2_log_loss": round(calibrated_test["1x2_log_loss"] - same_form_no_edge_test["1x2_log_loss"], 4),
+                "over_2_5_brier": round(calibrated_test["over_2_5_brier"] - same_form_no_edge_test["over_2_5_brier"], 4),
+                "btts_yes_brier": round(calibrated_test["btts_yes_brier"] - same_form_no_edge_test["btts_yes_brier"], 4),
+            },
             "change_vs_baseline": {
                 "accuracy_percentage_points": round(home_edge_test["accuracy_pct"] - baseline_test["accuracy_pct"], 2),
                 "1x2_brier": round(home_edge_test["1x2_brier"] - baseline_test["1x2_brier"], 4),
