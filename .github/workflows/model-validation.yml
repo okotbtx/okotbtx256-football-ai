@@ -6,6 +6,8 @@ on:
     paths:
       - 'predict.py'
       - 'track_predictions.py'
+      - 'compare_forebet.py'
+      - 'data/forebet_predictions.csv'
       - 'evaluate.py'
       - 'import_historical.py'
       - 'data/fixtures.csv'
@@ -38,23 +40,25 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check Python syntax
-        run: python -m py_compile predict.py evaluate.py import_historical.py track_predictions.py
+        run: python -m py_compile predict.py evaluate.py import_historical.py track_predictions.py compare_forebet.py
       - name: Run chronological model evaluation
         run: python evaluate.py
       - name: Generate predictions
         run: python predict.py
       - name: Record prospective predictions and results
         run: python track_predictions.py
+      - name: Compare Okot with manually entered Forebet predictions
+        run: python compare_forebet.py
       - name: Save model reports and prediction history
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/evaluation.json data/predictions.json data/prediction_history.csv; then
+          if git diff --quiet -- data/evaluation.json data/predictions.json data/prediction_history.csv data/forebet_comparison.json; then
             echo "Reports and prediction history are unchanged."
             exit 0
           fi
 
-          git add data/evaluation.json data/predictions.json data/prediction_history.csv
+          git add data/evaluation.json data/predictions.json data/prediction_history.csv data/forebet_comparison.json
           git commit -m "Update model reports and prospective prediction history"
 
           # Integrate any newer main commit without overwriting its changes.
