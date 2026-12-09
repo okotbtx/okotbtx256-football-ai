@@ -2,6 +2,12 @@ name: Historical Dataset Expansion Test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test/model-parameter-tuning
+    paths:
+      - "import_historical.py"
+      - ".github/workflows/history-import.yml"
 
 permissions:
   contents: read
