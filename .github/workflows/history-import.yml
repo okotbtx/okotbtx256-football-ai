@@ -1,0 +1,58 @@
+name: Historical Dataset Expansion Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  import-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out testing branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download historical seasons
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: python import_historical.py
+      - name: Combine historical and current results for this test run only
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          columns = ["date", "competition", "home_team", "away_team", "home_goals", "away_goals"]
+          combined = {}
+          for filename in ("data/historical_results.csv", "data/results.csv"):
+              path = Path(filename)
+              if not path.exists():
+                  continue
+              with path.open(newline="", encoding="utf-8-sig") as handle:
+                  for row in csv.DictReader(handle):
+                      key = (row["date"], row.get("competition", ""), row["home_team"], row["away_team"])
+                      combined[key] = {column: row.get(column, "") for column in columns}
+          rows = sorted(combined.values(), key=lambda row: (row["date"], row["competition"], row["home_team"], row["away_team"]))
+          with Path("data/results.csv").open("w", newline="", encoding="utf-8") as handle:
+              writer = csv.DictWriter(handle, fieldnames=columns)
+              writer.writeheader()
+              writer.writerows(rows)
+          print(f"Combined unique matches for isolated evaluation: {len(rows)}")
+          print(f"Date range: {rows[0]['date']} to {rows[-1]['date']}")
+          PY
+      - name: Run chronological model evaluation
+        run: python evaluate.py
+      - name: Save imported dataset and evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-data-expansion-test
+          path: |
+            data/historical_results.csv
+            data/evaluation.json
+          if-no-files-found: error
+          retention-days: 30
