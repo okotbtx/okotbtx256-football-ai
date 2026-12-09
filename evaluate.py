@@ -19,6 +19,7 @@ EPSILON = 1e-12
 HALF_LIFE_GRID = (60.0, 120.0, 240.0)
 PRIOR_GRID = (2.0, 5.0, 10.0)
 FORM_STRENGTH_GRID = (0.1, 0.2, 0.3)
+HOME_ADVANTAGE_STRENGTH_GRID = (0.0, 0.25, 0.5, 1.0)
 
 
 def score_predictions(records):
@@ -45,10 +46,12 @@ def score_predictions(records):
     }
 
 
-def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0):
+def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.0, home_advantage_strength=0.0):
     records = []
     baseline_records = []
     no_form_records = []
+    same_form_no_home_edge_records = []
+    home_edge_records = []
     skipped = 0
     for match_date, row, hg, ag in target_rows:
         history = [item[1] for item in rows if item[0] < match_date]
@@ -73,12 +76,14 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
                 and min(comp[home]["played"], comp[away]["played"]) >= MIN_TEAM_MATCHES):
             stats, avg_home, avg_away = comp, comp_home, comp_away
             recent_form = build_recent_form(history, match_date, competition=competition)
+            home_edge_ratio = (comp_home / max(0.1, comp_away)) / (pooled_home / max(0.1, pooled_away))
         else:
             # Apply the same candidate settings and global form fallback.
             stats, _, avg_home, avg_away = build_team_stats(
                 history, cutoff, half_life_days=half_life, prior_matches=prior
             )
             recent_form = build_recent_form(history, match_date)
+            home_edge_ratio = 1.0
         if (home not in stats or away not in stats
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
             skipped += 1
@@ -87,12 +92,23 @@ def evaluate_configuration(rows, target_rows, half_life, prior, form_strength=0.
         # the baseline and candidate are scored on exactly the same matches.
         baseline_records.append((make_prediction(row, pooled, pooled_home, pooled_away), hg, ag))
         no_form_records.append((make_prediction(row, stats, avg_home, avg_away), hg, ag))
+        same_form_no_home_edge_records.append((make_prediction(
+            row, stats, avg_home, avg_away,
+            recent_form=recent_form, form_strength=form_strength
+        ), hg, ag))
+        home_edge_records.append((make_prediction(
+            row, stats, avg_home, avg_away,
+            recent_form=recent_form, form_strength=form_strength,
+            home_advantage_ratio=home_edge_ratio,
+            home_advantage_strength=home_advantage_strength
+        ), hg, ag))
         records.append((make_prediction(
             row, stats, avg_home, avg_away,
             recent_form=recent_form, form_strength=form_strength
         ), hg, ag))
     return (score_predictions(records), score_predictions(baseline_records),
-            score_predictions(no_form_records), skipped)
+            score_predictions(no_form_records), score_predictions(same_form_no_home_edge_records),
+            score_predictions(home_edge_records), skipped)
 
 
 def main():
@@ -119,17 +135,19 @@ def main():
     for half_life in HALF_LIFE_GRID:
         for prior in PRIOR_GRID:
             for form_strength in FORM_STRENGTH_GRID:
-                metrics, _, _, skipped = evaluate_configuration(
-                    rows, validation_rows, half_life, prior, form_strength
-                )
-                if metrics:
-                    validation_results.append({
-                        "half_life_days": half_life,
-                        "prior_matches": prior,
-                        "recent_form_strength": form_strength,
-                        "validation": metrics,
-                        "skipped": skipped,
-                    })
+                for home_edge_strength in HOME_ADVANTAGE_STRENGTH_GRID:
+                    metrics, _, _, _, _, skipped = evaluate_configuration(
+                        rows, validation_rows, half_life, prior, form_strength, home_edge_strength
+                    )
+                    if metrics:
+                        validation_results.append({
+                            "half_life_days": half_life,
+                            "prior_matches": prior,
+                            "recent_form_strength": form_strength,
+                            "home_advantage_strength": home_edge_strength,
+                            "validation": metrics,
+                            "skipped": skipped,
+                        })
     if not validation_results:
         raise SystemExit("No validation matches had enough prior team history.")
 
@@ -139,9 +157,11 @@ def main():
     selected_half_life = best["half_life_days"]
     selected_prior = best["prior_matches"]
     selected_form_strength = best["recent_form_strength"]
+    selected_home_edge_strength = best["home_advantage_strength"]
 
-    tuned_test, baseline_test, no_form_test, test_skipped = evaluate_configuration(
-        rows, test_rows, selected_half_life, selected_prior, selected_form_strength
+    tuned_test, baseline_test, no_form_test, same_form_no_edge_test, home_edge_test, test_skipped = evaluate_configuration(
+        rows, test_rows, selected_half_life, selected_prior, selected_form_strength,
+        selected_home_edge_strength
     )
     if not tuned_test or not baseline_test:
         raise SystemExit("No final-test matches had enough prior team history.")
@@ -173,13 +193,22 @@ def main():
             "matches_skipped_for_insufficient_history": test_skipped,
             "pooled_baseline": baseline_test,
             "no_form_model_same_settings": no_form_test,
-            "recent_form_model": tuned_test,
+            "recent_form_model": no_form_test,
+            "same_model_without_extra_home_advantage": same_form_no_edge_test,
+            "model_with_extra_home_advantage": home_edge_test,
             "change_vs_baseline": {
                 "accuracy_percentage_points": round(tuned_test["accuracy_pct"] - no_form_test["accuracy_pct"], 2),
                 "1x2_brier": round(tuned_test["1x2_brier"] - no_form_test["1x2_brier"], 4),
                 "1x2_log_loss": round(tuned_test["1x2_log_loss"] - no_form_test["1x2_log_loss"], 4),
                 "over_2_5_brier": round(tuned_test["over_2_5_brier"] - no_form_test["over_2_5_brier"], 4),
                 "btts_yes_brier": round(tuned_test["btts_yes_brier"] - no_form_test["btts_yes_brier"], 4),
+            },
+            "home_advantage_change_vs_same_model_without_it": {
+                "accuracy_percentage_points": round(home_edge_test["accuracy_pct"] - same_form_no_edge_test["accuracy_pct"], 2),
+                "1x2_brier": round(home_edge_test["1x2_brier"] - same_form_no_edge_test["1x2_brier"], 4),
+                "1x2_log_loss": round(home_edge_test["1x2_log_loss"] - same_form_no_edge_test["1x2_log_loss"], 4),
+                "over_2_5_brier": round(home_edge_test["over_2_5_brier"] - same_form_no_edge_test["over_2_5_brier"], 4),
+                "btts_yes_brier": round(home_edge_test["btts_yes_brier"] - same_form_no_edge_test["btts_yes_brier"], 4),
             },
         },
         "interpretation": (
