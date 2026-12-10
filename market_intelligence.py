@@ -215,8 +215,8 @@ def analyse_event(event, prediction, now):
 def self_test():
     assert norm_team("AFC Bournemouth") == norm_team("Bournemouth")
     assert norm_team("FC Bayern München") == norm_team("Bayern Munich")
-    # 3-way dutching: 2.2 on each outcome is an arbitrage (sum inverse < 1).
-    inv = sum(1 / 2.2 for _ in range(3))
+    # 3-way dutching: 3.4 on each outcome is an arbitrage (sum inverse < 1).
+    inv = sum(1 / 3.4 for _ in range(3))
     assert inv < 1 and (1 / inv - 1) > 0
     # Normal bookmaker margin must not be classified as arbitrage.
     assert sum(1 / x for x in (2.0, 3.2, 3.6)) > 1
