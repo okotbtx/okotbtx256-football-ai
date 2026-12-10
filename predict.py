@@ -15,7 +15,7 @@ FIXTURES = DATA / "fixtures.csv"
 OUTPUT = DATA / "predictions.json"
 HALF_LIFE_DAYS = 240.0
 PRIOR_MATCHES = 10.0
-MIN_TEAM_MATCHES = 3
+MIN_TEAM_MATCHES = 2
 MAX_GOALS = 10
 
 
@@ -485,6 +485,12 @@ def predict():
         )
         prediction["home_recent_stats"] = home_recent_stats
         prediction["away_recent_stats"] = away_recent_stats
+        prediction["home_verified_history_matches"] = int(stats[home_key]["played"])
+        prediction["away_verified_history_matches"] = int(stats[away_key]["played"])
+        prediction["history_quality"] = (
+            "limited" if min(stats[home_key]["played"], stats[away_key]["played"]) < 3
+            else "standard"
+        )
         prediction["statistics_source"] = "Verified historical match results"
         prediction["statistics_as_of"] = fixture_date.isoformat()
         predictions.append(prediction)
