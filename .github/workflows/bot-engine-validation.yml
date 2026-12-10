@@ -1,0 +1,44 @@
+name: Autonomous Bot Engine Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bot_engine.py'
+      - 'bot.html'
+      - '.github/workflows/main.yml'
+      - '.github/workflows/bot-engine-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python modules
+        run: python -m compileall -q bot_engine.py
+      - name: Run bot engine self-tests
+        run: python bot_engine.py --self-test
+      - name: Generate report from checked-in data
+        run: python bot_engine.py
+      - name: Validate report structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/bot_insights.json").read_text())
+          assert report["engine"] == "Okot Autonomous Football Decision Engine"
+          assert report["target_accuracy_pct"] == 80.0
+          assert isinstance(report["top_picks"], list)
+          assert len(report["top_picks"]) <= 2
+          assert isinstance(report["arbitrage_candidates"], list)
+          print("REPORT VALIDATION PASS")
+          print("Fixtures analysed:", report["coverage"]["fixtures_analysed"])
+          print("Qualified picks:", report["coverage"]["qualified_market_picks"])
+          PY
