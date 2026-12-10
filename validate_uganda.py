@@ -48,6 +48,41 @@ def fit_draw_bias(history):
     return best_bias
 
 
+def dixon_coles_probabilities(home_xg, away_xg, rho):
+    """Apply the Dixon-Coles low-score dependence correction to Poisson scores."""
+    hp = [predict.poisson_probability(home_xg, g) for g in range(predict.MAX_GOALS + 1)]
+    ap = [predict.poisson_probability(away_xg, g) for g in range(predict.MAX_GOALS + 1)]
+    matrix = [[h * a for a in ap] for h in hp]
+    # Standard Dixon-Coles tau corrections for 0-0, 0-1, 1-0 and 1-1.
+    matrix[0][0] *= 1.0 - home_xg * away_xg * rho
+    matrix[0][1] *= 1.0 + home_xg * rho
+    matrix[1][0] *= 1.0 + away_xg * rho
+    matrix[1][1] *= 1.0 - rho
+    total = sum(sum(row) for row in matrix)
+    result = {"home": 0.0, "draw": 0.0, "away": 0.0}
+    for h, row in enumerate(matrix):
+        for a, value in enumerate(row):
+            label = "home" if h > a else ("draw" if h == a else "away")
+            result[label] += value / total
+    return result
+
+
+def fit_dixon_coles_rho(history):
+    """Select rho by log loss using only previously observed matches."""
+    if not history:
+        return 0.0
+    best_rho, best_loss = 0.0, float("inf")
+    for step in range(-20, 21):
+        rho = step * 0.002
+        loss = 0.01 * (rho / 0.02) ** 2
+        for home_xg, away_xg, actual in history:
+            probs = dixon_coles_probabilities(home_xg, away_xg, rho)
+            loss -= math.log(max(1e-15, probs[actual]))
+        if loss < best_loss:
+            best_rho, best_loss = rho, loss
+    return best_rho
+
+
 def summarize_rows(rows):
     if not rows:
         return {"evaluated_matches": 0}
@@ -112,6 +147,9 @@ def main():
     probability_rows = []
     calibrated_probability_rows = []
     calibration_biases = []
+    dc_history = []
+    dc_probability_rows = []
+    dc_rhos = []
     evaluated_dates = []
 
     target_dates = sorted({
@@ -175,6 +213,17 @@ def main():
             "away": prediction["away_win"] / 100.0,
         }
         actual = outcome(int(match["home_goals"]), int(match["away_goals"]))
+        # Online Dixon-Coles test: fit rho only on earlier evaluated results.
+        if len(dc_history) >= 20:
+            rho = fit_dixon_coles_rho(dc_history)
+            dc_probs = dixon_coles_probabilities(
+                prediction["home_xg"], prediction["away_xg"], rho
+            )
+            dc_probability_rows.append((dc_probs, actual))
+            dc_rhos.append(rho)
+        dc_history.append((
+            prediction["home_xg"], prediction["away_xg"], actual
+        ))
         # Online calibration: fit only on earlier evaluated matches, never the
         # current result or any later result. Hold out the first 20 rows as warm-up.
         if len(probability_rows) >= 20:
@@ -268,6 +317,16 @@ def main():
             ),
         },
         "diagnostic_temperature_sweep": temperature_sweep,
+        "walk_forward_dixon_coles": {
+            "method": "Dixon-Coles low-score correction; rho fitted on earlier evaluated matches only",
+            "warmup_matches": 20,
+            "rho_grid": "−0.040 to +0.040 in 0.002 increments",
+            "baseline_same_holdout": summarize_rows(probability_rows[20:]),
+            "dixon_coles": summarize_rows(dc_probability_rows),
+            "rho_min": round(min(dc_rhos), 3) if dc_rhos else None,
+            "rho_max": round(max(dc_rhos), 3) if dc_rhos else None,
+            "rho_mean": round(sum(dc_rhos) / len(dc_rhos), 3) if dc_rhos else None,
+        },
         "walk_forward_draw_calibration": {
             "method": "Regularized draw-log-odds shift fitted on prior evaluated matches only",
             "warmup_matches": 20,
