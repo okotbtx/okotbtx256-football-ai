@@ -6,6 +6,7 @@ on:
     paths:
       - 'update_data.py'
       - 'enrich_pitchapi.py'
+      - 'market_intelligence.py'
       - 'predict.py'
       - 'import_scottish_results.py'
       - 'track_predictions.py'
@@ -90,6 +91,16 @@ jobs:
 
       - name: Generate upcoming predictions
         run: python predict.py
+
+      - name: Validate multi-bookmaker probability and arbitrage engine
+        run: python market_intelligence.py --self-test
+
+      - name: Collect bookmaker odds and calculate market intelligence
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_REGIONS: 'eu'
+          ODDS_API_MAX_EVENTS: '300'
+        run: python market_intelligence.py
 
       - name: Record pre-match predictions and grade completed matches
         run: python track_predictions.py
