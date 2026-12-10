@@ -106,6 +106,8 @@ window.addEventListener('unhandledrejection',event=>{const reason=event.reason;c
 let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],visibleLimit=40,searchTimer=null;
 const pct=v=>(v===null||v===undefined||v==='')?'—':(Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—');
 const competitionLabel=code=>({'PL':'Premier League (England)','BL1':'Bundesliga (Germany)','CL':'UEFA Champions League','FL1':'Ligue 1 (France)','PD':'LaLiga (Spain)','SA':'Serie A (Italy)','UG-UPL':'Uganda Premier League','UG-FBL':'FUFA Big League','UG-FWSL':'FUFA Women Super League','UG-FWEL-CENTRAL':'FUFA Women Elite League · Central'})[code]||code;
+ const competitionKey=code=>competitionLabel((code||'').trim()).replace(/\s+/g,' ').trim().toLowerCase();
+ const syncCompetitionOptions=()=>{const current=competitionEl.value;const seen=new Map();[...all,...played].forEach(m=>{const code=(m.competition||'').trim();if(!code||!m.date||!m.home_team||!m.away_team)return;const label=competitionLabel(code).trim(),key=competitionKey(code);if(label&&key&&!seen.has(key))seen.set(key,label);});competitionEl.innerHTML='<option value="">All leagues</option>';[...seen.entries()].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([key,label])=>{const o=document.createElement('option');o.value=key;o.textContent=label;competitionEl.append(o)});if(seen.has(current))competitionEl.value=current;};
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=dateKey(new Date());
 const fmtDate=s=>{if(!s)return 'Date unavailable';const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}).format(d)};
@@ -117,7 +119,7 @@ function csvRows(text){
 function appendLoadMore(rows,shown,rerender){if(rows.length<=shown)return;const wrap=document.createElement('div');wrap.className='load-more-wrap';const button=document.createElement('button');button.type='button';button.className='load-more';button.textContent='Show more ('+(rows.length-shown)+' remaining)';button.addEventListener('click',()=>{visibleLimit+=40;rerender();});wrap.append(button);matchesEl.append(wrap);}
 function renderPlayed(){
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
- const rows=played.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||m.competition===league));
+ const rows=played.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||competitionKey(m.competition)===league));
  rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  $('listTitle').textContent='Played matches · final scores';$('countLabel').textContent=rows.length+' completed matches';matchesEl.innerHTML='';
  if(!rows.length){matchesEl.innerHTML='<div class="empty">No completed match results are available yet. Results will appear here when the results feed updates.</div>';return;}
@@ -389,7 +391,7 @@ Promise.all([
  $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
  $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
  $('modelStat').textContent='Worldwide fixtures · provider coverage';
- [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=competitionLabel(code);competitionEl.append(o)});
+ syncCompetitionOptions();
  render();
 }).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load worldwide fixtures. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
@@ -417,8 +419,7 @@ const loadPlayedHistory=()=>Promise.all(['prediction_history.csv','results.csv',
    byKey.set(k,{...existing,date:r.date,competition:r.competition,home_team:r.home_team,away_team:r.away_team,actual_home_goals:r.home_goals,actual_away_goals:r.away_goals});
   });});
   played=[...byKey.values()];
-  const known=new Set([...competitionEl.options].map(o=>o.value));
-  [...new Set(played.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{if(!known.has(code)){const o=document.createElement('option');o.value=code;o.textContent=competitionLabel(code);competitionEl.append(o)}});
+  syncCompetitionOptions();
   if(filter==='played')render();
  })
  .catch(err=>console.warn('Played-match history unavailable:',err));
