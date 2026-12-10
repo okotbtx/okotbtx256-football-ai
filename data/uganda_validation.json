@@ -114,6 +114,44 @@
       }
     }
   ],
+  "walk_forward_draw_calibration": {
+    "method": "Regularized draw-log-odds shift fitted on prior evaluated matches only",
+    "warmup_matches": 20,
+    "bias_grid": "\u22121.50 to +1.50 in 0.05 increments",
+    "baseline_same_holdout": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.19716,
+      "log_loss": 0.99161,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "draw_adjusted": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.19855,
+      "log_loss": 1.00257,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "bias_min": -0.4,
+    "bias_max": 0.0,
+    "bias_mean": -0.238
+  },
   "actual_outcomes": {
     "home": 36,
     "away": 29,
