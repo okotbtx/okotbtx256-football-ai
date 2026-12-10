@@ -64,6 +64,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
   <button class="tab" data-filter="highconfidence" type="button">65%+ likely</button>
   <button class="tab" data-filter="played" type="button">Played</button>
   <button class="tab" data-filter="compare" type="button">Compare</button>
+  <button class="tab" data-filter="markets" type="button">Odds &amp; Arbitrage</button>
  </div>
  <div class="tools"><input id="search" type="search" placeholder="Search teams or leagues…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
 </div>
@@ -103,7 +104,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
-let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],visibleLimit=40,searchTimer=null;
+let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],marketIntelligence=null,visibleLimit=40,searchTimer=null;
 const pct=v=>(v===null||v===undefined||v==='')?'—':(Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—');
 const competitionLabel=code=>({'PL':'Premier League (England)','BL1':'Bundesliga (Germany)','CL':'UEFA Champions League','FL1':'Ligue 1 (France)','PD':'LaLiga (Spain)','SA':'Serie A (Italy)','Serie A':'Serie A (Italy)','UG-UPL':'Uganda Premier League','UG-FBL':'FUFA Big League','UG-FWSL':'FUFA Women Super League','UG-FWEL-CENTRAL':'FUFA Women Elite League · Central'})[code]||code;
  const competitionKey=code=>competitionLabel((code||'').trim()).replace(/\s+/g,' ').trim().toLowerCase();
@@ -185,6 +186,7 @@ function createOkotPicks(m){
  panel.append(heading,grid,note);return panel;
 }
 function render(){
+ if(filter==='markets'){renderMarketIntelligence();return;}
  if(filter==='played'){renderPlayed();return;}
  if(filter==='compare'){renderComparison();return;}
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
@@ -344,6 +346,70 @@ function buildDetailedStats(m){
  scroll.append(source);tile.append(head,scroll);return tile;
 }
 
+
+function renderMarketIntelligence(){
+ $('listTitle').textContent='Bookmaker odds · value signals · arbitrage scan';
+ const data=marketIntelligence||{};
+ const events=Array.isArray(data.events)?data.events:[];
+ const opportunities=Array.isArray(data.arbitrage_opportunities)?data.arbitrage_opportunities:[];
+ $('countLabel').textContent=events.length+' events · '+opportunities.length+' arb candidates';
+ matchesEl.innerHTML='';
+ if(data.status==='waiting_for_api_key'){
+  const note=document.createElement('div');note.className='empty';
+  note.textContent='Bookmaker odds are not connected yet. Add the ODDS_API_KEY secret in the GitHub repository settings, then run Daily Updates. Okot predictions and fixtures continue to work without it.';
+  matchesEl.append(note);return;
+ }
+ if(!events.length){
+  const note=document.createElement('div');note.className='empty';
+  note.textContent='No fresh, matched bookmaker 1X2 odds are available yet. This does not affect Okot match forecasts. Check again after the next data refresh.';
+  matchesEl.append(note);return;
+ }
+ const summary=document.createElement('section');summary.className='comparison';
+ const h=document.createElement('h3');h.textContent='Market intelligence overview';summary.append(h);
+ const grid=document.createElement('div');grid.className='comparison-grid';
+ [['Odds-matched fixtures',String(events.length)],['Arbitrage candidates',String(opportunities.length)],['Positive value signals',String(data.positive_value_signal_count||0)]].forEach(([label,value])=>{
+  const box=document.createElement('div');box.className='comparison-metric';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;box.append(l,v);grid.append(box);
+ });
+ summary.append(grid);
+ const method=document.createElement('p');method.className='comparison-note';method.textContent='Odds source: The Odds API · Region: '+(data.regions||'—')+' · Refreshed: '+(data.generated_at?new Date(data.generated_at).toLocaleString():'—')+'. Prices are bookmaker quotes, not Okot forecasts.';
+ summary.append(method);matchesEl.append(summary);
+ events.forEach(event=>{
+  const card=document.createElement('section');card.className='comparison';
+  const title=document.createElement('h3');title.textContent=(event.home_team||'Home')+' vs '+(event.away_team||'Away');card.append(title);
+  const meta=document.createElement('p');meta.className='comparison-note';meta.textContent=(event.date||'')+' · '+(event.bookmakers_count||0)+' bookmakers · odds updated '+(event.odds_updated_at||'time unavailable');card.append(meta);
+  const table=document.createElement('table');table.className='comparison-table';
+  const thead=document.createElement('thead');thead.innerHTML='<tr><th>Outcome</th><th>Best odds</th><th>Bookmaker</th><th>Market %</th></tr>';table.append(thead);
+  const body=document.createElement('tbody');
+  [['home','Home'],['draw','Draw'],['away','Away']].forEach(([key,label])=>{
+   const tr=document.createElement('tr');
+   const a=document.createElement('td');a.textContent=label;
+   const b=document.createElement('td');b.textContent=event.best_odds&&event.best_odds[key]?Number(event.best_odds[key].odds).toFixed(2):'—';
+   const c=document.createElement('td');c.textContent=event.best_odds&&event.best_odds[key]?event.best_odds[key].bookmaker:'—';
+   const d=document.createElement('td');d.textContent=event.market_consensus_pct&&event.market_consensus_pct[key]!==undefined?Number(event.market_consensus_pct[key]).toFixed(1)+'%':'—';
+   tr.append(a,b,c,d);body.append(tr);
+  });
+  table.append(body);card.append(table);
+  if(event.arbitrage){
+   const arb=document.createElement('div');arb.className='confidence-pick';
+   const strong=document.createElement('strong');strong.textContent='Mathematical arbitrage candidate · '+Number(event.arbitrage.estimated_roi_pct).toFixed(2)+'% theoretical return';
+   const detail=document.createElement('div');detail.className='confidence-note';
+   const stakes=event.arbitrage.stakes_pct||{};
+   detail.textContent='Illustrative stake split: Home '+Number(stakes.home||0).toFixed(1)+'% · Draw '+Number(stakes.draw||0).toFixed(1)+'% · Away '+Number(stakes.away||0).toFixed(1)+'%. Recheck all three prices, account limits, settlement rules and fees.';
+   arb.append(strong,detail);card.append(arb);
+  }
+  const signals=(event.value_signals||[]).filter(s=>s.positive_value_signal);
+  if(signals.length){
+   const note=document.createElement('p');note.className='comparison-note';
+   note.textContent='Model value signals: '+signals.map(s=>s.outcome.toUpperCase()+' · model '+Number(s.model_probability_pct).toFixed(1)+'% · odds '+Number(s.best_odds).toFixed(2)+' · expected value '+Number(s.expected_value_pct).toFixed(1)+'%').join(' | ');
+   card.append(note);
+  }
+  matchesEl.append(card);
+ });
+ const warning=document.createElement('p');warning.className='comparison-note';
+ warning.textContent='Important: an apparent arbitrage is not guaranteed profit. Odds can change or be rejected; bookmaker limits, fees, currency conversion and settlement rules can remove the margin. No stake or outcome is guaranteed.';
+ matchesEl.append(warning);
+}
+
 function renderComparison(){
  $('listTitle').textContent='Head-to-head model comparison';
  $('countLabel').textContent='Okot vs Forebet vs SofaScore';
@@ -406,6 +472,8 @@ Promise.all([
  syncCompetitionOptions();
  render();
 }).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load worldwide fixtures. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
+
+fetch('./data/market_intelligence.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{marketIntelligence=data;if(filter==='markets')renderMarketIntelligence();}).catch(()=>{});
 
 fetch('./data/sportmonks_statistics.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const records=data&&data.matches?Object.values(data.matches):[];providerStatsByFixture={};records.forEach(item=>{providerStatsByFixture[providerFixtureKey(item)]=item;});render();}).catch(()=>{});
 const loadOptionalData=()=>Promise.all([
