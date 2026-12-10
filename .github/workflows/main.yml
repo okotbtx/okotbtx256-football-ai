@@ -6,6 +6,7 @@ on:
     paths:
       - 'update_data.py'
       - 'predict.py'
+      - 'track_predictions.py'
       - 'data/local_fixtures.csv'
       - 'data/uganda_premier_league_results.csv'
       - 'data/sportmonks_statistics.json'
@@ -46,6 +47,9 @@ jobs:
       # Full chronological evaluation runs separately on the weekly schedule.
       - name: Generate upcoming predictions
         run: python predict.py
+
+      - name: Record pre-match predictions and grade completed matches
+        run: python track_predictions.py
 
       - name: Save updated data and reports
         run: |
