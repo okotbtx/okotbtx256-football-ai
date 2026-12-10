@@ -17,9 +17,9 @@ SOURCE_URL = "https://upl.co.ug/results/"
 OUTPUT = Path("data/uganda_premier_league_results.csv")
 COMPETITION = "UG-UPL"
 COLUMNS = ["date", "competition", "home_team", "away_team", "home_goals", "away_goals"]
-DATE_RE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
-SCORE_RE = re.compile(r"\b(\d{1,2})\s*[-–:]\s*(\d{1,2})\b")
-TEAMS_RE = re.compile(r"(.+?)\s+vs\s+(.+)", re.IGNORECASE)
+DATE_RE = re.compile(r"^\s*(\d{2}/\d{2}/\d{4})\s*$")
+SCORE_RE = re.compile(r"^\s*(\d{1,2})\s*[-–]\s*(\d{1,2})\s*$")
+TEAMS_RE = re.compile(r"^\s*(.+?)\s+vs\s+(.+?)\s*$", re.IGNORECASE)
 
 
 class ResultLinkParser(HTMLParser):
@@ -64,30 +64,25 @@ def parse_archive(html, today=None):
     links = parser.links
     index = 0
     while index < len(links):
-        date_match = DATE_RE.search(links[index])
+        date_match = DATE_RE.fullmatch(links[index])
         if not date_match:
             rejected["not_result_link"] += 1
             index += 1
             continue
 
-        # UPL currently renders date, score and team pairing as adjacent links.
-        # Collect this card until the next date link (or three fields).
+        # Results cards have a date, exact score, and team-pair anchor.
+        # Fixture cards have kickoff times (e.g. 4:00 pm), not score anchors.
         parts = [links[index]]
         look = index + 1
-        while look < len(links) and len(parts) < 4 and not DATE_RE.search(links[look]):
+        while look < len(links) and len(parts) < 4 and not DATE_RE.fullmatch(links[look]):
             parts.append(links[look])
             look += 1
         index = max(index + 1, look)
-        text = " ".join(parts)
 
-        score_match = SCORE_RE.search(text)
-        if not score_match:
+        score_match = next((m for part in parts if (m := SCORE_RE.fullmatch(part))), None)
+        teams_match = next((m for part in parts if (m := TEAMS_RE.fullmatch(part))), None)
+        if not score_match or not teams_match:
             rejected["postponed_or_unplayed"] += 1
-            continue
-        teams_text = text[score_match.end():].strip()
-        teams_match = TEAMS_RE.fullmatch(teams_text)
-        if not teams_match:
-            rejected["invalid_or_future"] += 1
             continue
         try:
             match_date = datetime.strptime(date_match.group(1), "%d/%m/%Y").date()
@@ -139,6 +134,10 @@ def load_existing():
                 if all((row.get(c) or "").strip() for c in COLUMNS):
                     row["home_team"] = clean_team(row["home_team"])
                     row["away_team"] = clean_team(row["away_team"])
+                    # Discard old fixture-time rows from earlier parser versions.
+                    if (re.match(r"^(?:am|pm)\s+", row["home_team"], re.IGNORECASE) or
+                            re.match(r"^(?:am|pm)\s+", row["away_team"], re.IGNORECASE)):
+                        continue
                     key = (row["date"], row["home_team"].casefold(), row["away_team"].casefold())
                     rows[key] = {c: row[c] for c in COLUMNS}
     return rows
@@ -154,12 +153,13 @@ def write_rows(rows):
 
 def self_test():
     sample = """
-    <a>09/12/2026 0 - 0 URA FC vs BUL FC</a>
-    <a>08/12/2026 1 - 0 SC Villa vs NEC FC</a>
-    <a>08/12/2026 2 - 1 Team A vs Team B View all matches</a>
-    <a>07/12/2026 Postponed Kitara FC vs Blacks Power FC</a>
-    <a>10/12/2026 N/A Police FC vs Maroons FC</a>
-    <a>11/12/2026 2 - 1 Team A vs Team B</a>
+    <a>09/12/2026</a><a>0 - 0</a><a>URA FC vs BUL FC</a>
+    <a>08/12/2026</a><a>1 - 0</a><a>SC Villa vs NEC FC</a>
+    <a>08/12/2026</a><a>2 - 1</a><a>Team A vs Team B</a><a>View all matches</a>
+    <a>07/12/2026</a><a>Postponed</a><a>Kitara FC vs Blacks Power FC</a>
+    <a>10/12/2026</a><a>4:00 pm</a><a>Blacks Power FC vs Kataka FC</a>
+    <a>10/12/2026</a><a>8:00 pm</a><a>Vipers SC vs KCCA FC</a>
+    <a>11/12/2026</a><a>2 - 1</a><a>Team A vs Team B</a>
     """
     rows, rejected = parse_archive(sample, today=date(2026, 12, 10))
     assert len(rows) == 3, rows
