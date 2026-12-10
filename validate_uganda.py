@@ -24,6 +24,57 @@ def outcome(home_goals, away_goals):
     return "away"
 
 
+def apply_draw_bias(probabilities, bias):
+    """Increase/decrease draw odds while preserving the home:away ratio."""
+    adjusted = dict(probabilities)
+    adjusted["draw"] *= math.exp(bias)
+    total = sum(adjusted.values())
+    return {label: value / total for label, value in adjusted.items()}
+
+
+def fit_draw_bias(history):
+    """Fit a regularized draw-log-odds shift on earlier walk-forward rows only."""
+    if not history:
+        return 0.0
+    best_bias, best_loss = 0.0, float("inf")
+    for step in range(-30, 31):
+        bias = step * 0.05
+        loss = 0.02 * bias * bias
+        for probabilities, actual in history:
+            adjusted = apply_draw_bias(probabilities, bias)
+            loss -= math.log(max(1e-15, adjusted[actual]))
+        if loss < best_loss:
+            best_bias, best_loss = bias, loss
+    return best_bias
+
+
+def summarize_rows(rows):
+    if not rows:
+        return {"evaluated_matches": 0}
+    correct = 0
+    brier = log_loss = 0.0
+    actual_counts, predicted_counts = Counter(), Counter()
+    for probabilities, actual in rows:
+        predicted = max(probabilities, key=probabilities.get)
+        correct += int(predicted == actual)
+        actual_counts[actual] += 1
+        predicted_counts[predicted] += 1
+        brier += sum(
+            (probabilities[label] - (1.0 if label == actual else 0.0)) ** 2
+            for label in ("home", "draw", "away")
+        ) / 3.0
+        log_loss -= math.log(max(1e-15, probabilities[actual]))
+    count = len(rows)
+    return {
+        "evaluated_matches": count,
+        "accuracy_pct": round(100.0 * correct / count, 2),
+        "multiclass_brier_score": round(brier / count, 5),
+        "log_loss": round(log_loss / count, 5),
+        "actual_outcomes": dict(actual_counts),
+        "predicted_outcomes": dict(predicted_counts),
+    }
+
+
 def main():
     all_results = predict.load_results()
     matches = [
@@ -59,6 +110,8 @@ def main():
     actual_counts = Counter()
     predicted_counts = Counter()
     probability_rows = []
+    calibrated_probability_rows = []
+    calibration_biases = []
     evaluated_dates = []
 
     target_dates = sorted({
@@ -122,6 +175,13 @@ def main():
             "away": prediction["away_win"] / 100.0,
         }
         actual = outcome(int(match["home_goals"]), int(match["away_goals"]))
+        # Online calibration: fit only on earlier evaluated matches, never the
+        # current result or any later result. Hold out the first 20 rows as warm-up.
+        if len(probability_rows) >= 20:
+            draw_bias = fit_draw_bias(probability_rows)
+            calibrated = apply_draw_bias(probabilities, draw_bias)
+            calibrated_probability_rows.append((calibrated, actual))
+            calibration_biases.append(draw_bias)
         probability_rows.append((probabilities, actual))
         predicted = max(probabilities, key=probabilities.get)
         correct += int(predicted == actual)
@@ -208,6 +268,16 @@ def main():
             ),
         },
         "diagnostic_temperature_sweep": temperature_sweep,
+        "walk_forward_draw_calibration": {
+            "method": "Regularized draw-log-odds shift fitted on prior evaluated matches only",
+            "warmup_matches": 20,
+            "bias_grid": "−1.50 to +1.50 in 0.05 increments",
+            "baseline_same_holdout": summarize_rows(probability_rows[20:]),
+            "draw_adjusted": summarize_rows(calibrated_probability_rows),
+            "bias_min": round(min(calibration_biases), 3) if calibration_biases else None,
+            "bias_max": round(max(calibration_biases), 3) if calibration_biases else None,
+            "bias_mean": round(sum(calibration_biases) / len(calibration_biases), 3) if calibration_biases else None,
+        },
         "actual_outcomes": dict(actual_counts),
         "predicted_outcomes": dict(predicted_counts),
         "first_evaluated_match_date": min(evaluated_dates),
