@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T09:23:24.390242+00:00",
+  "generated_at": "2026-12-10T09:55:05.058686+00:00",
   "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage and Elo",
   "training_matches": 6521,
   "fixtures_considered": 49,
   "fixtures_skipped": 49,
-  "global_fallback_predictions": 49,
+  "global_fallback_predictions": 0,
   "settings": {
     "half_life_days": 240.0,
     "prior_matches": 10.0,
@@ -33,6 +33,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Blacks Power FC, Kataka FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -52,6 +53,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Lugazi FC, UPDF FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -71,6 +73,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Vipers SC, KCCA FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -90,6 +93,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Amus College FC, SC Volcanoes",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -109,6 +113,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Buwambo United FC, Rwenzori Lions FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -128,6 +133,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: CATDA FC, Paidha Black Angels SC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -147,6 +153,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Calvary FC, Pakwach Young Stars FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -166,6 +173,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Iganga United FC, Onduparaka FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -185,6 +193,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kaaro Karungi FC, Kiyinda Boys FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -204,6 +213,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Blacks Power FC, Lugazi FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -223,6 +233,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Maroons FC, Mbarara City FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -242,6 +253,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: KCCA FC, Entebbe UPPC FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -261,6 +273,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kataka FC, Ntugasaze FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -280,6 +293,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Police FC, BUL FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -299,6 +313,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: UPDF FC, Kigezi Homeboyz FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -318,6 +333,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: BUL FC, Maroons FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -337,6 +353,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Uganda Martyrs H/S WFC, Amus College WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -356,6 +373,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Express FC, Police FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -375,6 +393,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kataka FC, Kigezi Homeboyz FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -394,6 +413,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: NEC FC, Entebbe UPPC FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -413,6 +433,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: URA FC, Mbarara City FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -432,6 +453,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kawempe Muslim Ladies FC, KCCA Women FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -451,6 +473,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: She-Corporate FC, Rines SS WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -470,6 +493,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: St. Noa Girls-Zana FC, Lady Doves FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -489,6 +513,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Onduparaka FC, Kaaro Karungi FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -508,6 +533,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Pakwach Young Stars FC, CATDA FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -527,6 +553,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Rwenzori Lions FC, Calvary FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -546,6 +573,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: SC Volcanoes, Buwambo United FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -565,6 +593,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Young Elephant Academy FC, Amus College FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -584,6 +613,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Jinja United WFC, Makerere University WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -603,6 +633,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: She Maroons FC, URA Ladies FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -622,6 +653,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: SC Villa, KCCA FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -641,6 +673,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: UPDF FC, Blacks Power FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -660,6 +693,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Maroons FC, Express FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -679,6 +713,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Mbarara City FC, BUL FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -698,6 +733,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Police FC, URA FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -717,6 +753,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kigezi Homeboyz FC, Blacks Power FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -736,6 +773,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Lugazi FC, Kataka FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -755,6 +793,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Ntugasaze FC, UPDF FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -774,6 +813,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: KCCA Women FC, Amus College WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -793,6 +833,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Kawempe Muslim Ladies FC, She-Corporate FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -812,6 +853,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Lady Doves FC, Jinja United WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -831,6 +873,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Makerere University WFC, She Maroons FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -850,6 +893,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Rines SS WFC, St. Noa Girls-Zana FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -869,6 +913,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: URA Ladies FC, Uganda Martyrs H/S WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -888,6 +933,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Dream Girls Soccer Academy, UCU Lady Cardinals FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -907,6 +953,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: PISGBC Queens FC, Asubo Ladies FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -926,6 +973,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: Police Women FC, Luweero Giant Queens FC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     },
     {
@@ -945,6 +993,7 @@
       "most_likely_score": null,
       "status": "fixture_only",
       "statistics_source": "No verified team-level historical results",
+      "forecast_reason": "Insufficient verified history (minimum 3 matches per team) for: UPDF Women FC, Wakiso Hills WFC",
       "model": "Fixture listing; forecast withheld until both teams have sufficient verified history"
     }
   ]
