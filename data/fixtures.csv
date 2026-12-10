@@ -1,4 +1,8 @@
 date,competition,home_team,away_team
+2026-12-09,PD,Rayo Vallecano de Madrid,Athletic Club
+2026-12-10,UG-UPL,Blacks Power FC,Kataka FC
+2026-12-10,UG-UPL,Lugazi FC,UPDF FC
+2026-12-10,UG-UPL,Vipers SC,KCCA FC
 2026-12-11,BL1,Hamburger SV,FC Schalke 04
 2026-12-11,FL1,AJ Auxerre,Toulouse FC
 2026-12-11,PD,Elche CF,Sevilla FC
@@ -43,13 +47,31 @@ date,competition,home_team,away_team
 2026-12-13,SA,Parma Calcio 1913,ACF Fiorentina
 2026-12-13,SA,SS Lazio,AS Roma
 2026-12-13,SA,SSC Napoli,AC Milan
+2026-12-13,UG-FBL,Amus College FC,SC Volcanoes
+2026-12-13,UG-FBL,Buwambo United FC,Rwenzori Lions FC
+2026-12-13,UG-FBL,CATDA FC,Paidha Black Angels SC
+2026-12-13,UG-FBL,Calvary FC,Pakwach Young Stars FC
+2026-12-13,UG-FBL,Iganga United FC,Onduparaka FC
+2026-12-13,UG-FBL,Kaaro Karungi FC,Kiyinda Boys FC
+2026-12-13,UG-UPL,Blacks Power FC,Lugazi FC
+2026-12-13,UG-UPL,Maroons FC,Mbarara City FC
 2026-12-14,PD,RCD Espanyol de Barcelona,RC Celta de Vigo
 2026-12-14,PL,Hull City AFC,Tottenham Hotspur FC
 2026-12-14,SA,Atalanta BC,Genoa CFC
 2026-12-14,SA,Juventus FC,AC Monza
+2026-12-14,UG-UPL,KCCA FC,Entebbe UPPC FC
+2026-12-14,UG-UPL,Kataka FC,Ntugasaze FC
+2026-12-14,UG-UPL,Police FC,BUL FC
+2026-12-15,UG-UPL,UPDF FC,Kigezi Homeboyz FC
+2026-12-17,UG-UPL,BUL FC,Maroons FC
 2026-12-18,BL1,FC Bayern München,SV Werder Bremen
 2026-12-18,SA,Frosinone Calcio,SS Lazio
 2026-12-18,SA,US Lecce,FC Internazionale Milano
+2026-12-18,UG-FWSL,Uganda Martyrs H/S WFC,Amus College WFC
+2026-12-18,UG-UPL,Express FC,Police FC
+2026-12-18,UG-UPL,Kataka FC,Kigezi Homeboyz FC
+2026-12-18,UG-UPL,NEC FC,Entebbe UPPC FC
+2026-12-18,UG-UPL,URA FC,Mbarara City FC
 2026-12-19,BL1,1. FSV Mainz 05,1. FC Köln
 2026-12-19,BL1,Bayer 04 Leverkusen,Eintracht Frankfurt
 2026-12-19,BL1,FC Augsburg,SC Paderborn 07
@@ -67,6 +89,9 @@ date,competition,home_team,away_team
 2026-12-19,SA,AC Milan,Como 1907
 2026-12-19,SA,AS Roma,Juventus FC
 2026-12-19,SA,US Sassuolo Calcio,Parma Calcio 1913
+2026-12-19,UG-FWSL,Kawempe Muslim Ladies FC,KCCA Women FC
+2026-12-19,UG-FWSL,She-Corporate FC,Rines SS WFC
+2026-12-19,UG-FWSL,St. Noa Girls-Zana FC,Lady Doves FC
 2026-12-20,BL1,1. FC Union Berlin,TSG 1899 Hoffenheim
 2026-12-20,BL1,FC Schalke 04,Borussia Mönchengladbach
 2026-12-20,BL1,SC Freiburg,VfB Stuttgart
@@ -84,8 +109,23 @@ date,competition,home_team,away_team
 2026-12-20,SA,Genoa CFC,Udinese Calcio
 2026-12-20,SA,Torino FC,Cagliari Calcio
 2026-12-20,SA,Venezia FC,AC Monza
+2026-12-20,UG-FBL,Onduparaka FC,Kaaro Karungi FC
+2026-12-20,UG-FBL,Pakwach Young Stars FC,CATDA FC
+2026-12-20,UG-FBL,Rwenzori Lions FC,Calvary FC
+2026-12-20,UG-FBL,SC Volcanoes,Buwambo United FC
+2026-12-20,UG-FBL,Young Elephant Academy FC,Amus College FC
+2026-12-20,UG-FWSL,Jinja United WFC,Makerere University WFC
+2026-12-20,UG-FWSL,She Maroons FC,URA Ladies FC
+2026-12-20,UG-UPL,SC Villa,KCCA FC
+2026-12-20,UG-UPL,UPDF FC,Blacks Power FC
 2026-12-21,PD,Athletic Club,Real Betis Balompié
 2026-12-21,PL,Chelsea FC,Aston Villa FC
+2026-12-22,UG-UPL,Maroons FC,Express FC
+2026-12-22,UG-UPL,Mbarara City FC,BUL FC
+2026-12-22,UG-UPL,Police FC,URA FC
+2026-12-23,UG-UPL,Kigezi Homeboyz FC,Blacks Power FC
+2026-12-23,UG-UPL,Lugazi FC,Kataka FC
+2026-12-23,UG-UPL,Ntugasaze FC,UPDF FC
 2026-12-26,PL,Aston Villa FC,Leeds United FC
 2026-12-26,PL,Everton FC,Sunderland AFC
 2026-12-26,PL,Fulham FC,Brighton & Hove Albion FC
@@ -106,6 +146,12 @@ date,competition,home_team,away_team
 2026-12-30,PL,Ipswich Town FC,Chelsea FC
 2026-12-30,PL,Manchester United FC,Sunderland AFC
 2026-12-30,PL,Newcastle United FC,Nottingham Forest FC
+2026-12-30,UG-FWSL,KCCA Women FC,Amus College WFC
+2026-12-30,UG-FWSL,Kawempe Muslim Ladies FC,She-Corporate FC
+2026-12-30,UG-FWSL,Lady Doves FC,Jinja United WFC
+2026-12-30,UG-FWSL,Makerere University WFC,She Maroons FC
+2026-12-30,UG-FWSL,Rines SS WFC,St. Noa Girls-Zana FC
+2026-12-30,UG-FWSL,URA Ladies FC,Uganda Martyrs H/S WFC
 2027-01-01,PL,Leeds United FC,Everton FC
 2027-01-02,FL1,AS Monaco FC,OGC Nice
 2027-01-02,FL1,ES Troyes AC,Stade Rennais FC 1901
@@ -354,6 +400,7 @@ date,competition,home_team,away_team
 2027-01-30,PL,Chelsea FC,Nottingham Forest FC
 2027-01-30,PL,Liverpool FC,Everton FC
 2027-01-30,PL,Newcastle United FC,Brighton & Hove Albion FC
+2027-01-30,UG-FWEL-CENTRAL,Dream Girls Soccer Academy,UCU Lady Cardinals FC
 2027-01-31,FL1,Olympique Lyonnais,Lille OSC
 2027-01-31,FL1,Olympique de Marseille,ES Troyes AC
 2027-01-31,FL1,Stade Rennais FC 1901,FC Lorient
@@ -382,6 +429,9 @@ date,competition,home_team,away_team
 2027-01-31,SA,Torino FC,Frosinone Calcio
 2027-01-31,SA,US Sassuolo Calcio,Como 1907
 2027-01-31,SA,Udinese Calcio,Bologna FC 1909
+2027-01-31,UG-FWEL-CENTRAL,PISGBC Queens FC,Asubo Ladies FC
+2027-01-31,UG-FWEL-CENTRAL,Police Women FC,Luweero Giant Queens FC
+2027-01-31,UG-FWEL-CENTRAL,UPDF Women FC,Wakiso Hills WFC
 2027-02-01,PL,Brentford FC,Manchester United FC
 2027-02-06,BL1,Bayer 04 Leverkusen,FC Augsburg
 2027-02-06,BL1,Borussia Mönchengladbach,SC Freiburg
