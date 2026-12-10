@@ -19,7 +19,7 @@ DATA = Path("data")
 DATA.mkdir(exist_ok=True)
 PAST_DAYS = 14
 FUTURE_DAYS = 99
-CHUNK_DAYS = 14
+CHUNK_DAYS = 10
 REQUEST_DELAY_SECONDS = 6
 
 
@@ -123,11 +123,11 @@ def save_csv(path, columns, rows):
 
 def self_test():
     start = datetime(2026, 1, 1).date()
-    chunks = list(date_chunks(start, start + timedelta(days=30), 14))
+    chunks = list(date_chunks(start, start + timedelta(days=30), 10))
     assert chunks == [
-        (start, start + timedelta(days=14)),
-        (start + timedelta(days=14), start + timedelta(days=28)),
-        (start + timedelta(days=28), start + timedelta(days=30)),
+        (start, start + timedelta(days=10)),
+        (start + timedelta(days=10), start + timedelta(days=20)),
+        (start + timedelta(days=20), start + timedelta(days=30)),
     ]
     sample = [{
         "id": 7, "utcDate": "2026-01-02T15:00:00Z", "status": "FINISHED",
