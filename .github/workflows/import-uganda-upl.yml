@@ -2,6 +2,12 @@ name: Import Uganda Premier League results
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "import_uganda_upl.py"
+      - ".github/workflows/import-uganda-upl.yml"
 
 permissions:
   contents: write
