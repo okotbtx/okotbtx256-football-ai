@@ -42,7 +42,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 <div class="toolbar">
  <div class="tabs" role="tablist" aria-label="Fixture filter">
   <button class="tab active" data-filter="all" type="button">All matches</button>
-  <button class="tab" data-filter="today" type="button">Today</button>
+  <button class="tab" data-filter="popularbets" type="button">Popular bets</button>
   <button class="tab" data-filter="upcoming" type="button">Upcoming</button>
   <button class="tab" data-filter="highconfidence" type="button">65%+ likely</button>
   <button class="tab" data-filter="played" type="button">Played</button>
@@ -208,15 +208,17 @@ function render(){
  if(filter==='compare'){renderComparison();return;}
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
  let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||m.competition===league));
- if(filter==='today')rows=rows.filter(m=>m.date===today);
+ if(filter==='popularbets')rows=rows.filter(m=>m.date>=today&&m.status!=='fixture_only'&&Math.max(Number(m.home_win)||0,Number(m.away_win)||0)>=65);
  if(filter==='upcoming')rows=rows.filter(m=>m.date>=today);
  if(filter==='highconfidence')rows=rows.filter(m=>m.date>=today&&m.status!=='fixture_only'&&Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)>=65);
- rows.sort((a,b)=>filter==='highconfidence'?Math.max(Number(b.home_win)||0,Number(b.draw)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.draw)||0,Number(a.away_win)||0)||(a.date||'').localeCompare(b.date||''):(a.date||'').localeCompare(b.date||''));
- $('listTitle').textContent=filter==='today'?'Today’s matches':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 65%+':'Available predictions';
+ rows.sort((a,b)=>(filter==='highconfidence'?Math.max(Number(b.home_win)||0,Number(b.draw)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.draw)||0,Number(a.away_win)||0):filter==='popularbets'?Math.max(Number(b.home_win)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.away_win)||0):(a.date||'').localeCompare(b.date||''))||(a.date||'').localeCompare(b.date||''));
+ $('listTitle').textContent=filter==='popularbets'?'Popular bets · likely home/away wins (65%+)':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 65%+':'Available predictions';
  $('countLabel').textContent=rows.length+' matches';
  matchesEl.innerHTML='';
  if(!rows.length){
-  if(filter==='highconfidence'){
+  if(filter==='popularbets'){
+   matchesEl.innerHTML='<div class="empty">No upcoming home or away win currently meets the 65% confidence threshold. The threshold has not been lowered, and draw-only predictions are not shown as a likely win.</div>';
+  }else if(filter==='highconfidence'){
    const eligible=all.filter(m=>m.date>=today&&m.status!=='fixture_only');
    const top=eligible.map(m=>({match:m,probability:Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)})).sort((a,b)=>b.probability-a.probability)[0];
    const detail=top?' Highest available: '+top.match.home_team+' vs '+top.match.away_team+' · '+top.probability.toFixed(1)+'%.':' No eligible upcoming forecasts are currently available.';
