@@ -224,25 +224,7 @@ function render(){
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
   foot.append(xg,score);card.append(top,teams,markets,foot);
   if(m.status!=='fixture_only'){
-   const statsPanel=document.createElement('div');statsPanel.style.cssText='margin-top:12px;padding:10px;border:1px solid var(--border,#344054);border-radius:10px;font-size:12px';
-   const statsTitle=document.createElement('strong');statsTitle.textContent='Recent form & match statistics';statsPanel.append(statsTitle);
-   const statsGrid=document.createElement('div');statsGrid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px';
-   const addTeamStats=(name,data)=>{
-    const section=document.createElement('div');
-    const heading=document.createElement('b');heading.textContent=name;section.append(heading);
-    const form=document.createElement('div');form.style.cssText='margin-top:4px;color:var(--text,#fff)';
-    const available=data&&Number(data.matches)>0;
-    form.textContent='Last '+(available?data.matches:0)+' · '+(available?(data.form||'—'):'Not enough verified history');
-    const goals=document.createElement('div');goals.style.cssText='margin-top:4px;color:var(--muted,#98a2b3)';
-    goals.textContent=available?'Scored '+metricValue(data.goals_scored_avg)+' / conceded '+metricValue(data.goals_conceded_avg)+' per match':'Goals stats unavailable';
-    section.append(form,goals);statsGrid.append(section);
-   };
-   addTeamStats(m.home_team,m.home_recent_stats);addTeamStats(m.away_team,m.away_recent_stats);
-   statsPanel.append(statsGrid);
    card.append(buildDetailedStats(m));
-   const source=document.createElement('div');source.style.cssText='margin-top:8px;color:var(--muted,#98a2b3);font-size:10px';
-   source.textContent='Source: '+(m.statistics_source||'verified match results')+' · xG shown above is model-estimated.';
-   statsPanel.append(source);card.append(statsPanel);
    const picks=createOkotPicks(m);if(picks)card.append(picks);
   }else{const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(note);}
   matchesEl.append(card);
