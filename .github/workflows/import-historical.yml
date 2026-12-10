@@ -2,6 +2,12 @@ name: Import historical results
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "import_uganda_history.py"
+      - ".github/workflows/import-historical.yml"
 
 concurrency:
   group: okot-football-ai-data-update
