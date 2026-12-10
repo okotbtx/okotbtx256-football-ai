@@ -17,11 +17,11 @@ DATA = Path("data")
 DATA.mkdir(exist_ok=True)
 PAST_DAYS = 90
 FUTURE_DAYS = 14
-INCLUDES = "participants;league;state;scores;statistics.type;lineups.details.type;sidelined.player;sidelined.type;venue;referees"
+INCLUDES = "participants;league;state;scores;statistics;lineups;sidelined;venue;referees"
 
 
 def sportmonks_get(path, params=None):
-    query = {"api_token": TOKEN, "include": INCLUDES, "per_page": 100}
+    query = {"api_token": TOKEN, "include": INCLUDES, "per_page": 50}
     if params:
         query.update(params)
     url = BASE + path + "?" + urllib.parse.urlencode(query, safe=";,:")
@@ -29,8 +29,12 @@ def sportmonks_get(path, params=None):
         "Accept": "application/json",
         "User-Agent": "OkotFootballAI/1.0",
     })
-    with urllib.request.urlopen(request, timeout=60) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        details = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Sportmonks API HTTP {exc.code}: {details}") from exc
     if not isinstance(payload, dict) or "data" not in payload:
         message = payload.get("message", payload.get("error", "Unexpected Sportmonks response")) if isinstance(payload, dict) else "Invalid API response"
         raise RuntimeError(str(message))
