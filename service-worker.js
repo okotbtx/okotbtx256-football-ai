@@ -1,4 +1,4 @@
-const CACHE_NAME="okot-football-ai-v17";
+const CACHE_NAME="okot-football-ai-v18";
 const APP_FILES=["./","./index.html","./login.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)));
@@ -11,16 +11,18 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
  const url=new URL(event.request.url);
  if(event.request.method!=="GET"||url.origin!==self.location.origin)return;
- if(url.pathname.endsWith("/data/predictions.json")){
+ if(url.pathname.endsWith("/data/predictions.json")||url.pathname.endsWith("/data/fixtures.csv")){
   event.respondWith((async()=>{
    const cache=await caches.open(CACHE_NAME);
-   const cached=await cache.match(event.request);
-   const refresh=fetch(event.request).then(response=>{
-    if(response.ok)cache.put(event.request,response.clone());
-    return response;
-   });
-   if(cached){event.waitUntil(refresh.catch(()=>{}));return cached;}
-   return refresh;
+   try{
+    const fresh=await fetch(event.request,{cache:"no-store"});
+    if(fresh.ok)await cache.put(event.request,fresh.clone());
+    return fresh;
+   }catch(error){
+    const cached=await cache.match(event.request);
+    if(cached)return cached;
+    throw error;
+   }
   })());
   return;
  }
