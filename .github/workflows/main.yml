@@ -52,7 +52,7 @@ jobs:
       - name: Validate cross-provider team-name matching
         run: |
           python - <<'PY'
-          from predict import team_key
+          from predict import team_key, competition_key
           pairs = [
               ("Fulham FC", "Fulham"),
               ("AFC Bournemouth", "Bournemouth"),
@@ -64,6 +64,10 @@ jobs:
           for left, right in pairs:
               assert team_key(left) == team_key(right), (left, right, team_key(left), team_key(right))
           assert team_key("Manchester City") != team_key("Manchester United")
+          assert competition_key("Premier League") == "PL"
+          assert competition_key("Bundesliga") == "BL1"
+          assert competition_key("La Liga") == "PD"
+          assert competition_key("Serie A") == "SA"
           print("SELF-TEST PASS: provider team-name variants match safely.")
           PY
 
