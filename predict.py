@@ -374,10 +374,13 @@ def predict():
         else:
             stats, avg_home, avg_away = global_stats, global_home, global_away
             recent_form = build_recent_form(results, today)
-            global_fallbacks += 1
 
         if (home not in stats or away not in stats
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
+            missing_teams = [
+                team for team in (home, away)
+                if team not in stats or stats[team]["played"] < MIN_TEAM_MATCHES
+            ]
             predictions.append({
                 "date": fixture_date.isoformat(),
                 "competition": competition,
@@ -390,10 +393,18 @@ def predict():
                 "most_likely_score": None,
                 "status": "fixture_only",
                 "statistics_source": "No verified team-level historical results",
+                "forecast_reason": (
+                    "Insufficient verified history (minimum "
+                    f"{MIN_TEAM_MATCHES} matches per team) for: "
+                    + ", ".join(missing_teams)
+                ),
                 "model": "Fixture listing; forecast withheld until both teams have sufficient verified history",
             })
             skipped += 1
             continue
+
+        if stats is global_stats:
+            global_fallbacks += 1
         elo_ratings = elo_snapshots.get(fixture_date, {})
         home_recent_stats = build_recent_match_stats(
             results, fixture_date, home,
