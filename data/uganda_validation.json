@@ -7,6 +7,12 @@
   "accuracy_pct": 51.14,
   "multiclass_brier_score": 0.20404,
   "log_loss": 1.02062,
+  "historical_frequency_baseline": {
+    "accuracy_pct": 40.91,
+    "multiclass_brier_score": 0.2219,
+    "log_loss": 1.09667,
+    "brier_difference_model_minus_baseline": -0.01786
+  },
   "actual_outcomes": {
     "home": 36,
     "away": 29,
