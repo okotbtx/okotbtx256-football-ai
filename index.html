@@ -17,7 +17,7 @@
 .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:13px;margin:27px 0 14px}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:transparent;border:0;padding:0;border-radius:0;width:100%}.tab{display:flex;align-items:center;justify-content:center;min-height:66px;border:1px solid #29465a;background:linear-gradient(145deg,#112b3b,#0c1d2b);color:#b1c4d0;padding:12px 9px;border-radius:13px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;text-align:center;box-shadow:0 3px 10px #0002;transition:background .16s,border-color .16s,transform .16s}.tab:hover{border-color:#397665;transform:translateY(-1px)}.tab.active{background:linear-gradient(145deg,#1c493e,#12352f);border-color:#3b9875;color:#a5f4ce;font-weight:800;box-shadow:inset 0 0 0 1px #3b987533,0 4px 14px #0003}.tools{display:flex;gap:8px;flex:1;justify-content:flex-end;width:100%}.tools input,.tools select{min-width:0;background:#0d2030;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;outline:none}.tools input{width:min(250px,100%)}.tools input:focus,.tools select:focus{border-color:#3a9d79}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 10px}.section-head h3{font-size:15px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
 #matches{transition:opacity .16s ease}.load-more-wrap{grid-column:1/-1;display:flex;justify-content:center;padding:8px 0 18px}.load-more{border:1px solid #2d6557;background:#102d29;color:#a5f4ce;border-radius:10px;padding:11px 20px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.load-more:active{transform:scale(.98)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.match{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;transition:border-color .18s,transform .18s}.match:hover{border-color:#376c65;transform:translateY(-1px)}.match-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px}.league{display:inline-flex;align-items:center;max-width:75%;padding:4px 8px;border:1px solid #265044;border-radius:7px;background:#102d29;color:#a5f4ce;font-size:10px;font-weight:800;letter-spacing:.35px;line-height:1.3}.date{white-space:nowrap}.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:18px 0 16px}.team{font-size:15px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}.team:last-child{text-align:right}.versus{font-size:10px;color:#7892a4;font-weight:800}.markets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.market{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:9px 8px;min-width:0}.market label{display:block;color:#8ea5b5;font-size:10px;white-space:nowrap}.market b{display:block;font-size:18px;margin-top:2px;letter-spacing:-.4px}.market.primary b{color:var(--green)}.market.secondary b{color:var(--cyan)}.match-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid #1b3446;color:#8ea5b5;font-size:11px}.match-foot strong{color:#d9e8ef;font-weight:650}.empty,.error{grid-column:1/-1;text-align:center;padding:35px 18px;color:var(--muted);background:var(--panel);border:1px dashed #2b4558;border-radius:15px}
-.value-checker{margin-top:12px;padding:11px;background:#0b1b28;border:1px solid #28475a;border-radius:11px}.value-title{font-size:11px;font-weight:800;color:#c8dbe5;margin-bottom:8px}.value-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,.7fr);gap:8px}.value-controls select,.value-controls input{width:100%;min-width:0;background:#102536;border:1px solid #29465a;border-radius:8px;padding:9px;color:var(--text);font:inherit;font-size:12px}.value-result{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.45}.value-result strong{color:var(--text)}.value-result.good{color:#8df0bd}.value-result.bad{color:#f5c66b}
+
 footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer strong{color:#a9c2d0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:24px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tab{min-height:62px;padding:10px 6px;font-size:12px}.tools{width:100%;justify-content:stretch}.tools input{flex:1;width:auto}.tools select{max-width:125px}.toolbar{margin-top:22px}.topbar{padding-top:16px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{min-height:58px;padding:9px 6px}.match{padding:13px}.team{font-size:14px}}
@@ -86,53 +86,8 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
-let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],betpawaOdds={},visibleLimit=40,searchTimer=null;
+let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],visibleLimit=40,searchTimer=null;
 const pct=v=>(v===null||v===undefined||v==='')?'—':(Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—');
-const valueMarketFields=[['Home win','home_win'],['Draw','draw'],['Away win','away_win'],['Over 2.5','over_2_5'],['Under 2.5','under_2_5'],['BTTS Yes','btts_yes'],['BTTS No','btts_no']];
-let savedValueChecks={};
-try{savedValueChecks=JSON.parse(localStorage.getItem('okot-value-checks-v1')||'{}')||{};}catch(e){savedValueChecks={};}
-function valueCheckKey(m){return [m.date,m.competition,m.home_team,m.away_team].join('|');}
-function updateValueResult(panel){
- const market=panel.querySelector('.value-market'),oddsInput=panel.querySelector('.bookmaker-odds'),result=panel.querySelector('.value-result');
- const probability=Number(market.selectedOptions[0]?.dataset.probability),odds=Number(oddsInput.value);
- result.className='value-result';
- if(!oddsInput.value||!Number.isFinite(odds)||odds<=1||!Number.isFinite(probability)||probability<=0){result.textContent='Enter the bookmaker decimal odds to calculate fair odds and potential value.';return;}
- const p=probability/100,fair=1/p,edge=(p*odds-1)*100;
- const status=edge>2?'Potential value':edge>=-2?'Near fair value':'Below fair value';
- result.className='value-result '+(edge>2?'good':edge< -2?'bad':'');
- result.innerHTML='<strong>'+status+'</strong> · Fair odds: '+fair.toFixed(2)+' · Estimated edge: '+(edge>0?'+':'')+edge.toFixed(1)+'%';
-}
-function getAutoOdds(m){return betpawaOdds.matches?.find(o=>o.date===m.date&&normalizeTeam(o.home_team)===normalizeTeam(m.home_team)&&normalizeTeam(o.away_team)===normalizeTeam(m.away_team))||null;}
-function normalizeTeam(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|sc|afc|cf|club)\b/g,'').replace(/[^a-z0-9]/g,'');}
-function createValueChecker(m){
- const auto=getAutoOdds(m);
- const options=valueMarketFields.filter(([label,key])=>m[key]!==null&&m[key]!==undefined&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>0);
- if(!options.length)return null;
- const key=valueCheckKey(m),saved=savedValueChecks[key]||{};
- const panel=document.createElement('section');panel.className='value-checker';panel.dataset.valueKey=key;
- const title=document.createElement('div');title.className='value-title';title.textContent='BETPAWA UGANDA · VALUE BET CHECKER';
- const controls=document.createElement('div');controls.className='value-controls';
- const select=document.createElement('select');select.className='value-market';select.setAttribute('aria-label','Select betting market');
- options.forEach(([label,field])=>{const option=document.createElement('option');option.value=field;option.textContent=label+' · '+Number(m[field]).toFixed(1)+'%';option.dataset.probability=m[field];select.append(option);});
- if(options.some(([,field])=>field===saved.market))select.value=saved.market;
- const odds=document.createElement('input');odds.className='bookmaker-odds';odds.type='number';odds.min='1.01';odds.step='0.01';odds.inputMode='decimal';odds.placeholder='BetPawa decimal odds';odds.setAttribute('aria-label','BetPawa Uganda decimal odds');
- const autoStatus=document.createElement('div');autoStatus.className='value-result';
- function fillAuto(){const field=select.value;const price=auto?.odds?.[field];if(price&&Number(price)>1){odds.value=Number(price).toFixed(2);odds.dataset.auto='true';autoStatus.textContent='Automatic BetPawa price · updated '+(auto.updated_at?new Date(auto.updated_at).toLocaleString():'time unavailable')+'.';}else{odds.value=saved.market===field?(saved.odds||''):'';odds.dataset.auto='false';autoStatus.textContent='No BetPawa price for this market. Enter the odds manually if available.';}}
- if(auto){fillAuto();autoStatus.textContent='Automatic BetPawa price · updated '+(auto.updated_at?new Date(auto.updated_at).toLocaleString():'time unavailable')+'.';}
- else{odds.value=saved.odds||'';autoStatus.textContent='BetPawa odds unavailable for this match. You can enter the price manually.';}
- controls.append(select,odds);
- const result=document.createElement('div');result.className='value-result';
- const note=document.createElement('div');note.className='value-result';note.textContent='Value estimate = model probability × decimal odds − 1. Not a guarantee of profit.';
- panel.append(title,controls,autoStatus,result,note);
- select.addEventListener('change',()=>{if(auto){fillAuto();updateValueResult(panel);}saveValueCheck(panel);});
- updateValueResult(panel);return panel;
-}
-function saveValueCheck(panel){
- const key=panel.dataset.valueKey,market=panel.querySelector('.value-market').value,odds=panel.querySelector('.bookmaker-odds').value;
- savedValueChecks[key]={market,odds};
- try{localStorage.setItem('okot-value-checks-v1',JSON.stringify(savedValueChecks));}catch(e){}
- updateValueResult(panel);
-}
 const competitionLabel=code=>({'PL':'Premier League (England)','BL1':'Bundesliga (Germany)','CL':'UEFA Champions League','FL1':'Ligue 1 (France)','PD':'LaLiga (Spain)','SA':'Serie A (Italy)','UG-UPL':'Uganda Premier League','UG-FBL':'FUFA Big League','UG-FWSL':'FUFA Women Super League','UG-FWEL-CENTRAL':'FUFA Women Elite League · Central'})[code]||code;
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=dateKey(new Date());
@@ -250,7 +205,7 @@ function render(){
   const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
-  foot.append(xg,score);card.append(top,teams,markets,foot);if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(note);}else{const picks=createOkotPicks(m);if(picks)card.append(picks);const valueChecker=createValueChecker(m);if(valueChecker)card.append(valueChecker);}matchesEl.append(card);
+  foot.append(xg,score);card.append(top,teams,markets,foot);if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(note);}else{const picks=createOkotPicks(m);if(picks)card.append(picks);}matchesEl.append(card);
  }
  appendLoadMore(rows,Math.min(rows.length,visibleLimit),render);
 }
@@ -293,8 +248,6 @@ function renderComparison(){
 }
 
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{if(filter===btn.dataset.filter)return;filter=btn.dataset.filter;visibleLimit=40;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
-matchesEl.addEventListener('input',event=>{if(event.target.classList.contains('bookmaker-odds'))saveValueCheck(event.target.closest('.value-checker'));});
-matchesEl.addEventListener('change',event=>{if(event.target.classList.contains('value-market'))saveValueCheck(event.target.closest('.value-checker'));});
 searchEl.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{visibleLimit=40;render();},180);});competitionEl.addEventListener('change',()=>{visibleLimit=40;render();});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 // Load the essential predictions first; optional played history must never block fixtures.
@@ -312,7 +265,6 @@ fetch('./data/predictions.json',{cache:'default'})
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
-fetch('./data/odds.json',{cache:'default'}).then(r=>r.ok?r.json():null).then(data=>{betpawaOdds=data||{};}).catch(()=>{betpawaOdds={};});
 const loadOptionalData=()=>Promise.all([
  fetch('./data/forebet_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('./data/sofascore_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
