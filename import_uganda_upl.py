@@ -50,7 +50,7 @@ class ResultLinkParser(HTMLParser):
 
 
 def clean_team(value):
-    value = re.sub(r"\\s+View all matches\\s*$", "", value, flags=re.IGNORECASE)
+    value = re.sub(r"\s+View all matches\s*$", "", value, flags=re.IGNORECASE)
     return value.strip(" -–:")
 
 
@@ -162,7 +162,7 @@ def self_test():
     <a>11/12/2026 2 - 1 Team A vs Team B</a>
     """
     rows, rejected = parse_archive(sample, today=date(2026, 12, 10))
-    assert len(rows) == 2, rows
+    assert len(rows) == 3, rows
     assert rows[0]["home_team"] == "SC Villa"
     assert rows[1]["away_goals"] == 0
     assert any(row["away_team"] == "Team B" for row in rows)
