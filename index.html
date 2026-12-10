@@ -140,12 +140,14 @@ function renderPlayed(){
 function getDoubleChance(m){const h=Number(m.home_win),d=Number(m.draw),a=Number(m.away_win);if([m.home_win,m.draw,m.away_win].some(v=>v===null||v===undefined||v==='')||![h,d,a].every(Number.isFinite))return null;return {'Double chance 1X':h+d,'Double chance 12':h+a,'Double chance X2':d+a};}
 function createOkotPicks(m){
  if(m.status==='fixture_only')return null;
+ const dc=getDoubleChance(m)||{};
  const groups=[
-  [['Home win','home_win'],['Draw','draw'],['Away win','away_win']],
-  [['Over 2.5','over_2_5'],['Under 2.5','under_2_5']],
-  [['BTTS Yes','btts_yes'],['BTTS No','btts_no']]
+  [['Home win',m.home_win],['Draw',m.draw],['Away win',m.away_win]],
+  [['Double chance 1X',dc['Double chance 1X']],['Double chance 12',dc['Double chance 12']],['Double chance X2',dc['Double chance X2']]],
+  [['Over 2.5',m.over_2_5],['Under 2.5',m.under_2_5]],
+  [['BTTS Yes',m.btts_yes],['BTTS No',m.btts_no]]
  ];
- const candidates=groups.map(group=>group.map(([label,key])=>({label,probability:Number(m[key])})).filter(x=>Number.isFinite(x.probability)&&x.probability>0&&x.probability<=100).sort((a,b)=>b.probability-a.probability)[0]).filter(Boolean).sort((a,b)=>b.probability-a.probability).slice(0,2);
+ const candidates=groups.map(group=>group.map(([label,value])=>({label,probability:Number(value)})).filter(x=>Number.isFinite(x.probability)&&x.probability>0&&x.probability<=100).sort((a,b)=>b.probability-a.probability)[0]).filter(Boolean).sort((a,b)=>b.probability-a.probability).slice(0,2);
  if(!candidates.length)return null;
  const panel=document.createElement('section');panel.className='okot-picks';
  const heading=document.createElement('div');heading.className='okot-picks-title';heading.textContent="OKOT TOP "+candidates.length+" PICKS · MODEL FAIR ODDS";
