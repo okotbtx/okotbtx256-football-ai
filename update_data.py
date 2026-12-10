@@ -134,6 +134,20 @@ def main():
         # account cannot access the global match-list endpoint.
         print(f"Broader fixture feed unavailable; using preferred competitions only: {error}")
 
+    # Add the curated local-league schedule published by FUFA and the Uganda
+    # Premier League. This remains separate from the international API feed.
+    local_path = DATA / "local_fixtures.csv"
+    if local_path.exists():
+        with local_path.open(newline="", encoding="utf-8-sig") as handle:
+            local_rows = list(csv.DictReader(handle))
+        for row in local_rows:
+            if (row.get("date") and row.get("competition")
+                    and row.get("home_team") and row.get("away_team")):
+                if row["date"] >= today.isoformat():
+                    fixtures.append({key: row[key] for key in
+                                     ("date", "competition", "home_team", "away_team")})
+        print(f"Local Ugandan league fixtures loaded: {sum(1 for row in local_rows if row.get('date') and row['date'] >= today.isoformat())}")
+
     # Keep the last good dataset if the API returns no completed matches.
     if not results:
         raise RuntimeError(
