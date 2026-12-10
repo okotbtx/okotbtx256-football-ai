@@ -16,7 +16,7 @@ TOKEN = os.environ.get("SPORTMONKS_API_TOKEN", "").strip()
 DATA = Path("data")
 DATA.mkdir(exist_ok=True)
 PAST_DAYS = 90
-FUTURE_DAYS = 14
+FUTURE_DAYS = 9  # Keep the requested range below Sportmonks' 100-day maximum.
 INCLUDES = "participants;league;state;scores;statistics;lineups;sidelined;venue;referees"
 
 
