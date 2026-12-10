@@ -1,1141 +1,1132 @@
 date,competition,home_team,away_team
+2026-12-11,BL1,Hamburger SV,FC Schalke 04
+2026-12-11,FL1,AJ Auxerre,Toulouse FC
+2026-12-11,PD,Elche CF,Sevilla FC
+2026-12-11,SA,Udinese Calcio,Frosinone Calcio
+2026-12-12,BL1,1. FC Köln,RB Leipzig
+2026-12-12,BL1,Borussia Dortmund,FC Augsburg
+2026-12-12,BL1,Borussia Mönchengladbach,Eintracht Frankfurt
+2026-12-12,BL1,SC Paderborn 07,SV 07 Elversberg
+2026-12-12,BL1,VfB Stuttgart,1. FC Union Berlin
+2026-12-12,FL1,Angers SCO,RC Strasbourg Alsace
+2026-12-12,FL1,Le Havre AC,Le Mans FC
+2026-12-12,FL1,OGC Nice,Racing Club de Lens
+2026-12-12,FL1,Paris Saint-Germain FC,Paris FC
+2026-12-12,FL1,Stade Brestois 29,ES Troyes AC
+2026-12-12,PD,Levante UD,Deportivo Alavés
+2026-12-12,PD,Málaga CF,FC Barcelona
+2026-12-12,PD,Real Betis Balompié,Real Racing Club de Santander
+2026-12-12,PD,Villarreal CF,Rayo Vallecano de Madrid
+2026-12-12,PL,Fulham FC,Brentford FC
 2026-12-12,PL,Ipswich Town FC,Newcastle United FC
 2026-12-12,PL,Liverpool FC,Leeds United FC
-2026-12-12,PL,Fulham FC,Brentford FC
 2026-12-12,PL,Manchester City FC,Chelsea FC
-2026-12-13,PL,Sunderland AFC,Nottingham Forest FC
-2026-12-13,PL,Brighton & Hove Albion FC,Everton FC
+2026-12-12,SA,Cagliari Calcio,Venezia FC
+2026-12-12,SA,Como 1907,Bologna FC 1909
+2026-12-12,SA,US Lecce,US Sassuolo Calcio
+2026-12-13,BL1,1. FSV Mainz 05,SC Freiburg
+2026-12-13,BL1,SV Werder Bremen,Bayer 04 Leverkusen
+2026-12-13,BL1,TSG 1899 Hoffenheim,FC Bayern München
+2026-12-13,FL1,FC Lorient,Lille OSC
+2026-12-13,FL1,Olympique Lyonnais,Olympique de Marseille
+2026-12-13,FL1,Stade Rennais FC 1901,AS Monaco FC
+2026-12-13,PD,Club Atlético de Madrid,Valencia CF
+2026-12-13,PD,RC Deportivo La Coruña,Athletic Club
+2026-12-13,PD,Real Madrid CF,CA Osasuna
+2026-12-13,PD,Real Sociedad de Fútbol,Getafe CF
 2026-12-13,PL,Arsenal FC,AFC Bournemouth
+2026-12-13,PL,Brighton & Hove Albion FC,Everton FC
 2026-12-13,PL,Coventry City FC,Aston Villa FC
 2026-12-13,PL,Crystal Palace FC,Manchester United FC
+2026-12-13,PL,Sunderland AFC,Nottingham Forest FC
+2026-12-13,SA,FC Internazionale Milano,Torino FC
+2026-12-13,SA,Parma Calcio 1913,ACF Fiorentina
+2026-12-13,SA,SS Lazio,AS Roma
+2026-12-13,SA,SSC Napoli,AC Milan
+2026-12-14,PD,RCD Espanyol de Barcelona,RC Celta de Vigo
 2026-12-14,PL,Hull City AFC,Tottenham Hotspur FC
+2026-12-14,SA,Atalanta BC,Genoa CFC
+2026-12-14,SA,Juventus FC,AC Monza
+2026-12-18,BL1,FC Bayern München,SV Werder Bremen
+2026-12-18,SA,Frosinone Calcio,SS Lazio
+2026-12-18,SA,US Lecce,FC Internazionale Milano
+2026-12-19,BL1,1. FSV Mainz 05,1. FC Köln
+2026-12-19,BL1,Bayer 04 Leverkusen,Eintracht Frankfurt
+2026-12-19,BL1,FC Augsburg,SC Paderborn 07
+2026-12-19,BL1,RB Leipzig,Borussia Dortmund
+2026-12-19,BL1,SV 07 Elversberg,Hamburger SV
+2026-12-19,PD,CA Osasuna,Villarreal CF
+2026-12-19,PD,FC Barcelona,Real Sociedad de Fútbol
+2026-12-19,PD,Sevilla FC,Real Racing Club de Santander
+2026-12-19,PD,Valencia CF,RCD Espanyol de Barcelona
+2026-12-19,PL,AFC Bournemouth,Coventry City FC
 2026-12-19,PL,Brentford FC,Newcastle United FC
 2026-12-19,PL,Leeds United FC,Fulham FC
-2026-12-19,PL,Manchester City FC,Hull City AFC
-2026-12-19,PL,AFC Bournemouth,Coventry City FC
 2026-12-19,PL,Liverpool FC,Tottenham Hotspur FC
+2026-12-19,PL,Manchester City FC,Hull City AFC
+2026-12-19,SA,AC Milan,Como 1907
+2026-12-19,SA,AS Roma,Juventus FC
+2026-12-19,SA,US Sassuolo Calcio,Parma Calcio 1913
+2026-12-20,BL1,1. FC Union Berlin,TSG 1899 Hoffenheim
+2026-12-20,BL1,FC Schalke 04,Borussia Mönchengladbach
+2026-12-20,BL1,SC Freiburg,VfB Stuttgart
+2026-12-20,PD,Deportivo Alavés,Elche CF
+2026-12-20,PD,Getafe CF,Levante UD
+2026-12-20,PD,RC Celta de Vigo,Club Atlético de Madrid
+2026-12-20,PD,RC Deportivo La Coruña,Real Madrid CF
+2026-12-20,PD,Rayo Vallecano de Madrid,Málaga CF
+2026-12-20,PL,Arsenal FC,Manchester United FC
 2026-12-20,PL,Brighton & Hove Albion FC,Ipswich Town FC
 2026-12-20,PL,Nottingham Forest FC,Everton FC
 2026-12-20,PL,Sunderland AFC,Crystal Palace FC
-2026-12-20,PL,Arsenal FC,Manchester United FC
+2026-12-20,SA,ACF Fiorentina,Bologna FC 1909
+2026-12-20,SA,Atalanta BC,SSC Napoli
+2026-12-20,SA,Genoa CFC,Udinese Calcio
+2026-12-20,SA,Torino FC,Cagliari Calcio
+2026-12-20,SA,Venezia FC,AC Monza
+2026-12-21,PD,Athletic Club,Real Betis Balompié
 2026-12-21,PL,Chelsea FC,Aston Villa FC
 2026-12-26,PL,Aston Villa FC,Leeds United FC
 2026-12-26,PL,Everton FC,Sunderland AFC
 2026-12-26,PL,Fulham FC,Brighton & Hove Albion FC
-2026-12-26,PL,Tottenham Hotspur FC,AFC Bournemouth
-2026-12-26,PL,Ipswich Town FC,Brentford FC
 2026-12-26,PL,Hull City AFC,Liverpool FC
+2026-12-26,PL,Ipswich Town FC,Brentford FC
 2026-12-26,PL,Newcastle United FC,Manchester City FC
+2026-12-26,PL,Tottenham Hotspur FC,AFC Bournemouth
 2026-12-27,PL,Coventry City FC,Chelsea FC
-2026-12-27,PL,Manchester United FC,Nottingham Forest FC
 2026-12-27,PL,Crystal Palace FC,Arsenal FC
+2026-12-27,PL,Manchester United FC,Nottingham Forest FC
+2026-12-29,PL,Everton FC,Manchester City FC
 2026-12-29,PL,Hull City AFC,Leeds United FC
 2026-12-29,PL,Tottenham Hotspur FC,Brighton & Hove Albion FC
-2026-12-29,PL,Everton FC,Manchester City FC
-2026-12-30,PL,Fulham FC,Arsenal FC
-2026-12-30,PL,Coventry City FC,Brentford FC
-2026-12-30,PL,Newcastle United FC,Nottingham Forest FC
-2026-12-30,PL,Manchester United FC,Sunderland AFC
-2026-12-30,PL,Crystal Palace FC,AFC Bournemouth
 2026-12-30,PL,Aston Villa FC,Liverpool FC
+2026-12-30,PL,Coventry City FC,Brentford FC
+2026-12-30,PL,Crystal Palace FC,AFC Bournemouth
+2026-12-30,PL,Fulham FC,Arsenal FC
 2026-12-30,PL,Ipswich Town FC,Chelsea FC
+2026-12-30,PL,Manchester United FC,Sunderland AFC
+2026-12-30,PL,Newcastle United FC,Nottingham Forest FC
 2027-01-01,PL,Leeds United FC,Everton FC
-2027-01-02,PL,Brighton & Hove Albion FC,Manchester United FC
-2027-01-02,PL,Brentford FC,Crystal Palace FC
+2027-01-02,FL1,AS Monaco FC,OGC Nice
+2027-01-02,FL1,ES Troyes AC,Stade Rennais FC 1901
+2027-01-02,FL1,FC Lorient,AJ Auxerre
+2027-01-02,FL1,Stade Brestois 29,Olympique de Marseille
+2027-01-02,FL1,Toulouse FC,Angers SCO
+2027-01-02,PD,Levante UD,Valencia CF
+2027-01-02,PD,RCD Espanyol de Barcelona,FC Barcelona
+2027-01-02,PD,Rayo Vallecano de Madrid,Club Atlético de Madrid
+2027-01-02,PD,Real Sociedad de Fútbol,CA Osasuna
+2027-01-02,PL,AFC Bournemouth,Aston Villa FC
 2027-01-02,PL,Arsenal FC,Ipswich Town FC
-2027-01-02,PL,Sunderland AFC,Hull City AFC
+2027-01-02,PL,Brentford FC,Crystal Palace FC
+2027-01-02,PL,Brighton & Hove Albion FC,Manchester United FC
 2027-01-02,PL,Liverpool FC,Coventry City FC
 2027-01-02,PL,Nottingham Forest FC,Fulham FC
-2027-01-02,PL,AFC Bournemouth,Aston Villa FC
-2027-01-03,PL,Chelsea FC,Newcastle United FC
-2027-01-03,PL,Manchester City FC,Tottenham Hotspur FC
-2027-01-05,PL,Arsenal FC,Brentford FC
-2027-01-05,PL,Brighton & Hove Albion FC,AFC Bournemouth
-2027-01-05,PL,Nottingham Forest FC,Hull City AFC
-2027-01-05,PL,Everton FC,Aston Villa FC
-2027-01-05,PL,Sunderland AFC,Liverpool FC
-2027-01-06,PL,Fulham FC,Tottenham Hotspur FC
-2027-01-06,PL,Crystal Palace FC,Chelsea FC
-2027-01-06,PL,Ipswich Town FC,Coventry City FC
-2027-01-06,PL,Leeds United FC,Manchester City FC
-2027-01-07,PL,Manchester United FC,Newcastle United FC
-2027-01-16,PL,Coventry City FC,Everton FC
-2027-01-16,PL,Manchester City FC,Nottingham Forest FC
-2027-01-16,PL,Chelsea FC,Sunderland AFC
-2027-01-16,PL,Liverpool FC,Crystal Palace FC
-2027-01-16,PL,Hull City AFC,Arsenal FC
-2027-01-16,PL,Newcastle United FC,Fulham FC
-2027-01-16,PL,Aston Villa FC,Manchester United FC
-2027-01-17,PL,AFC Bournemouth,Ipswich Town FC
-2027-01-17,PL,Tottenham Hotspur FC,Leeds United FC
-2027-01-18,PL,Brentford FC,Brighton & Hove Albion FC
-2027-01-23,PL,Ipswich Town FC,Hull City AFC
-2027-01-23,PL,Fulham FC,Aston Villa FC
-2027-01-23,PL,Arsenal FC,Newcastle United FC
-2027-01-23,PL,Brighton & Hove Albion FC,Manchester City FC
-2027-01-24,PL,Everton FC,Brentford FC
-2027-01-24,PL,Sunderland AFC,Coventry City FC
-2027-01-24,PL,Nottingham Forest FC,AFC Bournemouth
-2027-01-24,PL,Crystal Palace FC,Tottenham Hotspur FC
-2027-01-24,PL,Manchester United FC,Liverpool FC
-2027-01-25,PL,Leeds United FC,Chelsea FC
-2027-01-30,PL,Liverpool FC,Everton FC
-2027-01-30,PL,Newcastle United FC,Brighton & Hove Albion FC
-2027-01-30,PL,Aston Villa FC,Ipswich Town FC
-2027-01-30,PL,Chelsea FC,Nottingham Forest FC
-2027-01-31,PL,Tottenham Hotspur FC,Sunderland AFC
-2027-01-31,PL,Hull City AFC,Crystal Palace FC
-2027-01-31,PL,Coventry City FC,Leeds United FC
-2027-01-31,PL,AFC Bournemouth,Fulham FC
-2027-01-31,PL,Manchester City FC,Arsenal FC
-2027-02-01,PL,Brentford FC,Manchester United FC
-2027-02-06,PL,Arsenal FC,Liverpool FC
-2027-02-06,PL,Brighton & Hove Albion FC,Hull City AFC
-2027-02-06,PL,Sunderland AFC,Aston Villa FC
-2027-02-06,PL,Crystal Palace FC,Coventry City FC
-2027-02-06,PL,Ipswich Town FC,Tottenham Hotspur FC
-2027-02-06,PL,Everton FC,Newcastle United FC
-2027-02-06,PL,Fulham FC,Manchester City FC
-2027-02-06,PL,Leeds United FC,AFC Bournemouth
-2027-02-06,PL,Manchester United FC,Chelsea FC
-2027-02-06,PL,Nottingham Forest FC,Brentford FC
-2027-02-10,PL,Everton FC,Leeds United FC
-2027-02-10,PL,Coventry City FC,Liverpool FC
-2027-02-10,PL,Hull City AFC,Sunderland AFC
-2027-02-10,PL,Aston Villa FC,AFC Bournemouth
-2027-02-10,PL,Crystal Palace FC,Brentford FC
-2027-02-10,PL,Newcastle United FC,Chelsea FC
-2027-02-10,PL,Fulham FC,Nottingham Forest FC
-2027-02-10,PL,Tottenham Hotspur FC,Manchester City FC
-2027-02-10,PL,Manchester United FC,Brighton & Hove Albion FC
-2027-02-10,PL,Ipswich Town FC,Arsenal FC
-2027-02-20,PL,Manchester City FC,Newcastle United FC
-2027-02-20,PL,AFC Bournemouth,Crystal Palace FC
-2027-02-20,PL,Brentford FC,Coventry City FC
-2027-02-20,PL,Chelsea FC,Ipswich Town FC
-2027-02-20,PL,Liverpool FC,Hull City AFC
-2027-02-20,PL,Arsenal FC,Fulham FC
-2027-02-20,PL,Nottingham Forest FC,Manchester United FC
-2027-02-20,PL,Brighton & Hove Albion FC,Tottenham Hotspur FC
-2027-02-20,PL,Sunderland AFC,Everton FC
-2027-02-20,PL,Leeds United FC,Aston Villa FC
-2027-02-27,PL,Crystal Palace FC,Sunderland AFC
-2027-02-27,PL,Manchester United FC,Arsenal FC
-2027-02-27,PL,Ipswich Town FC,Brighton & Hove Albion FC
-2027-02-27,PL,Coventry City FC,AFC Bournemouth
-2027-02-27,PL,Everton FC,Nottingham Forest FC
-2027-02-27,PL,Fulham FC,Leeds United FC
-2027-02-27,PL,Aston Villa FC,Chelsea FC
-2027-02-27,PL,Tottenham Hotspur FC,Liverpool FC
-2027-02-27,PL,Newcastle United FC,Brentford FC
-2027-02-27,PL,Hull City AFC,Manchester City FC
-2027-03-03,PL,Nottingham Forest FC,Newcastle United FC
-2027-03-03,PL,AFC Bournemouth,Tottenham Hotspur FC
-2027-03-03,PL,Manchester City FC,Everton FC
-2027-03-03,PL,Arsenal FC,Crystal Palace FC
-2027-03-03,PL,Leeds United FC,Hull City AFC
-2027-03-03,PL,Sunderland AFC,Manchester United FC
-2027-03-03,PL,Liverpool FC,Aston Villa FC
-2027-03-03,PL,Brighton & Hove Albion FC,Fulham FC
-2027-03-03,PL,Brentford FC,Ipswich Town FC
-2027-03-03,PL,Chelsea FC,Coventry City FC
-2027-03-13,PL,Leeds United FC,Brighton & Hove Albion FC
-2027-03-13,PL,Tottenham Hotspur FC,Nottingham Forest FC
-2027-03-13,PL,Crystal Palace FC,Fulham FC
-2027-03-13,PL,Liverpool FC,Ipswich Town FC
-2027-03-13,PL,Coventry City FC,Manchester City FC
-2027-03-13,PL,AFC Bournemouth,Newcastle United FC
-2027-03-13,PL,Chelsea FC,Arsenal FC
-2027-03-13,PL,Aston Villa FC,Hull City AFC
-2027-03-13,PL,Manchester United FC,Everton FC
-2027-03-13,PL,Sunderland AFC,Brentford FC
-2027-03-20,PL,Brentford FC,AFC Bournemouth
-2027-03-20,PL,Brighton & Hove Albion FC,Coventry City FC
-2027-03-20,PL,Manchester City FC,Manchester United FC
-2027-03-20,PL,Ipswich Town FC,Crystal Palace FC
-2027-03-20,PL,Arsenal FC,Sunderland AFC
-2027-03-20,PL,Fulham FC,Liverpool FC
-2027-03-20,PL,Hull City AFC,Chelsea FC
-2027-03-20,PL,Nottingham Forest FC,Aston Villa FC
-2027-03-20,PL,Everton FC,Tottenham Hotspur FC
-2027-03-20,PL,Newcastle United FC,Leeds United FC
-2027-04-10,PL,Sunderland AFC,Ipswich Town FC
-2027-04-10,PL,Leeds United FC,Nottingham Forest FC
-2027-04-10,PL,Manchester United FC,Hull City AFC
-2027-04-10,PL,Chelsea FC,Fulham FC
-2027-04-10,PL,Liverpool FC,Newcastle United FC
-2027-04-10,PL,Coventry City FC,Arsenal FC
-2027-04-10,PL,AFC Bournemouth,Manchester City FC
-2027-04-10,PL,Crystal Palace FC,Everton FC
-2027-04-10,PL,Tottenham Hotspur FC,Brentford FC
-2027-04-10,PL,Aston Villa FC,Brighton & Hove Albion FC
-2027-04-17,PL,Brighton & Hove Albion FC,Chelsea FC
-2027-04-17,PL,Fulham FC,Sunderland AFC
-2027-04-17,PL,Brentford FC,Leeds United FC
-2027-04-17,PL,Nottingham Forest FC,Liverpool FC
-2027-04-17,PL,Hull City AFC,Coventry City FC
-2027-04-17,PL,Arsenal FC,Aston Villa FC
-2027-04-17,PL,Ipswich Town FC,Manchester United FC
-2027-04-17,PL,Manchester City FC,Crystal Palace FC
-2027-04-17,PL,Newcastle United FC,Tottenham Hotspur FC
-2027-04-17,PL,Everton FC,AFC Bournemouth
-2027-04-24,PL,Chelsea FC,Manchester City FC
-2027-04-24,PL,AFC Bournemouth,Arsenal FC
-2027-04-24,PL,Tottenham Hotspur FC,Hull City AFC
-2027-04-24,PL,Manchester United FC,Crystal Palace FC
-2027-04-24,PL,Everton FC,Brighton & Hove Albion FC
-2027-04-24,PL,Nottingham Forest FC,Sunderland AFC
-2027-04-24,PL,Newcastle United FC,Ipswich Town FC
-2027-04-24,PL,Aston Villa FC,Coventry City FC
-2027-04-24,PL,Brentford FC,Fulham FC
-2027-04-24,PL,Leeds United FC,Liverpool FC
-2027-05-01,PL,Sunderland AFC,Newcastle United FC
-2027-05-01,PL,Brighton & Hove Albion FC,Nottingham Forest FC
-2027-05-01,PL,Coventry City FC,Manchester United FC
-2027-05-01,PL,Hull City AFC,AFC Bournemouth
-2027-05-01,PL,Manchester City FC,Brentford FC
-2027-05-01,PL,Fulham FC,Everton FC
-2027-05-01,PL,Liverpool FC,Chelsea FC
-2027-05-01,PL,Arsenal FC,Tottenham Hotspur FC
-2027-05-01,PL,Crystal Palace FC,Aston Villa FC
-2027-05-01,PL,Ipswich Town FC,Leeds United FC
-2027-05-08,PL,Manchester City FC,Liverpool FC
-2027-05-08,PL,Leeds United FC,Arsenal FC
-2027-05-08,PL,Fulham FC,Ipswich Town FC
-2027-05-08,PL,Nottingham Forest FC,Crystal Palace FC
-2027-05-08,PL,Brentford FC,Aston Villa FC
-2027-05-08,PL,Newcastle United FC,Coventry City FC
-2027-05-08,PL,Brighton & Hove Albion FC,Sunderland AFC
-2027-05-08,PL,Tottenham Hotspur FC,Chelsea FC
-2027-05-08,PL,Everton FC,Hull City AFC
-2027-05-08,PL,AFC Bournemouth,Manchester United FC
-2027-05-15,PL,Hull City AFC,Fulham FC
-2027-05-15,PL,Manchester United FC,Leeds United FC
-2027-05-15,PL,Crystal Palace FC,Brighton & Hove Albion FC
-2027-05-15,PL,Aston Villa FC,Newcastle United FC
-2027-05-15,PL,Chelsea FC,Everton FC
-2027-05-15,PL,Coventry City FC,Tottenham Hotspur FC
-2027-05-15,PL,Sunderland AFC,AFC Bournemouth
-2027-05-15,PL,Liverpool FC,Brentford FC
-2027-05-15,PL,Ipswich Town FC,Manchester City FC
-2027-05-15,PL,Arsenal FC,Nottingham Forest FC
-2027-05-23,PL,Brentford FC,Hull City AFC
-2027-05-23,PL,Newcastle United FC,Crystal Palace FC
-2027-05-23,PL,Tottenham Hotspur FC,Manchester United FC
-2027-05-23,PL,Leeds United FC,Sunderland AFC
-2027-05-23,PL,Brighton & Hove Albion FC,Liverpool FC
-2027-05-23,PL,Nottingham Forest FC,Ipswich Town FC
-2027-05-23,PL,AFC Bournemouth,Chelsea FC
-2027-05-23,PL,Fulham FC,Coventry City FC
-2027-05-23,PL,Everton FC,Arsenal FC
-2027-05-23,PL,Manchester City FC,Aston Villa FC
-2027-05-30,PL,Ipswich Town FC,Everton FC
-2027-05-30,PL,Arsenal FC,Brighton & Hove Albion FC
-2027-05-30,PL,Liverpool FC,AFC Bournemouth
-2027-05-30,PL,Coventry City FC,Nottingham Forest FC
-2027-05-30,PL,Aston Villa FC,Tottenham Hotspur FC
-2027-05-30,PL,Hull City AFC,Newcastle United FC
-2027-05-30,PL,Manchester United FC,Fulham FC
-2027-05-30,PL,Sunderland AFC,Manchester City FC
-2027-05-30,PL,Chelsea FC,Brentford FC
-2027-05-30,PL,Crystal Palace FC,Leeds United FC
-2026-12-11,PD,Elche CF,Sevilla FC
-2026-12-12,PD,Levante UD,Deportivo Alavés
-2026-12-12,PD,Villarreal CF,Rayo Vallecano de Madrid
-2026-12-12,PD,Málaga CF,FC Barcelona
-2026-12-12,PD,Real Betis Balompié,Real Racing Club de Santander
-2026-12-13,PD,Club Atlético de Madrid,Valencia CF
-2026-12-13,PD,RC Deportivo La Coruña,Athletic Club
-2026-12-13,PD,Real Sociedad de Fútbol,Getafe CF
-2026-12-13,PD,Real Madrid CF,CA Osasuna
-2026-12-14,PD,RCD Espanyol de Barcelona,RC Celta de Vigo
-2026-12-19,PD,Sevilla FC,Real Racing Club de Santander
-2026-12-19,PD,Valencia CF,RCD Espanyol de Barcelona
-2026-12-19,PD,CA Osasuna,Villarreal CF
-2026-12-19,PD,FC Barcelona,Real Sociedad de Fútbol
-2026-12-20,PD,Rayo Vallecano de Madrid,Málaga CF
-2026-12-20,PD,RC Celta de Vigo,Club Atlético de Madrid
-2026-12-20,PD,Getafe CF,Levante UD
-2026-12-20,PD,Deportivo Alavés,Elche CF
-2026-12-20,PD,RC Deportivo La Coruña,Real Madrid CF
-2026-12-21,PD,Athletic Club,Real Betis Balompié
-2027-01-02,PD,Rayo Vallecano de Madrid,Club Atlético de Madrid
-2027-01-02,PD,Levante UD,Valencia CF
-2027-01-02,PD,Real Sociedad de Fútbol,CA Osasuna
-2027-01-02,PD,RCD Espanyol de Barcelona,FC Barcelona
-2027-01-03,PD,Villarreal CF,Sevilla FC
-2027-01-03,PD,Real Madrid CF,Getafe CF
-2027-01-03,PD,Real Racing Club de Santander,Athletic Club
-2027-01-03,PD,Málaga CF,Elche CF
-2027-01-03,PD,RC Celta de Vigo,RC Deportivo La Coruña
-2027-01-04,PD,Real Betis Balompié,Deportivo Alavés
-2027-01-10,PD,Athletic Club,Villarreal CF
-2027-01-10,PD,Elche CF,Getafe CF
-2027-01-10,PD,Real Madrid CF,Levante UD
-2027-01-10,PD,CA Osasuna,FC Barcelona
-2027-01-10,PD,RC Deportivo La Coruña,Rayo Vallecano de Madrid
-2027-01-10,PD,Club Atlético de Madrid,Real Racing Club de Santander
-2027-01-10,PD,Deportivo Alavés,Real Sociedad de Fútbol
-2027-01-10,PD,Sevilla FC,RC Celta de Vigo
-2027-01-10,PD,RCD Espanyol de Barcelona,Real Betis Balompié
-2027-01-10,PD,Valencia CF,Málaga CF
-2027-01-17,PD,Málaga CF,Real Madrid CF
-2027-01-17,PD,FC Barcelona,Elche CF
-2027-01-17,PD,Villarreal CF,Deportivo Alavés
-2027-01-17,PD,Real Racing Club de Santander,CA Osasuna
-2027-01-17,PD,Levante UD,RCD Espanyol de Barcelona
-2027-01-17,PD,RC Celta de Vigo,Valencia CF
-2027-01-17,PD,Getafe CF,Athletic Club
-2027-01-17,PD,Rayo Vallecano de Madrid,Sevilla FC
-2027-01-17,PD,Real Betis Balompié,RC Deportivo La Coruña
-2027-01-17,PD,Club Atlético de Madrid,Real Sociedad de Fútbol
-2027-01-24,PD,Real Madrid CF,Real Betis Balompié
-2027-01-24,PD,Getafe CF,CA Osasuna
-2027-01-24,PD,Valencia CF,Sevilla FC
-2027-01-24,PD,Elche CF,Rayo Vallecano de Madrid
-2027-01-24,PD,Deportivo Alavés,FC Barcelona
-2027-01-24,PD,Real Sociedad de Fútbol,Málaga CF
-2027-01-24,PD,Real Racing Club de Santander,RC Celta de Vigo
-2027-01-24,PD,Athletic Club,Levante UD
-2027-01-24,PD,RCD Espanyol de Barcelona,Villarreal CF
-2027-01-24,PD,RC Deportivo La Coruña,Club Atlético de Madrid
-2027-01-31,PD,Real Betis Balompié,Elche CF
-2027-01-31,PD,Rayo Vallecano de Madrid,Real Madrid CF
-2027-01-31,PD,Club Atlético de Madrid,RCD Espanyol de Barcelona
-2027-01-31,PD,RC Celta de Vigo,Getafe CF
-2027-01-31,PD,Villarreal CF,Real Racing Club de Santander
-2027-01-31,PD,Levante UD,Real Sociedad de Fútbol
-2027-01-31,PD,FC Barcelona,Valencia CF
-2027-01-31,PD,Sevilla FC,Athletic Club
-2027-01-31,PD,CA Osasuna,RC Deportivo La Coruña
-2027-01-31,PD,Málaga CF,Deportivo Alavés
-2027-02-07,PD,Athletic Club,CA Osasuna
-2027-02-07,PD,Deportivo Alavés,RC Celta de Vigo
-2027-02-07,PD,Real Betis Balompié,Sevilla FC
-2027-02-07,PD,Elche CF,Levante UD
-2027-02-07,PD,RCD Espanyol de Barcelona,Rayo Vallecano de Madrid
-2027-02-07,PD,Getafe CF,Villarreal CF
-2027-02-07,PD,RC Deportivo La Coruña,Málaga CF
-2027-02-07,PD,Valencia CF,Real Racing Club de Santander
-2027-02-14,PD,Sevilla FC,RCD Espanyol de Barcelona
-2027-02-14,PD,CA Osasuna,Club Atlético de Madrid
-2027-02-14,PD,RC Celta de Vigo,Rayo Vallecano de Madrid
-2027-02-14,PD,Villarreal CF,FC Barcelona
-2027-02-14,PD,Real Sociedad de Fútbol,Real Betis Balompié
-2027-02-14,PD,Elche CF,RC Deportivo La Coruña
-2027-02-14,PD,Valencia CF,Deportivo Alavés
-2027-02-14,PD,Levante UD,Málaga CF
-2027-02-14,PD,Real Racing Club de Santander,Getafe CF
-2027-02-14,PD,Real Madrid CF,Athletic Club
-2027-02-21,PD,Deportivo Alavés,Real Racing Club de Santander
-2027-02-21,PD,Málaga CF,Real Betis Balompié
-2027-02-21,PD,Villarreal CF,Valencia CF
-2027-02-21,PD,FC Barcelona,Levante UD
-2027-02-21,PD,Athletic Club,RC Celta de Vigo
-2027-02-21,PD,RCD Espanyol de Barcelona,CA Osasuna
-2027-02-21,PD,Sevilla FC,Real Madrid CF
-2027-02-21,PD,Club Atlético de Madrid,Elche CF
-2027-02-21,PD,RC Deportivo La Coruña,Real Sociedad de Fútbol
-2027-02-21,PD,Rayo Vallecano de Madrid,Getafe CF
-2027-02-28,PD,RC Celta de Vigo,RCD Espanyol de Barcelona
-2027-02-28,PD,Levante UD,RC Deportivo La Coruña
-2027-02-28,PD,Málaga CF,Club Atlético de Madrid
-2027-02-28,PD,CA Osasuna,Sevilla FC
-2027-02-28,PD,Real Madrid CF,Valencia CF
-2027-02-28,PD,Getafe CF,Deportivo Alavés
-2027-02-28,PD,Athletic Club,FC Barcelona
-2027-02-28,PD,Real Racing Club de Santander,Rayo Vallecano de Madrid
-2027-02-28,PD,Real Betis Balompié,Villarreal CF
-2027-02-28,PD,Real Sociedad de Fútbol,Elche CF
-2027-03-07,PD,FC Barcelona,Real Betis Balompié
-2027-03-07,PD,Elche CF,Málaga CF
-2027-03-07,PD,Deportivo Alavés,Athletic Club
-2027-03-07,PD,Rayo Vallecano de Madrid,CA Osasuna
-2027-03-07,PD,Sevilla FC,Real Sociedad de Fútbol
-2027-03-07,PD,Club Atlético de Madrid,RC Celta de Vigo
-2027-03-07,PD,Villarreal CF,Real Madrid CF
-2027-03-07,PD,Valencia CF,Levante UD
-2027-03-07,PD,RC Deportivo La Coruña,Getafe CF
-2027-03-07,PD,RCD Espanyol de Barcelona,Real Racing Club de Santander
-2027-03-14,PD,CA Osasuna,RC Celta de Vigo
-2027-03-14,PD,Elche CF,Villarreal CF
-2027-03-14,PD,Deportivo Alavés,Sevilla FC
-2027-03-14,PD,Athletic Club,Valencia CF
-2027-03-14,PD,Real Betis Balompié,Levante UD
-2027-03-14,PD,Real Racing Club de Santander,Club Atlético de Madrid
-2027-03-14,PD,Málaga CF,Rayo Vallecano de Madrid
-2027-03-14,PD,Getafe CF,Real Sociedad de Fútbol
-2027-03-14,PD,FC Barcelona,RC Deportivo La Coruña
-2027-03-14,PD,Real Madrid CF,RCD Espanyol de Barcelona
-2027-03-21,PD,Villarreal CF,Málaga CF
-2027-03-21,PD,Sevilla FC,Elche CF
-2027-03-21,PD,Levante UD,CA Osasuna
-2027-03-21,PD,RC Celta de Vigo,Real Madrid CF
-2027-03-21,PD,Rayo Vallecano de Madrid,FC Barcelona
-2027-03-21,PD,Real Sociedad de Fútbol,Deportivo Alavés
-2027-03-21,PD,RCD Espanyol de Barcelona,Athletic Club
-2027-03-21,PD,Real Racing Club de Santander,Real Betis Balompié
-2027-03-21,PD,Valencia CF,RC Deportivo La Coruña
-2027-03-21,PD,Club Atlético de Madrid,Getafe CF
-2027-04-04,PD,Levante UD,Rayo Vallecano de Madrid
-2027-04-04,PD,FC Barcelona,Sevilla FC
-2027-04-04,PD,Málaga CF,CA Osasuna
-2027-04-04,PD,Athletic Club,Real Racing Club de Santander
-2027-04-04,PD,RC Deportivo La Coruña,Villarreal CF
-2027-04-04,PD,Real Sociedad de Fútbol,Valencia CF
-2027-04-04,PD,Elche CF,Deportivo Alavés
-2027-04-04,PD,Real Madrid CF,Club Atlético de Madrid
-2027-04-04,PD,Getafe CF,RCD Espanyol de Barcelona
-2027-04-04,PD,Real Betis Balompié,RC Celta de Vigo
-2027-04-11,PD,Rayo Vallecano de Madrid,Real Sociedad de Fútbol
-2027-04-11,PD,RCD Espanyol de Barcelona,Málaga CF
-2027-04-11,PD,Villarreal CF,Athletic Club
-2027-04-11,PD,Deportivo Alavés,Real Betis Balompié
-2027-04-11,PD,Valencia CF,Getafe CF
-2027-04-11,PD,Sevilla FC,RC Deportivo La Coruña
-2027-04-11,PD,RC Celta de Vigo,Elche CF
-2027-04-11,PD,Real Racing Club de Santander,FC Barcelona
-2027-04-11,PD,CA Osasuna,Real Madrid CF
-2027-04-11,PD,Club Atlético de Madrid,Levante UD
-2027-04-18,PD,Club Atlético de Madrid,Sevilla FC
-2027-04-18,PD,FC Barcelona,RCD Espanyol de Barcelona
-2027-04-18,PD,Levante UD,Villarreal CF
-2027-04-18,PD,Real Sociedad de Fútbol,Real Racing Club de Santander
-2027-04-18,PD,Málaga CF,Valencia CF
-2027-04-18,PD,RC Deportivo La Coruña,RC Celta de Vigo
-2027-04-18,PD,Elche CF,CA Osasuna
-2027-04-18,PD,Deportivo Alavés,Rayo Vallecano de Madrid
-2027-04-18,PD,Real Betis Balompié,Athletic Club
-2027-04-18,PD,Getafe CF,Real Madrid CF
-2027-04-21,PD,Getafe CF,Real Betis Balompié
-2027-04-21,PD,Valencia CF,Rayo Vallecano de Madrid
-2027-04-21,PD,RC Celta de Vigo,FC Barcelona
-2027-04-21,PD,CA Osasuna,Deportivo Alavés
-2027-04-21,PD,Real Madrid CF,Elche CF
-2027-04-21,PD,Athletic Club,RC Deportivo La Coruña
-2027-04-21,PD,Real Racing Club de Santander,Málaga CF
-2027-04-21,PD,Villarreal CF,Club Atlético de Madrid
-2027-04-21,PD,Sevilla FC,Levante UD
-2027-04-21,PD,RCD Espanyol de Barcelona,Real Sociedad de Fútbol
-2027-05-02,PD,RC Deportivo La Coruña,Real Racing Club de Santander
-2027-05-02,PD,RC Celta de Vigo,Sevilla FC
-2027-05-02,PD,Real Sociedad de Fútbol,Athletic Club
-2027-05-02,PD,FC Barcelona,CA Osasuna
-2027-05-02,PD,Rayo Vallecano de Madrid,Villarreal CF
-2027-05-02,PD,Málaga CF,Getafe CF
-2027-05-02,PD,Real Betis Balompié,Valencia CF
-2027-05-02,PD,Elche CF,RCD Espanyol de Barcelona
-2027-05-02,PD,Levante UD,Real Madrid CF
-2027-05-02,PD,Club Atlético de Madrid,Deportivo Alavés
-2027-05-09,PD,Valencia CF,Club Atlético de Madrid
-2027-05-09,PD,CA Osasuna,Real Sociedad de Fútbol
-2027-05-09,PD,Deportivo Alavés,Levante UD
-2027-05-09,PD,Athletic Club,Málaga CF
-2027-05-09,PD,Real Racing Club de Santander,Sevilla FC
-2027-05-09,PD,Rayo Vallecano de Madrid,RC Deportivo La Coruña
-2027-05-09,PD,Real Betis Balompié,RCD Espanyol de Barcelona
-2027-05-09,PD,Real Madrid CF,FC Barcelona
-2027-05-09,PD,Getafe CF,Elche CF
-2027-05-09,PD,Villarreal CF,RC Celta de Vigo
-2027-05-16,PD,Club Atlético de Madrid,Rayo Vallecano de Madrid
-2027-05-16,PD,Sevilla FC,Villarreal CF
-2027-05-16,PD,Real Sociedad de Fútbol,FC Barcelona
-2027-05-16,PD,Elche CF,Athletic Club
-2027-05-16,PD,Málaga CF,RC Celta de Vigo
-2027-05-16,PD,RC Deportivo La Coruña,Deportivo Alavés
-2027-05-16,PD,Levante UD,Getafe CF
-2027-05-16,PD,RCD Espanyol de Barcelona,Valencia CF
-2027-05-16,PD,Real Madrid CF,Real Racing Club de Santander
-2027-05-16,PD,CA Osasuna,Real Betis Balompié
-2027-05-23,PD,Club Atlético de Madrid,Athletic Club
-2027-05-23,PD,Deportivo Alavés,Real Madrid CF
-2027-05-23,PD,Sevilla FC,Getafe CF
-2027-05-23,PD,Villarreal CF,CA Osasuna
-2027-05-23,PD,Real Racing Club de Santander,Levante UD
-2027-05-23,PD,RC Deportivo La Coruña,RCD Espanyol de Barcelona
-2027-05-23,PD,Rayo Vallecano de Madrid,Real Betis Balompié
-2027-05-23,PD,FC Barcelona,Málaga CF
-2027-05-23,PD,Valencia CF,Elche CF
-2027-05-23,PD,RC Celta de Vigo,Real Sociedad de Fútbol
-2027-05-30,PD,Levante UD,RC Celta de Vigo
-2027-05-30,PD,Real Madrid CF,RC Deportivo La Coruña
-2027-05-30,PD,Real Betis Balompié,Club Atlético de Madrid
-2027-05-30,PD,Real Sociedad de Fútbol,Villarreal CF
-2027-05-30,PD,Málaga CF,Sevilla FC
-2027-05-30,PD,Elche CF,Real Racing Club de Santander
-2027-05-30,PD,Athletic Club,Rayo Vallecano de Madrid
-2027-05-30,PD,RCD Espanyol de Barcelona,Deportivo Alavés
-2027-05-30,PD,Getafe CF,FC Barcelona
-2027-05-30,PD,CA Osasuna,Valencia CF
-2026-12-11,BL1,Hamburger SV,FC Schalke 04
-2026-12-12,BL1,SC Paderborn 07,SV 07 Elversberg
-2026-12-12,BL1,VfB Stuttgart,1. FC Union Berlin
-2026-12-12,BL1,Borussia Dortmund,FC Augsburg
-2026-12-12,BL1,1. FC Köln,RB Leipzig
-2026-12-12,BL1,Borussia Mönchengladbach,Eintracht Frankfurt
-2026-12-13,BL1,1. FSV Mainz 05,SC Freiburg
-2026-12-13,BL1,TSG 1899 Hoffenheim,FC Bayern München
-2026-12-13,BL1,SV Werder Bremen,Bayer 04 Leverkusen
-2026-12-18,BL1,FC Bayern München,SV Werder Bremen
-2026-12-19,BL1,SV 07 Elversberg,Hamburger SV
-2026-12-19,BL1,Bayer 04 Leverkusen,Eintracht Frankfurt
-2026-12-19,BL1,1. FSV Mainz 05,1. FC Köln
-2026-12-19,BL1,FC Augsburg,SC Paderborn 07
-2026-12-19,BL1,RB Leipzig,Borussia Dortmund
-2026-12-20,BL1,SC Freiburg,VfB Stuttgart
-2026-12-20,BL1,1. FC Union Berlin,TSG 1899 Hoffenheim
-2026-12-20,BL1,FC Schalke 04,Borussia Mönchengladbach
-2027-01-08,BL1,Borussia Dortmund,1. FSV Mainz 05
-2027-01-09,BL1,VfB Stuttgart,FC Augsburg
-2027-01-09,BL1,1. FC Köln,SC Freiburg
-2027-01-09,BL1,Eintracht Frankfurt,FC Schalke 04
-2027-01-09,BL1,TSG 1899 Hoffenheim,SV 07 Elversberg
-2027-01-09,BL1,SC Paderborn 07,RB Leipzig
-2027-01-09,BL1,Borussia Mönchengladbach,FC Bayern München
-2027-01-10,BL1,SV Werder Bremen,1. FC Union Berlin
-2027-01-10,BL1,Hamburger SV,Bayer 04 Leverkusen
-2027-01-12,BL1,RB Leipzig,VfB Stuttgart
-2027-01-12,BL1,1. FSV Mainz 05,TSG 1899 Hoffenheim
-2027-01-12,BL1,FC Augsburg,Borussia Mönchengladbach
-2027-01-12,BL1,1. FC Köln,Borussia Dortmund
-2027-01-13,BL1,SV 07 Elversberg,Eintracht Frankfurt
-2027-01-13,BL1,SC Freiburg,Hamburger SV
-2027-01-13,BL1,1. FC Union Berlin,SC Paderborn 07
-2027-01-13,BL1,FC Bayern München,Bayer 04 Leverkusen
-2027-01-14,BL1,FC Schalke 04,SV Werder Bremen
-2027-01-15,BL1,VfB Stuttgart,1. FSV Mainz 05
-2027-01-16,BL1,SC Paderborn 07,1. FC Köln
-2027-01-16,BL1,TSG 1899 Hoffenheim,RB Leipzig
-2027-01-16,BL1,Hamburger SV,FC Augsburg
-2027-01-16,BL1,Borussia Mönchengladbach,1. FC Union Berlin
-2027-01-16,BL1,Borussia Dortmund,SC Freiburg
-2027-01-16,BL1,Eintracht Frankfurt,FC Bayern München
-2027-01-17,BL1,SV Werder Bremen,SV 07 Elversberg
-2027-01-17,BL1,Bayer 04 Leverkusen,FC Schalke 04
-2027-01-22,BL1,SV Werder Bremen,SC Freiburg
-2027-01-23,BL1,SC Paderborn 07,1. FSV Mainz 05
-2027-01-23,BL1,FC Schalke 04,FC Augsburg
-2027-01-23,BL1,VfB Stuttgart,FC Bayern München
-2027-01-23,BL1,Borussia Mönchengladbach,RB Leipzig
-2027-01-23,BL1,Hamburger SV,Borussia Dortmund
-2027-01-24,BL1,Eintracht Frankfurt,1. FC Union Berlin
-2027-01-24,BL1,Bayer 04 Leverkusen,SV 07 Elversberg
-2027-01-24,BL1,TSG 1899 Hoffenheim,1. FC Köln
-2027-01-30,BL1,SV 07 Elversberg,Borussia Mönchengladbach
-2027-01-30,BL1,FC Augsburg,Eintracht Frankfurt
-2027-01-30,BL1,1. FSV Mainz 05,Hamburger SV
-2027-01-30,BL1,RB Leipzig,SV Werder Bremen
-2027-01-30,BL1,1. FC Köln,VfB Stuttgart
-2027-01-30,BL1,1. FC Union Berlin,Bayer 04 Leverkusen
-2027-01-30,BL1,SC Freiburg,SC Paderborn 07
-2027-01-30,BL1,Borussia Dortmund,TSG 1899 Hoffenheim
-2027-01-30,BL1,FC Bayern München,FC Schalke 04
-2027-02-06,BL1,Eintracht Frankfurt,1. FSV Mainz 05
-2027-02-06,BL1,Borussia Mönchengladbach,SC Freiburg
-2027-02-06,BL1,FC Schalke 04,1. FC Union Berlin
-2027-02-06,BL1,Hamburger SV,RB Leipzig
-2027-02-06,BL1,Bayer 04 Leverkusen,FC Augsburg
-2027-02-06,BL1,SV Werder Bremen,1. FC Köln
-2027-02-06,BL1,VfB Stuttgart,TSG 1899 Hoffenheim
-2027-02-06,BL1,FC Bayern München,SV 07 Elversberg
-2027-02-06,BL1,SC Paderborn 07,Borussia Dortmund
-2027-02-13,BL1,1. FC Köln,Hamburger SV
-2027-02-13,BL1,1. FSV Mainz 05,Borussia Mönchengladbach
-2027-02-13,BL1,1. FC Union Berlin,FC Bayern München
-2027-02-13,BL1,SV 07 Elversberg,FC Schalke 04
-2027-02-13,BL1,Borussia Dortmund,VfB Stuttgart
-2027-02-13,BL1,TSG 1899 Hoffenheim,SC Paderborn 07
-2027-02-13,BL1,SC Freiburg,Eintracht Frankfurt
-2027-02-13,BL1,FC Augsburg,SV Werder Bremen
-2027-02-13,BL1,RB Leipzig,Bayer 04 Leverkusen
-2027-02-20,BL1,FC Schalke 04,SC Freiburg
-2027-02-20,BL1,VfB Stuttgart,SC Paderborn 07
-2027-02-20,BL1,Borussia Mönchengladbach,1. FC Köln
-2027-02-20,BL1,SV Werder Bremen,Borussia Dortmund
-2027-02-20,BL1,Hamburger SV,TSG 1899 Hoffenheim
-2027-02-20,BL1,Bayer 04 Leverkusen,1. FSV Mainz 05
-2027-02-20,BL1,Eintracht Frankfurt,RB Leipzig
-2027-02-20,BL1,FC Bayern München,FC Augsburg
-2027-02-20,BL1,SV 07 Elversberg,1. FC Union Berlin
-2027-02-27,BL1,VfB Stuttgart,Hamburger SV
-2027-02-27,BL1,1. FC Köln,Eintracht Frankfurt
-2027-02-27,BL1,SC Freiburg,Bayer 04 Leverkusen
-2027-02-27,BL1,FC Augsburg,SV 07 Elversberg
-2027-02-27,BL1,1. FSV Mainz 05,FC Schalke 04
-2027-02-27,BL1,TSG 1899 Hoffenheim,Borussia Mönchengladbach
-2027-02-27,BL1,SC Paderborn 07,SV Werder Bremen
-2027-02-27,BL1,RB Leipzig,FC Bayern München
-2027-02-27,BL1,Borussia Dortmund,1. FC Union Berlin
-2027-03-03,BL1,Eintracht Frankfurt,Borussia Dortmund
-2027-03-03,BL1,FC Schalke 04,1. FC Köln
-2027-03-03,BL1,Bayer 04 Leverkusen,TSG 1899 Hoffenheim
-2027-03-03,BL1,FC Bayern München,SC Freiburg
-2027-03-03,BL1,SV Werder Bremen,1. FSV Mainz 05
-2027-03-03,BL1,1. FC Union Berlin,FC Augsburg
-2027-03-03,BL1,SV 07 Elversberg,RB Leipzig
-2027-03-03,BL1,Borussia Mönchengladbach,VfB Stuttgart
-2027-03-03,BL1,Hamburger SV,SC Paderborn 07
-2027-03-06,BL1,Borussia Dortmund,FC Bayern München
-2027-03-06,BL1,SC Freiburg,FC Augsburg
-2027-03-06,BL1,1. FSV Mainz 05,SV 07 Elversberg
-2027-03-06,BL1,Hamburger SV,Eintracht Frankfurt
-2027-03-06,BL1,VfB Stuttgart,Bayer 04 Leverkusen
-2027-03-06,BL1,RB Leipzig,FC Schalke 04
-2027-03-06,BL1,SC Paderborn 07,Borussia Mönchengladbach
-2027-03-06,BL1,1. FC Köln,1. FC Union Berlin
-2027-03-06,BL1,TSG 1899 Hoffenheim,SV Werder Bremen
-2027-03-13,BL1,1. FC Union Berlin,SC Freiburg
-2027-03-13,BL1,SV 07 Elversberg,Borussia Dortmund
-2027-03-13,BL1,Eintracht Frankfurt,SC Paderborn 07
-2027-03-13,BL1,FC Augsburg,RB Leipzig
-2027-03-13,BL1,Borussia Mönchengladbach,Hamburger SV
-2027-03-13,BL1,SV Werder Bremen,VfB Stuttgart
-2027-03-13,BL1,FC Schalke 04,TSG 1899 Hoffenheim
-2027-03-13,BL1,FC Bayern München,1. FSV Mainz 05
-2027-03-13,BL1,Bayer 04 Leverkusen,1. FC Köln
-2027-03-20,BL1,1. FC Köln,FC Bayern München
-2027-03-20,BL1,TSG 1899 Hoffenheim,Eintracht Frankfurt
-2027-03-20,BL1,Borussia Dortmund,Borussia Mönchengladbach
-2027-03-20,BL1,1. FSV Mainz 05,FC Augsburg
-2027-03-20,BL1,VfB Stuttgart,FC Schalke 04
-2027-03-20,BL1,RB Leipzig,1. FC Union Berlin
-2027-03-20,BL1,SC Freiburg,SV 07 Elversberg
-2027-03-20,BL1,Hamburger SV,SV Werder Bremen
-2027-03-20,BL1,SC Paderborn 07,Bayer 04 Leverkusen
-2027-04-03,BL1,RB Leipzig,SC Freiburg
-2027-04-03,BL1,SV 07 Elversberg,1. FC Köln
-2027-04-03,BL1,FC Bayern München,Hamburger SV
-2027-04-03,BL1,FC Augsburg,TSG 1899 Hoffenheim
-2027-04-03,BL1,Borussia Mönchengladbach,SV Werder Bremen
-2027-04-03,BL1,Eintracht Frankfurt,VfB Stuttgart
-2027-04-03,BL1,1. FC Union Berlin,1. FSV Mainz 05
-2027-04-03,BL1,Bayer 04 Leverkusen,Borussia Dortmund
-2027-04-03,BL1,FC Schalke 04,SC Paderborn 07
-2027-04-10,BL1,VfB Stuttgart,SV 07 Elversberg
-2027-04-10,BL1,SC Paderborn 07,FC Bayern München
-2027-04-10,BL1,TSG 1899 Hoffenheim,SC Freiburg
-2027-04-10,BL1,1. FSV Mainz 05,RB Leipzig
-2027-04-10,BL1,SV Werder Bremen,Eintracht Frankfurt
-2027-04-10,BL1,Borussia Dortmund,FC Schalke 04
-2027-04-10,BL1,Hamburger SV,1. FC Union Berlin
-2027-04-10,BL1,Borussia Mönchengladbach,Bayer 04 Leverkusen
-2027-04-10,BL1,1. FC Köln,FC Augsburg
-2027-04-17,BL1,Bayer 04 Leverkusen,SV Werder Bremen
-2027-04-17,BL1,Eintracht Frankfurt,Borussia Mönchengladbach
-2027-04-17,BL1,1. FC Union Berlin,VfB Stuttgart
-2027-04-17,BL1,FC Bayern München,TSG 1899 Hoffenheim
-2027-04-17,BL1,FC Schalke 04,Hamburger SV
-2027-04-17,BL1,SV 07 Elversberg,SC Paderborn 07
-2027-04-17,BL1,FC Augsburg,Borussia Dortmund
-2027-04-17,BL1,SC Freiburg,1. FSV Mainz 05
-2027-04-17,BL1,RB Leipzig,1. FC Köln
-2027-04-24,BL1,SV Werder Bremen,FC Bayern München
-2027-04-24,BL1,1. FC Köln,1. FSV Mainz 05
-2027-04-24,BL1,Hamburger SV,SV 07 Elversberg
-2027-04-24,BL1,Borussia Dortmund,RB Leipzig
-2027-04-24,BL1,TSG 1899 Hoffenheim,1. FC Union Berlin
-2027-04-24,BL1,SC Paderborn 07,FC Augsburg
-2027-04-24,BL1,VfB Stuttgart,SC Freiburg
-2027-04-24,BL1,Borussia Mönchengladbach,FC Schalke 04
-2027-04-24,BL1,Eintracht Frankfurt,Bayer 04 Leverkusen
-2027-05-08,BL1,FC Schalke 04,Eintracht Frankfurt
-2027-05-08,BL1,RB Leipzig,SC Paderborn 07
-2027-05-08,BL1,SC Freiburg,1. FC Köln
-2027-05-08,BL1,1. FSV Mainz 05,Borussia Dortmund
-2027-05-08,BL1,FC Augsburg,VfB Stuttgart
-2027-05-08,BL1,1. FC Union Berlin,SV Werder Bremen
-2027-05-08,BL1,SV 07 Elversberg,TSG 1899 Hoffenheim
-2027-05-08,BL1,Bayer 04 Leverkusen,Hamburger SV
-2027-05-08,BL1,FC Bayern München,Borussia Mönchengladbach
-2027-05-15,BL1,Eintracht Frankfurt,SV 07 Elversberg
-2027-05-15,BL1,SC Paderborn 07,1. FC Union Berlin
-2027-05-15,BL1,VfB Stuttgart,RB Leipzig
-2027-05-15,BL1,Borussia Dortmund,1. FC Köln
-2027-05-15,BL1,Hamburger SV,SC Freiburg
-2027-05-15,BL1,Bayer 04 Leverkusen,FC Bayern München
-2027-05-15,BL1,SV Werder Bremen,FC Schalke 04
-2027-05-15,BL1,Borussia Mönchengladbach,FC Augsburg
-2027-05-15,BL1,TSG 1899 Hoffenheim,1. FSV Mainz 05
-2027-05-22,BL1,RB Leipzig,TSG 1899 Hoffenheim
-2027-05-22,BL1,1. FC Union Berlin,Borussia Mönchengladbach
-2027-05-22,BL1,1. FSV Mainz 05,VfB Stuttgart
-2027-05-22,BL1,FC Schalke 04,Bayer 04 Leverkusen
-2027-05-22,BL1,SV 07 Elversberg,SV Werder Bremen
-2027-05-22,BL1,FC Bayern München,Eintracht Frankfurt
-2027-05-22,BL1,FC Augsburg,Hamburger SV
-2027-05-22,BL1,SC Freiburg,Borussia Dortmund
-2027-05-22,BL1,1. FC Köln,SC Paderborn 07
-2026-12-11,SA,Udinese Calcio,Frosinone Calcio
-2026-12-12,SA,Cagliari Calcio,Venezia FC
-2026-12-12,SA,US Lecce,US Sassuolo Calcio
-2026-12-12,SA,Como 1907,Bologna FC 1909
-2026-12-13,SA,SS Lazio,AS Roma
-2026-12-13,SA,FC Internazionale Milano,Torino FC
-2026-12-13,SA,Parma Calcio 1913,ACF Fiorentina
-2026-12-13,SA,SSC Napoli,AC Milan
-2026-12-14,SA,Atalanta BC,Genoa CFC
-2026-12-14,SA,Juventus FC,AC Monza
-2026-12-18,SA,Frosinone Calcio,SS Lazio
-2026-12-18,SA,US Lecce,FC Internazionale Milano
-2026-12-19,SA,US Sassuolo Calcio,Parma Calcio 1913
-2026-12-19,SA,AC Milan,Como 1907
-2026-12-19,SA,AS Roma,Juventus FC
-2026-12-20,SA,ACF Fiorentina,Bologna FC 1909
-2026-12-20,SA,Torino FC,Cagliari Calcio
-2026-12-20,SA,Venezia FC,AC Monza
-2026-12-20,SA,Genoa CFC,Udinese Calcio
-2026-12-20,SA,Atalanta BC,SSC Napoli
-2027-01-02,SA,Cagliari Calcio,Genoa CFC
-2027-01-02,SA,Torino FC,Venezia FC
+2027-01-02,PL,Sunderland AFC,Hull City AFC
+2027-01-02,SA,AC Monza,AC Milan
 2027-01-02,SA,ACF Fiorentina,SS Lazio
 2027-01-02,SA,AS Roma,Frosinone Calcio
-2027-01-02,SA,AC Monza,AC Milan
-2027-01-03,SA,FC Internazionale Milano,US Sassuolo Calcio
-2027-01-03,SA,Udinese Calcio,Atalanta BC
-2027-01-03,SA,Como 1907,US Lecce
-2027-01-03,SA,Parma Calcio 1913,SSC Napoli
+2027-01-02,SA,Cagliari Calcio,Genoa CFC
+2027-01-02,SA,Torino FC,Venezia FC
+2027-01-03,FL1,Le Mans FC,Olympique Lyonnais
+2027-01-03,FL1,Lille OSC,RC Strasbourg Alsace
+2027-01-03,FL1,Paris FC,Le Havre AC
+2027-01-03,FL1,Racing Club de Lens,Paris Saint-Germain FC
+2027-01-03,PD,Málaga CF,Elche CF
+2027-01-03,PD,RC Celta de Vigo,RC Deportivo La Coruña
+2027-01-03,PD,Real Madrid CF,Getafe CF
+2027-01-03,PD,Real Racing Club de Santander,Athletic Club
+2027-01-03,PD,Villarreal CF,Sevilla FC
+2027-01-03,PL,Chelsea FC,Newcastle United FC
+2027-01-03,PL,Manchester City FC,Tottenham Hotspur FC
 2027-01-03,SA,Bologna FC 1909,Juventus FC
+2027-01-03,SA,Como 1907,US Lecce
+2027-01-03,SA,FC Internazionale Milano,US Sassuolo Calcio
+2027-01-03,SA,Parma Calcio 1913,SSC Napoli
+2027-01-03,SA,Udinese Calcio,Atalanta BC
+2027-01-04,PD,Real Betis Balompié,Deportivo Alavés
+2027-01-05,PL,Arsenal FC,Brentford FC
+2027-01-05,PL,Brighton & Hove Albion FC,AFC Bournemouth
+2027-01-05,PL,Everton FC,Aston Villa FC
+2027-01-05,PL,Nottingham Forest FC,Hull City AFC
+2027-01-05,PL,Sunderland AFC,Liverpool FC
+2027-01-05,SA,AC Milan,ACF Fiorentina
 2027-01-05,SA,Genoa CFC,AC Monza
 2027-01-05,SA,Venezia FC,AS Roma
-2027-01-05,SA,AC Milan,ACF Fiorentina
-2027-01-06,SA,Juventus FC,Torino FC
-2027-01-06,SA,Frosinone Calcio,Bologna FC 1909
-2027-01-06,SA,US Lecce,Parma Calcio 1913
+2027-01-06,PL,Crystal Palace FC,Chelsea FC
+2027-01-06,PL,Fulham FC,Tottenham Hotspur FC
+2027-01-06,PL,Ipswich Town FC,Coventry City FC
+2027-01-06,PL,Leeds United FC,Manchester City FC
 2027-01-06,SA,Atalanta BC,Como 1907
+2027-01-06,SA,Frosinone Calcio,Bologna FC 1909
+2027-01-06,SA,Juventus FC,Torino FC
 2027-01-06,SA,SS Lazio,FC Internazionale Milano
-2027-01-07,SA,US Sassuolo Calcio,Udinese Calcio
+2027-01-06,SA,US Lecce,Parma Calcio 1913
+2027-01-07,PL,Manchester United FC,Newcastle United FC
 2027-01-07,SA,SSC Napoli,Cagliari Calcio
+2027-01-07,SA,US Sassuolo Calcio,Udinese Calcio
+2027-01-08,BL1,Borussia Dortmund,1. FSV Mainz 05
+2027-01-09,BL1,1. FC Köln,SC Freiburg
+2027-01-09,BL1,Borussia Mönchengladbach,FC Bayern München
+2027-01-09,BL1,Eintracht Frankfurt,FC Schalke 04
+2027-01-09,BL1,SC Paderborn 07,RB Leipzig
+2027-01-09,BL1,TSG 1899 Hoffenheim,SV 07 Elversberg
+2027-01-09,BL1,VfB Stuttgart,FC Augsburg
 2027-01-09,SA,AC Monza,Frosinone Calcio
 2027-01-09,SA,AS Roma,AC Milan
 2027-01-09,SA,Bologna FC 1909,Genoa CFC
-2027-01-10,SA,Como 1907,SS Lazio
+2027-01-10,BL1,Hamburger SV,Bayer 04 Leverkusen
+2027-01-10,BL1,SV Werder Bremen,1. FC Union Berlin
+2027-01-10,PD,Athletic Club,Villarreal CF
+2027-01-10,PD,CA Osasuna,FC Barcelona
+2027-01-10,PD,Club Atlético de Madrid,Real Racing Club de Santander
+2027-01-10,PD,Deportivo Alavés,Real Sociedad de Fútbol
+2027-01-10,PD,Elche CF,Getafe CF
+2027-01-10,PD,RC Deportivo La Coruña,Rayo Vallecano de Madrid
+2027-01-10,PD,RCD Espanyol de Barcelona,Real Betis Balompié
+2027-01-10,PD,Real Madrid CF,Levante UD
+2027-01-10,PD,Sevilla FC,RC Celta de Vigo
+2027-01-10,PD,Valencia CF,Málaga CF
 2027-01-10,SA,ACF Fiorentina,US Lecce
+2027-01-10,SA,Como 1907,SS Lazio
+2027-01-10,SA,FC Internazionale Milano,Juventus FC
 2027-01-10,SA,Parma Calcio 1913,Venezia FC
 2027-01-10,SA,Torino FC,Atalanta BC
-2027-01-10,SA,FC Internazionale Milano,Juventus FC
 2027-01-11,SA,Cagliari Calcio,US Sassuolo Calcio
 2027-01-11,SA,Udinese Calcio,SSC Napoli
-2027-01-17,SA,AC Milan,Torino FC
-2027-01-17,SA,Parma Calcio 1913,FC Internazionale Milano
-2027-01-17,SA,Juventus FC,Genoa CFC
-2027-01-17,SA,US Lecce,Udinese Calcio
-2027-01-17,SA,Cagliari Calcio,Como 1907
-2027-01-17,SA,US Sassuolo Calcio,AC Monza
-2027-01-17,SA,SSC Napoli,ACF Fiorentina
-2027-01-17,SA,SS Lazio,Bologna FC 1909
-2027-01-17,SA,Venezia FC,Frosinone Calcio
-2027-01-17,SA,Atalanta BC,AS Roma
-2027-01-24,SA,US Lecce,Torino FC
-2027-01-24,SA,Juventus FC,Cagliari Calcio
-2027-01-24,SA,FC Internazionale Milano,Venezia FC
-2027-01-24,SA,ACF Fiorentina,US Sassuolo Calcio
-2027-01-24,SA,Frosinone Calcio,AC Milan
-2027-01-24,SA,AS Roma,Udinese Calcio
-2027-01-24,SA,Bologna FC 1909,Atalanta BC
-2027-01-24,SA,Genoa CFC,Parma Calcio 1913
-2027-01-24,SA,Como 1907,SSC Napoli
-2027-01-24,SA,AC Monza,SS Lazio
-2027-01-31,SA,AC Milan,Juventus FC
-2027-01-31,SA,AC Monza,AS Roma
-2027-01-31,SA,Torino FC,Frosinone Calcio
-2027-01-31,SA,Udinese Calcio,Bologna FC 1909
-2027-01-31,SA,US Sassuolo Calcio,Como 1907
-2027-01-31,SA,Genoa CFC,US Lecce
-2027-01-31,SA,Cagliari Calcio,Parma Calcio 1913
-2027-01-31,SA,Atalanta BC,ACF Fiorentina
-2027-01-31,SA,SS Lazio,Venezia FC
-2027-01-31,SA,SSC Napoli,FC Internazionale Milano
-2027-02-07,SA,Juventus FC,US Sassuolo Calcio
-2027-02-07,SA,FC Internazionale Milano,Cagliari Calcio
-2027-02-07,SA,Como 1907,AC Monza
-2027-02-07,SA,US Lecce,SSC Napoli
-2027-02-07,SA,Venezia FC,Genoa CFC
-2027-02-07,SA,AS Roma,Torino FC
-2027-02-07,SA,Atalanta BC,SS Lazio
-2027-02-07,SA,Parma Calcio 1913,Frosinone Calcio
-2027-02-07,SA,Bologna FC 1909,AC Milan
-2027-02-07,SA,ACF Fiorentina,Udinese Calcio
-2027-02-14,SA,SSC Napoli,Juventus FC
-2027-02-14,SA,AC Monza,US Lecce
-2027-02-14,SA,Torino FC,US Sassuolo Calcio
-2027-02-14,SA,Frosinone Calcio,ACF Fiorentina
-2027-02-14,SA,Bologna FC 1909,Como 1907
-2027-02-14,SA,AS Roma,Parma Calcio 1913
-2027-02-14,SA,Udinese Calcio,Venezia FC
-2027-02-14,SA,Genoa CFC,Atalanta BC
-2027-02-14,SA,Cagliari Calcio,SS Lazio
-2027-02-14,SA,FC Internazionale Milano,AC Milan
-2027-02-21,SA,Como 1907,Torino FC
-2027-02-21,SA,Atalanta BC,AC Monza
-2027-02-21,SA,Udinese Calcio,Parma Calcio 1913
-2027-02-21,SA,Juventus FC,Bologna FC 1909
-2027-02-21,SA,ACF Fiorentina,FC Internazionale Milano
-2027-02-21,SA,US Sassuolo Calcio,AS Roma
-2027-02-21,SA,AC Milan,Genoa CFC
-2027-02-21,SA,Venezia FC,Cagliari Calcio
-2027-02-21,SA,US Lecce,Frosinone Calcio
-2027-02-21,SA,SS Lazio,SSC Napoli
-2027-02-28,SA,FC Internazionale Milano,Atalanta BC
-2027-02-28,SA,Cagliari Calcio,Udinese Calcio
-2027-02-28,SA,Parma Calcio 1913,US Sassuolo Calcio
-2027-02-28,SA,Genoa CFC,SS Lazio
-2027-02-28,SA,AS Roma,Venezia FC
-2027-02-28,SA,Como 1907,AC Milan
-2027-02-28,SA,Torino FC,ACF Fiorentina
-2027-02-28,SA,Bologna FC 1909,US Lecce
-2027-02-28,SA,AC Monza,Juventus FC
-2027-02-28,SA,Frosinone Calcio,SSC Napoli
-2027-03-07,SA,Udinese Calcio,FC Internazionale Milano
-2027-03-07,SA,Atalanta BC,Torino FC
-2027-03-07,SA,SSC Napoli,Parma Calcio 1913
-2027-03-07,SA,US Lecce,Como 1907
-2027-03-07,SA,SS Lazio,Frosinone Calcio
-2027-03-07,SA,US Sassuolo Calcio,Bologna FC 1909
-2027-03-07,SA,AC Monza,Genoa CFC
-2027-03-07,SA,ACF Fiorentina,Venezia FC
-2027-03-07,SA,AC Milan,Cagliari Calcio
-2027-03-07,SA,Juventus FC,AS Roma
-2027-03-14,SA,Bologna FC 1909,SSC Napoli
-2027-03-14,SA,Cagliari Calcio,ACF Fiorentina
-2027-03-14,SA,AC Milan,US Sassuolo Calcio
-2027-03-14,SA,Genoa CFC,AS Roma
-2027-03-14,SA,Parma Calcio 1913,US Lecce
-2027-03-14,SA,Torino FC,FC Internazionale Milano
-2027-03-14,SA,Frosinone Calcio,AC Monza
-2027-03-14,SA,Como 1907,Udinese Calcio
-2027-03-14,SA,SS Lazio,Juventus FC
-2027-03-14,SA,Venezia FC,Atalanta BC
-2027-03-21,SA,SSC Napoli,Venezia FC
-2027-03-21,SA,Udinese Calcio,Torino FC
-2027-03-21,SA,Juventus FC,Como 1907
-2027-03-21,SA,ACF Fiorentina,Genoa CFC
-2027-03-21,SA,Parma Calcio 1913,SS Lazio
-2027-03-21,SA,US Sassuolo Calcio,Cagliari Calcio
-2027-03-21,SA,AC Monza,Bologna FC 1909
-2027-03-21,SA,FC Internazionale Milano,Frosinone Calcio
-2027-03-21,SA,AS Roma,US Lecce
-2027-03-21,SA,Atalanta BC,AC Milan
-2027-04-04,SA,US Lecce,SS Lazio
-2027-04-04,SA,Cagliari Calcio,SSC Napoli
-2027-04-04,SA,Como 1907,ACF Fiorentina
-2027-04-04,SA,US Sassuolo Calcio,Atalanta BC
-2027-04-04,SA,AS Roma,Bologna FC 1909
-2027-04-04,SA,AC Milan,AC Monza
-2027-04-04,SA,Genoa CFC,FC Internazionale Milano
-2027-04-04,SA,Torino FC,Juventus FC
-2027-04-04,SA,Venezia FC,Parma Calcio 1913
-2027-04-04,SA,Frosinone Calcio,Udinese Calcio
-2027-04-11,SA,Juventus FC,US Lecce
-2027-04-11,SA,SSC Napoli,US Sassuolo Calcio
-2027-04-11,SA,ACF Fiorentina,AC Milan
-2027-04-11,SA,SS Lazio,Torino FC
-2027-04-11,SA,Cagliari Calcio,Atalanta BC
-2027-04-11,SA,Parma Calcio 1913,Como 1907
-2027-04-11,SA,Bologna FC 1909,Venezia FC
-2027-04-11,SA,Frosinone Calcio,Genoa CFC
-2027-04-11,SA,FC Internazionale Milano,AS Roma
-2027-04-11,SA,Udinese Calcio,AC Monza
-2027-04-18,SA,AC Monza,FC Internazionale Milano
-2027-04-18,SA,ACF Fiorentina,Parma Calcio 1913
-2027-04-18,SA,AS Roma,SS Lazio
-2027-04-18,SA,Como 1907,Frosinone Calcio
-2027-04-18,SA,US Sassuolo Calcio,US Lecce
-2027-04-18,SA,Bologna FC 1909,Cagliari Calcio
-2027-04-18,SA,Atalanta BC,Udinese Calcio
-2027-04-18,SA,Venezia FC,Juventus FC
-2027-04-18,SA,AC Milan,SSC Napoli
-2027-04-18,SA,Torino FC,Genoa CFC
-2027-04-25,SA,Frosinone Calcio,AS Roma
-2027-04-25,SA,Cagliari Calcio,AC Monza
-2027-04-25,SA,SSC Napoli,Udinese Calcio
-2027-04-25,SA,Parma Calcio 1913,Atalanta BC
-2027-04-25,SA,SS Lazio,Como 1907
-2027-04-25,SA,Juventus FC,ACF Fiorentina
-2027-04-25,SA,Genoa CFC,US Sassuolo Calcio
-2027-04-25,SA,US Lecce,AC Milan
-2027-04-25,SA,Venezia FC,Torino FC
-2027-04-25,SA,FC Internazionale Milano,Bologna FC 1909
-2027-05-02,SA,Atalanta BC,Juventus FC
-2027-05-02,SA,Torino FC,Parma Calcio 1913
-2027-05-02,SA,AC Milan,SS Lazio
-2027-05-02,SA,Udinese Calcio,Genoa CFC
-2027-05-02,SA,US Sassuolo Calcio,Frosinone Calcio
-2027-05-02,SA,Bologna FC 1909,ACF Fiorentina
-2027-05-02,SA,Como 1907,FC Internazionale Milano
-2027-05-02,SA,AC Monza,Venezia FC
-2027-05-02,SA,US Lecce,Cagliari Calcio
-2027-05-02,SA,AS Roma,SSC Napoli
-2027-05-09,SA,Parma Calcio 1913,AC Milan
-2027-05-09,SA,Genoa CFC,Cagliari Calcio
-2027-05-09,SA,SS Lazio,US Sassuolo Calcio
-2027-05-09,SA,SSC Napoli,AC Monza
-2027-05-09,SA,FC Internazionale Milano,US Lecce
-2027-05-09,SA,Venezia FC,Como 1907
-2027-05-09,SA,Udinese Calcio,Juventus FC
-2027-05-09,SA,Torino FC,Bologna FC 1909
-2027-05-09,SA,Frosinone Calcio,Atalanta BC
-2027-05-09,SA,ACF Fiorentina,AS Roma
-2027-05-16,SA,SSC Napoli,Genoa CFC
-2027-05-16,SA,US Lecce,ACF Fiorentina
-2027-05-16,SA,SS Lazio,Udinese Calcio
-2027-05-16,SA,Bologna FC 1909,Frosinone Calcio
-2027-05-16,SA,Como 1907,Atalanta BC
-2027-05-16,SA,Juventus FC,FC Internazionale Milano
-2027-05-16,SA,US Sassuolo Calcio,Venezia FC
-2027-05-16,SA,AC Monza,Parma Calcio 1913
-2027-05-16,SA,AC Milan,AS Roma
-2027-05-16,SA,Cagliari Calcio,Torino FC
-2027-05-23,SA,AS Roma,Como 1907
-2027-05-23,SA,Parma Calcio 1913,Juventus FC
-2027-05-23,SA,Torino FC,SSC Napoli
-2027-05-23,SA,Atalanta BC,US Lecce
-2027-05-23,SA,FC Internazionale Milano,SS Lazio
-2027-05-23,SA,Udinese Calcio,US Sassuolo Calcio
-2027-05-23,SA,Frosinone Calcio,Cagliari Calcio
-2027-05-23,SA,ACF Fiorentina,AC Monza
-2027-05-23,SA,Venezia FC,AC Milan
-2027-05-23,SA,Genoa CFC,Bologna FC 1909
-2027-05-30,SA,AC Milan,Udinese Calcio
-2027-05-30,SA,Juventus FC,Frosinone Calcio
-2027-05-30,SA,AC Monza,Torino FC
-2027-05-30,SA,US Sassuolo Calcio,FC Internazionale Milano
-2027-05-30,SA,Cagliari Calcio,AS Roma
-2027-05-30,SA,SS Lazio,ACF Fiorentina
-2027-05-30,SA,Como 1907,Genoa CFC
-2027-05-30,SA,SSC Napoli,Atalanta BC
-2027-05-30,SA,US Lecce,Venezia FC
-2027-05-30,SA,Bologna FC 1909,Parma Calcio 1913
-2026-12-11,FL1,AJ Auxerre,Toulouse FC
-2026-12-12,FL1,Paris Saint-Germain FC,Paris FC
-2026-12-12,FL1,OGC Nice,Racing Club de Lens
-2026-12-12,FL1,Angers SCO,RC Strasbourg Alsace
-2026-12-12,FL1,Stade Brestois 29,ES Troyes AC
-2026-12-12,FL1,Le Havre AC,Le Mans FC
-2026-12-13,FL1,FC Lorient,Lille OSC
-2026-12-13,FL1,Stade Rennais FC 1901,AS Monaco FC
-2026-12-13,FL1,Olympique Lyonnais,Olympique de Marseille
-2027-01-02,FL1,Stade Brestois 29,Olympique de Marseille
-2027-01-02,FL1,ES Troyes AC,Stade Rennais FC 1901
-2027-01-02,FL1,Toulouse FC,Angers SCO
-2027-01-02,FL1,AS Monaco FC,OGC Nice
-2027-01-02,FL1,FC Lorient,AJ Auxerre
-2027-01-03,FL1,Le Mans FC,Olympique Lyonnais
-2027-01-03,FL1,Paris FC,Le Havre AC
-2027-01-03,FL1,Lille OSC,RC Strasbourg Alsace
-2027-01-03,FL1,Racing Club de Lens,Paris Saint-Germain FC
+2027-01-12,BL1,1. FC Köln,Borussia Dortmund
+2027-01-12,BL1,1. FSV Mainz 05,TSG 1899 Hoffenheim
+2027-01-12,BL1,FC Augsburg,Borussia Mönchengladbach
+2027-01-12,BL1,RB Leipzig,VfB Stuttgart
+2027-01-13,BL1,1. FC Union Berlin,SC Paderborn 07
+2027-01-13,BL1,FC Bayern München,Bayer 04 Leverkusen
+2027-01-13,BL1,SC Freiburg,Hamburger SV
+2027-01-13,BL1,SV 07 Elversberg,Eintracht Frankfurt
+2027-01-14,BL1,FC Schalke 04,SV Werder Bremen
+2027-01-15,BL1,VfB Stuttgart,1. FSV Mainz 05
 2027-01-15,FL1,Olympique de Marseille,Lille OSC
-2027-01-16,FL1,Angers SCO,Paris Saint-Germain FC
-2027-01-16,FL1,Stade Rennais FC 1901,Racing Club de Lens
-2027-01-16,FL1,OGC Nice,Le Havre AC
+2027-01-16,BL1,Borussia Dortmund,SC Freiburg
+2027-01-16,BL1,Borussia Mönchengladbach,1. FC Union Berlin
+2027-01-16,BL1,Eintracht Frankfurt,FC Bayern München
+2027-01-16,BL1,Hamburger SV,FC Augsburg
+2027-01-16,BL1,SC Paderborn 07,1. FC Köln
+2027-01-16,BL1,TSG 1899 Hoffenheim,RB Leipzig
 2027-01-16,FL1,AJ Auxerre,ES Troyes AC
+2027-01-16,FL1,Angers SCO,Paris Saint-Germain FC
+2027-01-16,FL1,OGC Nice,Le Havre AC
 2027-01-16,FL1,RC Strasbourg Alsace,Le Mans FC
-2027-01-17,FL1,Paris FC,Toulouse FC
+2027-01-16,FL1,Stade Rennais FC 1901,Racing Club de Lens
+2027-01-16,PL,Aston Villa FC,Manchester United FC
+2027-01-16,PL,Chelsea FC,Sunderland AFC
+2027-01-16,PL,Coventry City FC,Everton FC
+2027-01-16,PL,Hull City AFC,Arsenal FC
+2027-01-16,PL,Liverpool FC,Crystal Palace FC
+2027-01-16,PL,Manchester City FC,Nottingham Forest FC
+2027-01-16,PL,Newcastle United FC,Fulham FC
+2027-01-17,BL1,Bayer 04 Leverkusen,FC Schalke 04
+2027-01-17,BL1,SV Werder Bremen,SV 07 Elversberg
 2027-01-17,FL1,AS Monaco FC,Stade Brestois 29
 2027-01-17,FL1,Olympique Lyonnais,FC Lorient
+2027-01-17,FL1,Paris FC,Toulouse FC
+2027-01-17,PD,Club Atlético de Madrid,Real Sociedad de Fútbol
+2027-01-17,PD,FC Barcelona,Elche CF
+2027-01-17,PD,Getafe CF,Athletic Club
+2027-01-17,PD,Levante UD,RCD Espanyol de Barcelona
+2027-01-17,PD,Málaga CF,Real Madrid CF
+2027-01-17,PD,RC Celta de Vigo,Valencia CF
+2027-01-17,PD,Rayo Vallecano de Madrid,Sevilla FC
+2027-01-17,PD,Real Betis Balompié,RC Deportivo La Coruña
+2027-01-17,PD,Real Racing Club de Santander,CA Osasuna
+2027-01-17,PD,Villarreal CF,Deportivo Alavés
+2027-01-17,PL,AFC Bournemouth,Ipswich Town FC
+2027-01-17,PL,Tottenham Hotspur FC,Leeds United FC
+2027-01-17,SA,AC Milan,Torino FC
+2027-01-17,SA,Atalanta BC,AS Roma
+2027-01-17,SA,Cagliari Calcio,Como 1907
+2027-01-17,SA,Juventus FC,Genoa CFC
+2027-01-17,SA,Parma Calcio 1913,FC Internazionale Milano
+2027-01-17,SA,SS Lazio,Bologna FC 1909
+2027-01-17,SA,SSC Napoli,ACF Fiorentina
+2027-01-17,SA,US Lecce,Udinese Calcio
+2027-01-17,SA,US Sassuolo Calcio,AC Monza
+2027-01-17,SA,Venezia FC,Frosinone Calcio
+2027-01-18,PL,Brentford FC,Brighton & Hove Albion FC
+2027-01-19,CL,Aston Villa FC,Borussia Dortmund
+2027-01-19,CL,FC Internazionale Milano,Liverpool FC
+2027-01-19,CL,FC Porto,SK Slavia Praha
+2027-01-19,CL,FK Bodø/Glimt,Club Atlético de Madrid
+2027-01-19,CL,Galatasaray SK,Feyenoord Rotterdam
+2027-01-19,CL,Lille OSC,ŠK Slovan Bratislava
+2027-01-19,CL,PAE AEK,AS Roma
+2027-01-19,CL,Real Madrid CF,LASK Linz
+2027-01-19,CL,VfB Stuttgart,Club Brugge KV
+2027-01-20,CL,Como 1907,Paris Saint-Germain FC
+2027-01-20,CL,Fenerbahçe SK,Villarreal CF
+2027-01-20,CL,Manchester United FC,FC Bayern München
+2027-01-20,CL,RB Leipzig,FK Shakhtar Donetsk
+2027-01-20,CL,Racing Club de Lens,Manchester City FC
+2027-01-20,CL,Real Betis Balompié,Arsenal FC
+2027-01-20,CL,Sabah FK,SSC Napoli
+2027-01-20,CL,Sporting Clube de Portugal,FC Barcelona
+2027-01-20,CL,Viking FK,PSV
+2027-01-22,BL1,SV Werder Bremen,SC Freiburg
 2027-01-22,FL1,ES Troyes AC,AS Monaco FC
-2027-01-23,FL1,Lille OSC,Paris FC
-2027-01-23,FL1,Racing Club de Lens,Stade Brestois 29
-2027-01-23,FL1,Paris Saint-Germain FC,AJ Auxerre
+2027-01-23,BL1,Borussia Mönchengladbach,RB Leipzig
+2027-01-23,BL1,FC Schalke 04,FC Augsburg
+2027-01-23,BL1,Hamburger SV,Borussia Dortmund
+2027-01-23,BL1,SC Paderborn 07,1. FSV Mainz 05
+2027-01-23,BL1,VfB Stuttgart,FC Bayern München
 2027-01-23,FL1,Le Mans FC,Angers SCO
+2027-01-23,FL1,Lille OSC,Paris FC
+2027-01-23,FL1,Paris Saint-Germain FC,AJ Auxerre
+2027-01-23,FL1,Racing Club de Lens,Stade Brestois 29
 2027-01-23,FL1,Toulouse FC,OGC Nice
-2027-01-24,FL1,Le Havre AC,Stade Rennais FC 1901
+2027-01-23,PL,Arsenal FC,Newcastle United FC
+2027-01-23,PL,Brighton & Hove Albion FC,Manchester City FC
+2027-01-23,PL,Fulham FC,Aston Villa FC
+2027-01-23,PL,Ipswich Town FC,Hull City AFC
+2027-01-24,BL1,Bayer 04 Leverkusen,SV 07 Elversberg
+2027-01-24,BL1,Eintracht Frankfurt,1. FC Union Berlin
+2027-01-24,BL1,TSG 1899 Hoffenheim,1. FC Köln
 2027-01-24,FL1,FC Lorient,Olympique de Marseille
+2027-01-24,FL1,Le Havre AC,Stade Rennais FC 1901
 2027-01-24,FL1,RC Strasbourg Alsace,Olympique Lyonnais
+2027-01-24,PD,Athletic Club,Levante UD
+2027-01-24,PD,Deportivo Alavés,FC Barcelona
+2027-01-24,PD,Elche CF,Rayo Vallecano de Madrid
+2027-01-24,PD,Getafe CF,CA Osasuna
+2027-01-24,PD,RC Deportivo La Coruña,Club Atlético de Madrid
+2027-01-24,PD,RCD Espanyol de Barcelona,Villarreal CF
+2027-01-24,PD,Real Madrid CF,Real Betis Balompié
+2027-01-24,PD,Real Racing Club de Santander,RC Celta de Vigo
+2027-01-24,PD,Real Sociedad de Fútbol,Málaga CF
+2027-01-24,PD,Valencia CF,Sevilla FC
+2027-01-24,PL,Crystal Palace FC,Tottenham Hotspur FC
+2027-01-24,PL,Everton FC,Brentford FC
+2027-01-24,PL,Manchester United FC,Liverpool FC
+2027-01-24,PL,Nottingham Forest FC,AFC Bournemouth
+2027-01-24,PL,Sunderland AFC,Coventry City FC
+2027-01-24,SA,AC Monza,SS Lazio
+2027-01-24,SA,ACF Fiorentina,US Sassuolo Calcio
+2027-01-24,SA,AS Roma,Udinese Calcio
+2027-01-24,SA,Bologna FC 1909,Atalanta BC
+2027-01-24,SA,Como 1907,SSC Napoli
+2027-01-24,SA,FC Internazionale Milano,Venezia FC
+2027-01-24,SA,Frosinone Calcio,AC Milan
+2027-01-24,SA,Genoa CFC,Parma Calcio 1913
+2027-01-24,SA,Juventus FC,Cagliari Calcio
+2027-01-24,SA,US Lecce,Torino FC
+2027-01-25,PL,Leeds United FC,Chelsea FC
+2027-01-27,CL,AS Roma,Lille OSC
+2027-01-27,CL,Arsenal FC,Sabah FK
+2027-01-27,CL,Borussia Dortmund,PAE AEK
+2027-01-27,CL,Club Atlético de Madrid,Fenerbahçe SK
+2027-01-27,CL,Club Brugge KV,FK Bodø/Glimt
+2027-01-27,CL,FC Barcelona,Como 1907
+2027-01-27,CL,FC Bayern München,Real Betis Balompié
+2027-01-27,CL,FK Shakhtar Donetsk,Real Madrid CF
+2027-01-27,CL,Feyenoord Rotterdam,RB Leipzig
+2027-01-27,CL,LASK Linz,FC Porto
+2027-01-27,CL,Liverpool FC,Racing Club de Lens
+2027-01-27,CL,Manchester City FC,Sporting Clube de Portugal
+2027-01-27,CL,PSV,VfB Stuttgart
+2027-01-27,CL,Paris Saint-Germain FC,Galatasaray SK
+2027-01-27,CL,SK Slavia Praha,Aston Villa FC
+2027-01-27,CL,SSC Napoli,Viking FK
+2027-01-27,CL,Villarreal CF,Manchester United FC
+2027-01-27,CL,ŠK Slovan Bratislava,FC Internazionale Milano
 2027-01-29,FL1,Stade Brestois 29,RC Strasbourg Alsace
+2027-01-30,BL1,1. FC Köln,VfB Stuttgart
+2027-01-30,BL1,1. FC Union Berlin,Bayer 04 Leverkusen
+2027-01-30,BL1,1. FSV Mainz 05,Hamburger SV
+2027-01-30,BL1,Borussia Dortmund,TSG 1899 Hoffenheim
+2027-01-30,BL1,FC Augsburg,Eintracht Frankfurt
+2027-01-30,BL1,FC Bayern München,FC Schalke 04
+2027-01-30,BL1,RB Leipzig,SV Werder Bremen
+2027-01-30,BL1,SC Freiburg,SC Paderborn 07
+2027-01-30,BL1,SV 07 Elversberg,Borussia Mönchengladbach
 2027-01-30,FL1,AS Monaco FC,Paris Saint-Germain FC
-2027-01-30,FL1,Paris FC,AJ Auxerre
-2027-01-30,FL1,Le Mans FC,OGC Nice
 2027-01-30,FL1,Angers SCO,Le Havre AC
+2027-01-30,FL1,Le Mans FC,OGC Nice
+2027-01-30,FL1,Paris FC,AJ Auxerre
 2027-01-30,FL1,Toulouse FC,Racing Club de Lens
-2027-01-31,FL1,Stade Rennais FC 1901,FC Lorient
-2027-01-31,FL1,Olympique de Marseille,ES Troyes AC
+2027-01-30,PL,Aston Villa FC,Ipswich Town FC
+2027-01-30,PL,Chelsea FC,Nottingham Forest FC
+2027-01-30,PL,Liverpool FC,Everton FC
+2027-01-30,PL,Newcastle United FC,Brighton & Hove Albion FC
 2027-01-31,FL1,Olympique Lyonnais,Lille OSC
-2027-02-06,FL1,ES Troyes AC,Lille OSC
-2027-02-06,FL1,Racing Club de Lens,Angers SCO
-2027-02-06,FL1,Le Havre AC,Toulouse FC
-2027-02-06,FL1,FC Lorient,Le Mans FC
-2027-02-06,FL1,OGC Nice,Stade Brestois 29
-2027-02-06,FL1,Stade Rennais FC 1901,Olympique Lyonnais
-2027-02-06,FL1,RC Strasbourg Alsace,Paris FC
+2027-01-31,FL1,Olympique de Marseille,ES Troyes AC
+2027-01-31,FL1,Stade Rennais FC 1901,FC Lorient
+2027-01-31,PD,CA Osasuna,RC Deportivo La Coruña
+2027-01-31,PD,Club Atlético de Madrid,RCD Espanyol de Barcelona
+2027-01-31,PD,FC Barcelona,Valencia CF
+2027-01-31,PD,Levante UD,Real Sociedad de Fútbol
+2027-01-31,PD,Málaga CF,Deportivo Alavés
+2027-01-31,PD,RC Celta de Vigo,Getafe CF
+2027-01-31,PD,Rayo Vallecano de Madrid,Real Madrid CF
+2027-01-31,PD,Real Betis Balompié,Elche CF
+2027-01-31,PD,Sevilla FC,Athletic Club
+2027-01-31,PD,Villarreal CF,Real Racing Club de Santander
+2027-01-31,PL,AFC Bournemouth,Fulham FC
+2027-01-31,PL,Coventry City FC,Leeds United FC
+2027-01-31,PL,Hull City AFC,Crystal Palace FC
+2027-01-31,PL,Manchester City FC,Arsenal FC
+2027-01-31,PL,Tottenham Hotspur FC,Sunderland AFC
+2027-01-31,SA,AC Milan,Juventus FC
+2027-01-31,SA,AC Monza,AS Roma
+2027-01-31,SA,Atalanta BC,ACF Fiorentina
+2027-01-31,SA,Cagliari Calcio,Parma Calcio 1913
+2027-01-31,SA,Genoa CFC,US Lecce
+2027-01-31,SA,SS Lazio,Venezia FC
+2027-01-31,SA,SSC Napoli,FC Internazionale Milano
+2027-01-31,SA,Torino FC,Frosinone Calcio
+2027-01-31,SA,US Sassuolo Calcio,Como 1907
+2027-01-31,SA,Udinese Calcio,Bologna FC 1909
+2027-02-01,PL,Brentford FC,Manchester United FC
+2027-02-06,BL1,Bayer 04 Leverkusen,FC Augsburg
+2027-02-06,BL1,Borussia Mönchengladbach,SC Freiburg
+2027-02-06,BL1,Eintracht Frankfurt,1. FSV Mainz 05
+2027-02-06,BL1,FC Bayern München,SV 07 Elversberg
+2027-02-06,BL1,FC Schalke 04,1. FC Union Berlin
+2027-02-06,BL1,Hamburger SV,RB Leipzig
+2027-02-06,BL1,SC Paderborn 07,Borussia Dortmund
+2027-02-06,BL1,SV Werder Bremen,1. FC Köln
+2027-02-06,BL1,VfB Stuttgart,TSG 1899 Hoffenheim
 2027-02-06,FL1,AJ Auxerre,AS Monaco FC
+2027-02-06,FL1,ES Troyes AC,Lille OSC
+2027-02-06,FL1,FC Lorient,Le Mans FC
+2027-02-06,FL1,Le Havre AC,Toulouse FC
+2027-02-06,FL1,OGC Nice,Stade Brestois 29
+2027-02-06,FL1,RC Strasbourg Alsace,Paris FC
+2027-02-06,FL1,Racing Club de Lens,Angers SCO
+2027-02-06,FL1,Stade Rennais FC 1901,Olympique Lyonnais
+2027-02-06,PL,Arsenal FC,Liverpool FC
+2027-02-06,PL,Brighton & Hove Albion FC,Hull City AFC
+2027-02-06,PL,Crystal Palace FC,Coventry City FC
+2027-02-06,PL,Everton FC,Newcastle United FC
+2027-02-06,PL,Fulham FC,Manchester City FC
+2027-02-06,PL,Ipswich Town FC,Tottenham Hotspur FC
+2027-02-06,PL,Leeds United FC,AFC Bournemouth
+2027-02-06,PL,Manchester United FC,Chelsea FC
+2027-02-06,PL,Nottingham Forest FC,Brentford FC
+2027-02-06,PL,Sunderland AFC,Aston Villa FC
 2027-02-07,FL1,Paris Saint-Germain FC,Olympique de Marseille
-2027-02-13,FL1,Stade Brestois 29,Stade Rennais FC 1901
-2027-02-13,FL1,Paris FC,ES Troyes AC
-2027-02-13,FL1,Le Mans FC,Paris Saint-Germain FC
-2027-02-13,FL1,FC Lorient,Le Havre AC
+2027-02-07,PD,Athletic Club,CA Osasuna
+2027-02-07,PD,Deportivo Alavés,RC Celta de Vigo
+2027-02-07,PD,Elche CF,Levante UD
+2027-02-07,PD,Getafe CF,Villarreal CF
+2027-02-07,PD,RC Deportivo La Coruña,Málaga CF
+2027-02-07,PD,RCD Espanyol de Barcelona,Rayo Vallecano de Madrid
+2027-02-07,PD,Real Betis Balompié,Sevilla FC
+2027-02-07,PD,Valencia CF,Real Racing Club de Santander
+2027-02-07,SA,ACF Fiorentina,Udinese Calcio
+2027-02-07,SA,AS Roma,Torino FC
+2027-02-07,SA,Atalanta BC,SS Lazio
+2027-02-07,SA,Bologna FC 1909,AC Milan
+2027-02-07,SA,Como 1907,AC Monza
+2027-02-07,SA,FC Internazionale Milano,Cagliari Calcio
+2027-02-07,SA,Juventus FC,US Sassuolo Calcio
+2027-02-07,SA,Parma Calcio 1913,Frosinone Calcio
+2027-02-07,SA,US Lecce,SSC Napoli
+2027-02-07,SA,Venezia FC,Genoa CFC
+2027-02-10,PL,Aston Villa FC,AFC Bournemouth
+2027-02-10,PL,Coventry City FC,Liverpool FC
+2027-02-10,PL,Crystal Palace FC,Brentford FC
+2027-02-10,PL,Everton FC,Leeds United FC
+2027-02-10,PL,Fulham FC,Nottingham Forest FC
+2027-02-10,PL,Hull City AFC,Sunderland AFC
+2027-02-10,PL,Ipswich Town FC,Arsenal FC
+2027-02-10,PL,Manchester United FC,Brighton & Hove Albion FC
+2027-02-10,PL,Newcastle United FC,Chelsea FC
+2027-02-10,PL,Tottenham Hotspur FC,Manchester City FC
+2027-02-13,BL1,1. FC Köln,Hamburger SV
+2027-02-13,BL1,1. FC Union Berlin,FC Bayern München
+2027-02-13,BL1,1. FSV Mainz 05,Borussia Mönchengladbach
+2027-02-13,BL1,Borussia Dortmund,VfB Stuttgart
+2027-02-13,BL1,FC Augsburg,SV Werder Bremen
+2027-02-13,BL1,RB Leipzig,Bayer 04 Leverkusen
+2027-02-13,BL1,SC Freiburg,Eintracht Frankfurt
+2027-02-13,BL1,SV 07 Elversberg,FC Schalke 04
+2027-02-13,BL1,TSG 1899 Hoffenheim,SC Paderborn 07
 2027-02-13,FL1,AJ Auxerre,RC Strasbourg Alsace
-2027-02-13,FL1,Toulouse FC,AS Monaco FC
-2027-02-13,FL1,Olympique de Marseille,Angers SCO
+2027-02-13,FL1,FC Lorient,Le Havre AC
+2027-02-13,FL1,Le Mans FC,Paris Saint-Germain FC
 2027-02-13,FL1,Lille OSC,OGC Nice
 2027-02-13,FL1,Olympique Lyonnais,Racing Club de Lens
+2027-02-13,FL1,Olympique de Marseille,Angers SCO
+2027-02-13,FL1,Paris FC,ES Troyes AC
+2027-02-13,FL1,Stade Brestois 29,Stade Rennais FC 1901
+2027-02-13,FL1,Toulouse FC,AS Monaco FC
+2027-02-14,PD,CA Osasuna,Club Atlético de Madrid
+2027-02-14,PD,Elche CF,RC Deportivo La Coruña
+2027-02-14,PD,Levante UD,Málaga CF
+2027-02-14,PD,RC Celta de Vigo,Rayo Vallecano de Madrid
+2027-02-14,PD,Real Madrid CF,Athletic Club
+2027-02-14,PD,Real Racing Club de Santander,Getafe CF
+2027-02-14,PD,Real Sociedad de Fútbol,Real Betis Balompié
+2027-02-14,PD,Sevilla FC,RCD Espanyol de Barcelona
+2027-02-14,PD,Valencia CF,Deportivo Alavés
+2027-02-14,PD,Villarreal CF,FC Barcelona
+2027-02-14,SA,AC Monza,US Lecce
+2027-02-14,SA,AS Roma,Parma Calcio 1913
+2027-02-14,SA,Bologna FC 1909,Como 1907
+2027-02-14,SA,Cagliari Calcio,SS Lazio
+2027-02-14,SA,FC Internazionale Milano,AC Milan
+2027-02-14,SA,Frosinone Calcio,ACF Fiorentina
+2027-02-14,SA,Genoa CFC,Atalanta BC
+2027-02-14,SA,SSC Napoli,Juventus FC
+2027-02-14,SA,Torino FC,US Sassuolo Calcio
+2027-02-14,SA,Udinese Calcio,Venezia FC
+2027-02-20,BL1,Bayer 04 Leverkusen,1. FSV Mainz 05
+2027-02-20,BL1,Borussia Mönchengladbach,1. FC Köln
+2027-02-20,BL1,Eintracht Frankfurt,RB Leipzig
+2027-02-20,BL1,FC Bayern München,FC Augsburg
+2027-02-20,BL1,FC Schalke 04,SC Freiburg
+2027-02-20,BL1,Hamburger SV,TSG 1899 Hoffenheim
+2027-02-20,BL1,SV 07 Elversberg,1. FC Union Berlin
+2027-02-20,BL1,SV Werder Bremen,Borussia Dortmund
+2027-02-20,BL1,VfB Stuttgart,SC Paderborn 07
+2027-02-20,FL1,AS Monaco FC,Le Mans FC
 2027-02-20,FL1,Angers SCO,Paris FC
-2027-02-20,FL1,Stade Rennais FC 1901,Toulouse FC
+2027-02-20,FL1,Le Havre AC,Olympique Lyonnais
+2027-02-20,FL1,Lille OSC,FC Lorient
+2027-02-20,FL1,OGC Nice,AJ Auxerre
 2027-02-20,FL1,Paris Saint-Germain FC,Stade Brestois 29
 2027-02-20,FL1,RC Strasbourg Alsace,Olympique de Marseille
-2027-02-20,FL1,OGC Nice,AJ Auxerre
-2027-02-20,FL1,Le Havre AC,Olympique Lyonnais
-2027-02-20,FL1,AS Monaco FC,Le Mans FC
-2027-02-20,FL1,Lille OSC,FC Lorient
 2027-02-20,FL1,Racing Club de Lens,ES Troyes AC
-2027-02-27,FL1,RC Strasbourg Alsace,Le Havre AC
+2027-02-20,FL1,Stade Rennais FC 1901,Toulouse FC
+2027-02-20,PL,AFC Bournemouth,Crystal Palace FC
+2027-02-20,PL,Arsenal FC,Fulham FC
+2027-02-20,PL,Brentford FC,Coventry City FC
+2027-02-20,PL,Brighton & Hove Albion FC,Tottenham Hotspur FC
+2027-02-20,PL,Chelsea FC,Ipswich Town FC
+2027-02-20,PL,Leeds United FC,Aston Villa FC
+2027-02-20,PL,Liverpool FC,Hull City AFC
+2027-02-20,PL,Manchester City FC,Newcastle United FC
+2027-02-20,PL,Nottingham Forest FC,Manchester United FC
+2027-02-20,PL,Sunderland AFC,Everton FC
+2027-02-21,PD,Athletic Club,RC Celta de Vigo
+2027-02-21,PD,Club Atlético de Madrid,Elche CF
+2027-02-21,PD,Deportivo Alavés,Real Racing Club de Santander
+2027-02-21,PD,FC Barcelona,Levante UD
+2027-02-21,PD,Málaga CF,Real Betis Balompié
+2027-02-21,PD,RC Deportivo La Coruña,Real Sociedad de Fútbol
+2027-02-21,PD,RCD Espanyol de Barcelona,CA Osasuna
+2027-02-21,PD,Rayo Vallecano de Madrid,Getafe CF
+2027-02-21,PD,Sevilla FC,Real Madrid CF
+2027-02-21,PD,Villarreal CF,Valencia CF
+2027-02-21,SA,AC Milan,Genoa CFC
+2027-02-21,SA,ACF Fiorentina,FC Internazionale Milano
+2027-02-21,SA,Atalanta BC,AC Monza
+2027-02-21,SA,Como 1907,Torino FC
+2027-02-21,SA,Juventus FC,Bologna FC 1909
+2027-02-21,SA,SS Lazio,SSC Napoli
+2027-02-21,SA,US Lecce,Frosinone Calcio
+2027-02-21,SA,US Sassuolo Calcio,AS Roma
+2027-02-21,SA,Udinese Calcio,Parma Calcio 1913
+2027-02-21,SA,Venezia FC,Cagliari Calcio
+2027-02-27,BL1,1. FC Köln,Eintracht Frankfurt
+2027-02-27,BL1,1. FSV Mainz 05,FC Schalke 04
+2027-02-27,BL1,Borussia Dortmund,1. FC Union Berlin
+2027-02-27,BL1,FC Augsburg,SV 07 Elversberg
+2027-02-27,BL1,RB Leipzig,FC Bayern München
+2027-02-27,BL1,SC Freiburg,Bayer 04 Leverkusen
+2027-02-27,BL1,SC Paderborn 07,SV Werder Bremen
+2027-02-27,BL1,TSG 1899 Hoffenheim,Borussia Mönchengladbach
+2027-02-27,BL1,VfB Stuttgart,Hamburger SV
 2027-02-27,FL1,AJ Auxerre,Lille OSC
 2027-02-27,FL1,ES Troyes AC,OGC Nice
-2027-02-27,FL1,Stade Brestois 29,AS Monaco FC
 2027-02-27,FL1,FC Lorient,Angers SCO
-2027-02-27,FL1,Olympique de Marseille,Stade Rennais FC 1901
-2027-02-27,FL1,Olympique Lyonnais,Toulouse FC
 2027-02-27,FL1,Le Mans FC,Paris FC
+2027-02-27,FL1,Olympique Lyonnais,Toulouse FC
+2027-02-27,FL1,Olympique de Marseille,Stade Rennais FC 1901
+2027-02-27,FL1,RC Strasbourg Alsace,Le Havre AC
+2027-02-27,FL1,Stade Brestois 29,AS Monaco FC
+2027-02-27,PL,Aston Villa FC,Chelsea FC
+2027-02-27,PL,Coventry City FC,AFC Bournemouth
+2027-02-27,PL,Crystal Palace FC,Sunderland AFC
+2027-02-27,PL,Everton FC,Nottingham Forest FC
+2027-02-27,PL,Fulham FC,Leeds United FC
+2027-02-27,PL,Hull City AFC,Manchester City FC
+2027-02-27,PL,Ipswich Town FC,Brighton & Hove Albion FC
+2027-02-27,PL,Manchester United FC,Arsenal FC
+2027-02-27,PL,Newcastle United FC,Brentford FC
+2027-02-27,PL,Tottenham Hotspur FC,Liverpool FC
 2027-02-28,FL1,Paris Saint-Germain FC,Racing Club de Lens
+2027-02-28,PD,Athletic Club,FC Barcelona
+2027-02-28,PD,CA Osasuna,Sevilla FC
+2027-02-28,PD,Getafe CF,Deportivo Alavés
+2027-02-28,PD,Levante UD,RC Deportivo La Coruña
+2027-02-28,PD,Málaga CF,Club Atlético de Madrid
+2027-02-28,PD,RC Celta de Vigo,RCD Espanyol de Barcelona
+2027-02-28,PD,Real Betis Balompié,Villarreal CF
+2027-02-28,PD,Real Madrid CF,Valencia CF
+2027-02-28,PD,Real Racing Club de Santander,Rayo Vallecano de Madrid
+2027-02-28,PD,Real Sociedad de Fútbol,Elche CF
+2027-02-28,SA,AC Monza,Juventus FC
+2027-02-28,SA,AS Roma,Venezia FC
+2027-02-28,SA,Bologna FC 1909,US Lecce
+2027-02-28,SA,Cagliari Calcio,Udinese Calcio
+2027-02-28,SA,Como 1907,AC Milan
+2027-02-28,SA,FC Internazionale Milano,Atalanta BC
+2027-02-28,SA,Frosinone Calcio,SSC Napoli
+2027-02-28,SA,Genoa CFC,SS Lazio
+2027-02-28,SA,Parma Calcio 1913,US Sassuolo Calcio
+2027-02-28,SA,Torino FC,ACF Fiorentina
+2027-03-03,BL1,1. FC Union Berlin,FC Augsburg
+2027-03-03,BL1,Bayer 04 Leverkusen,TSG 1899 Hoffenheim
+2027-03-03,BL1,Borussia Mönchengladbach,VfB Stuttgart
+2027-03-03,BL1,Eintracht Frankfurt,Borussia Dortmund
+2027-03-03,BL1,FC Bayern München,SC Freiburg
+2027-03-03,BL1,FC Schalke 04,1. FC Köln
+2027-03-03,BL1,Hamburger SV,SC Paderborn 07
+2027-03-03,BL1,SV 07 Elversberg,RB Leipzig
+2027-03-03,BL1,SV Werder Bremen,1. FSV Mainz 05
+2027-03-03,PL,AFC Bournemouth,Tottenham Hotspur FC
+2027-03-03,PL,Arsenal FC,Crystal Palace FC
+2027-03-03,PL,Brentford FC,Ipswich Town FC
+2027-03-03,PL,Brighton & Hove Albion FC,Fulham FC
+2027-03-03,PL,Chelsea FC,Coventry City FC
+2027-03-03,PL,Leeds United FC,Hull City AFC
+2027-03-03,PL,Liverpool FC,Aston Villa FC
+2027-03-03,PL,Manchester City FC,Everton FC
+2027-03-03,PL,Nottingham Forest FC,Newcastle United FC
+2027-03-03,PL,Sunderland AFC,Manchester United FC
+2027-03-06,BL1,1. FC Köln,1. FC Union Berlin
+2027-03-06,BL1,1. FSV Mainz 05,SV 07 Elversberg
+2027-03-06,BL1,Borussia Dortmund,FC Bayern München
+2027-03-06,BL1,Hamburger SV,Eintracht Frankfurt
+2027-03-06,BL1,RB Leipzig,FC Schalke 04
+2027-03-06,BL1,SC Freiburg,FC Augsburg
+2027-03-06,BL1,SC Paderborn 07,Borussia Mönchengladbach
+2027-03-06,BL1,TSG 1899 Hoffenheim,SV Werder Bremen
+2027-03-06,BL1,VfB Stuttgart,Bayer 04 Leverkusen
+2027-03-06,FL1,AS Monaco FC,Olympique Lyonnais
+2027-03-06,FL1,Angers SCO,AJ Auxerre
+2027-03-06,FL1,ES Troyes AC,FC Lorient
 2027-03-06,FL1,Le Havre AC,OGC Nice
+2027-03-06,FL1,Lille OSC,Olympique de Marseille
+2027-03-06,FL1,Paris FC,Stade Brestois 29
 2027-03-06,FL1,Paris Saint-Germain FC,Stade Rennais FC 1901
 2027-03-06,FL1,Racing Club de Lens,RC Strasbourg Alsace
 2027-03-06,FL1,Toulouse FC,Le Mans FC
-2027-03-06,FL1,ES Troyes AC,FC Lorient
-2027-03-06,FL1,Angers SCO,AJ Auxerre
-2027-03-06,FL1,AS Monaco FC,Olympique Lyonnais
-2027-03-06,FL1,Paris FC,Stade Brestois 29
-2027-03-06,FL1,Lille OSC,Olympique de Marseille
+2027-03-07,PD,Club Atlético de Madrid,RC Celta de Vigo
+2027-03-07,PD,Deportivo Alavés,Athletic Club
+2027-03-07,PD,Elche CF,Málaga CF
+2027-03-07,PD,FC Barcelona,Real Betis Balompié
+2027-03-07,PD,RC Deportivo La Coruña,Getafe CF
+2027-03-07,PD,RCD Espanyol de Barcelona,Real Racing Club de Santander
+2027-03-07,PD,Rayo Vallecano de Madrid,CA Osasuna
+2027-03-07,PD,Sevilla FC,Real Sociedad de Fútbol
+2027-03-07,PD,Valencia CF,Levante UD
+2027-03-07,PD,Villarreal CF,Real Madrid CF
+2027-03-07,SA,AC Milan,Cagliari Calcio
+2027-03-07,SA,AC Monza,Genoa CFC
+2027-03-07,SA,ACF Fiorentina,Venezia FC
+2027-03-07,SA,Atalanta BC,Torino FC
+2027-03-07,SA,Juventus FC,AS Roma
+2027-03-07,SA,SS Lazio,Frosinone Calcio
+2027-03-07,SA,SSC Napoli,Parma Calcio 1913
+2027-03-07,SA,US Lecce,Como 1907
+2027-03-07,SA,US Sassuolo Calcio,Bologna FC 1909
+2027-03-07,SA,Udinese Calcio,FC Internazionale Milano
+2027-03-13,BL1,1. FC Union Berlin,SC Freiburg
+2027-03-13,BL1,Bayer 04 Leverkusen,1. FC Köln
+2027-03-13,BL1,Borussia Mönchengladbach,Hamburger SV
+2027-03-13,BL1,Eintracht Frankfurt,SC Paderborn 07
+2027-03-13,BL1,FC Augsburg,RB Leipzig
+2027-03-13,BL1,FC Bayern München,1. FSV Mainz 05
+2027-03-13,BL1,FC Schalke 04,TSG 1899 Hoffenheim
+2027-03-13,BL1,SV 07 Elversberg,Borussia Dortmund
+2027-03-13,BL1,SV Werder Bremen,VfB Stuttgart
+2027-03-13,FL1,AJ Auxerre,Paris Saint-Germain FC
+2027-03-13,FL1,Le Havre AC,Racing Club de Lens
+2027-03-13,FL1,Le Mans FC,Stade Rennais FC 1901
 2027-03-13,FL1,OGC Nice,Toulouse FC
+2027-03-13,FL1,Olympique Lyonnais,ES Troyes AC
+2027-03-13,FL1,Olympique de Marseille,AS Monaco FC
 2027-03-13,FL1,Paris FC,FC Lorient
 2027-03-13,FL1,RC Strasbourg Alsace,Angers SCO
-2027-03-13,FL1,Le Mans FC,Stade Rennais FC 1901
 2027-03-13,FL1,Stade Brestois 29,Lille OSC
-2027-03-13,FL1,Le Havre AC,Racing Club de Lens
-2027-03-13,FL1,Olympique de Marseille,AS Monaco FC
-2027-03-13,FL1,AJ Auxerre,Paris Saint-Germain FC
-2027-03-13,FL1,Olympique Lyonnais,ES Troyes AC
-2027-03-20,FL1,Angers SCO,Le Mans FC
-2027-03-20,FL1,Toulouse FC,Stade Brestois 29
-2027-03-20,FL1,ES Troyes AC,AJ Auxerre
-2027-03-20,FL1,Stade Rennais FC 1901,Paris FC
+2027-03-13,PL,AFC Bournemouth,Newcastle United FC
+2027-03-13,PL,Aston Villa FC,Hull City AFC
+2027-03-13,PL,Chelsea FC,Arsenal FC
+2027-03-13,PL,Coventry City FC,Manchester City FC
+2027-03-13,PL,Crystal Palace FC,Fulham FC
+2027-03-13,PL,Leeds United FC,Brighton & Hove Albion FC
+2027-03-13,PL,Liverpool FC,Ipswich Town FC
+2027-03-13,PL,Manchester United FC,Everton FC
+2027-03-13,PL,Sunderland AFC,Brentford FC
+2027-03-13,PL,Tottenham Hotspur FC,Nottingham Forest FC
+2027-03-14,PD,Athletic Club,Valencia CF
+2027-03-14,PD,CA Osasuna,RC Celta de Vigo
+2027-03-14,PD,Deportivo Alavés,Sevilla FC
+2027-03-14,PD,Elche CF,Villarreal CF
+2027-03-14,PD,FC Barcelona,RC Deportivo La Coruña
+2027-03-14,PD,Getafe CF,Real Sociedad de Fútbol
+2027-03-14,PD,Málaga CF,Rayo Vallecano de Madrid
+2027-03-14,PD,Real Betis Balompié,Levante UD
+2027-03-14,PD,Real Madrid CF,RCD Espanyol de Barcelona
+2027-03-14,PD,Real Racing Club de Santander,Club Atlético de Madrid
+2027-03-14,SA,AC Milan,US Sassuolo Calcio
+2027-03-14,SA,Bologna FC 1909,SSC Napoli
+2027-03-14,SA,Cagliari Calcio,ACF Fiorentina
+2027-03-14,SA,Como 1907,Udinese Calcio
+2027-03-14,SA,Frosinone Calcio,AC Monza
+2027-03-14,SA,Genoa CFC,AS Roma
+2027-03-14,SA,Parma Calcio 1913,US Lecce
+2027-03-14,SA,SS Lazio,Juventus FC
+2027-03-14,SA,Torino FC,FC Internazionale Milano
+2027-03-14,SA,Venezia FC,Atalanta BC
+2027-03-20,BL1,1. FC Köln,FC Bayern München
+2027-03-20,BL1,1. FSV Mainz 05,FC Augsburg
+2027-03-20,BL1,Borussia Dortmund,Borussia Mönchengladbach
+2027-03-20,BL1,Hamburger SV,SV Werder Bremen
+2027-03-20,BL1,RB Leipzig,1. FC Union Berlin
+2027-03-20,BL1,SC Freiburg,SV 07 Elversberg
+2027-03-20,BL1,SC Paderborn 07,Bayer 04 Leverkusen
+2027-03-20,BL1,TSG 1899 Hoffenheim,Eintracht Frankfurt
+2027-03-20,BL1,VfB Stuttgart,FC Schalke 04
 2027-03-20,FL1,AS Monaco FC,Le Havre AC
+2027-03-20,FL1,Angers SCO,Le Mans FC
+2027-03-20,FL1,ES Troyes AC,AJ Auxerre
+2027-03-20,FL1,FC Lorient,OGC Nice
 2027-03-20,FL1,Paris Saint-Germain FC,RC Strasbourg Alsace
 2027-03-20,FL1,Racing Club de Lens,Lille OSC
-2027-03-20,FL1,FC Lorient,OGC Nice
+2027-03-20,FL1,Stade Rennais FC 1901,Paris FC
+2027-03-20,FL1,Toulouse FC,Stade Brestois 29
+2027-03-20,PL,Arsenal FC,Sunderland AFC
+2027-03-20,PL,Brentford FC,AFC Bournemouth
+2027-03-20,PL,Brighton & Hove Albion FC,Coventry City FC
+2027-03-20,PL,Everton FC,Tottenham Hotspur FC
+2027-03-20,PL,Fulham FC,Liverpool FC
+2027-03-20,PL,Hull City AFC,Chelsea FC
+2027-03-20,PL,Ipswich Town FC,Crystal Palace FC
+2027-03-20,PL,Manchester City FC,Manchester United FC
+2027-03-20,PL,Newcastle United FC,Leeds United FC
+2027-03-20,PL,Nottingham Forest FC,Aston Villa FC
 2027-03-21,FL1,Olympique de Marseille,Olympique Lyonnais
-2027-04-03,FL1,Le Havre AC,ES Troyes AC
-2027-04-03,FL1,Angers SCO,AS Monaco FC
-2027-04-03,FL1,Le Mans FC,Olympique de Marseille
+2027-03-21,PD,Club Atlético de Madrid,Getafe CF
+2027-03-21,PD,Levante UD,CA Osasuna
+2027-03-21,PD,RC Celta de Vigo,Real Madrid CF
+2027-03-21,PD,RCD Espanyol de Barcelona,Athletic Club
+2027-03-21,PD,Rayo Vallecano de Madrid,FC Barcelona
+2027-03-21,PD,Real Racing Club de Santander,Real Betis Balompié
+2027-03-21,PD,Real Sociedad de Fútbol,Deportivo Alavés
+2027-03-21,PD,Sevilla FC,Elche CF
+2027-03-21,PD,Valencia CF,RC Deportivo La Coruña
+2027-03-21,PD,Villarreal CF,Málaga CF
+2027-03-21,SA,AC Monza,Bologna FC 1909
+2027-03-21,SA,ACF Fiorentina,Genoa CFC
+2027-03-21,SA,AS Roma,US Lecce
+2027-03-21,SA,Atalanta BC,AC Milan
+2027-03-21,SA,FC Internazionale Milano,Frosinone Calcio
+2027-03-21,SA,Juventus FC,Como 1907
+2027-03-21,SA,Parma Calcio 1913,SS Lazio
+2027-03-21,SA,SSC Napoli,Venezia FC
+2027-03-21,SA,US Sassuolo Calcio,Cagliari Calcio
+2027-03-21,SA,Udinese Calcio,Torino FC
+2027-04-03,BL1,1. FC Union Berlin,1. FSV Mainz 05
+2027-04-03,BL1,Bayer 04 Leverkusen,Borussia Dortmund
+2027-04-03,BL1,Borussia Mönchengladbach,SV Werder Bremen
+2027-04-03,BL1,Eintracht Frankfurt,VfB Stuttgart
+2027-04-03,BL1,FC Augsburg,TSG 1899 Hoffenheim
+2027-04-03,BL1,FC Bayern München,Hamburger SV
+2027-04-03,BL1,FC Schalke 04,SC Paderborn 07
+2027-04-03,BL1,RB Leipzig,SC Freiburg
+2027-04-03,BL1,SV 07 Elversberg,1. FC Köln
 2027-04-03,FL1,AJ Auxerre,Racing Club de Lens
+2027-04-03,FL1,Angers SCO,AS Monaco FC
+2027-04-03,FL1,Le Havre AC,ES Troyes AC
+2027-04-03,FL1,Le Mans FC,Olympique de Marseille
 2027-04-03,FL1,Lille OSC,Stade Rennais FC 1901
-2027-04-03,FL1,Stade Brestois 29,FC Lorient
-2027-04-03,FL1,RC Strasbourg Alsace,Toulouse FC
-2027-04-03,FL1,Paris FC,Paris Saint-Germain FC
 2027-04-03,FL1,OGC Nice,Olympique Lyonnais
-2027-04-10,FL1,FC Lorient,Racing Club de Lens
-2027-04-10,FL1,Olympique de Marseille,Stade Brestois 29
+2027-04-03,FL1,Paris FC,Paris Saint-Germain FC
+2027-04-03,FL1,RC Strasbourg Alsace,Toulouse FC
+2027-04-03,FL1,Stade Brestois 29,FC Lorient
+2027-04-04,PD,Athletic Club,Real Racing Club de Santander
+2027-04-04,PD,Elche CF,Deportivo Alavés
+2027-04-04,PD,FC Barcelona,Sevilla FC
+2027-04-04,PD,Getafe CF,RCD Espanyol de Barcelona
+2027-04-04,PD,Levante UD,Rayo Vallecano de Madrid
+2027-04-04,PD,Málaga CF,CA Osasuna
+2027-04-04,PD,RC Deportivo La Coruña,Villarreal CF
+2027-04-04,PD,Real Betis Balompié,RC Celta de Vigo
+2027-04-04,PD,Real Madrid CF,Club Atlético de Madrid
+2027-04-04,PD,Real Sociedad de Fútbol,Valencia CF
+2027-04-04,SA,AC Milan,AC Monza
+2027-04-04,SA,AS Roma,Bologna FC 1909
+2027-04-04,SA,Cagliari Calcio,SSC Napoli
+2027-04-04,SA,Como 1907,ACF Fiorentina
+2027-04-04,SA,Frosinone Calcio,Udinese Calcio
+2027-04-04,SA,Genoa CFC,FC Internazionale Milano
+2027-04-04,SA,Torino FC,Juventus FC
+2027-04-04,SA,US Lecce,SS Lazio
+2027-04-04,SA,US Sassuolo Calcio,Atalanta BC
+2027-04-04,SA,Venezia FC,Parma Calcio 1913
+2027-04-10,BL1,1. FC Köln,FC Augsburg
+2027-04-10,BL1,1. FSV Mainz 05,RB Leipzig
+2027-04-10,BL1,Borussia Dortmund,FC Schalke 04
+2027-04-10,BL1,Borussia Mönchengladbach,Bayer 04 Leverkusen
+2027-04-10,BL1,Hamburger SV,1. FC Union Berlin
+2027-04-10,BL1,SC Paderborn 07,FC Bayern München
+2027-04-10,BL1,SV Werder Bremen,Eintracht Frankfurt
+2027-04-10,BL1,TSG 1899 Hoffenheim,SC Freiburg
+2027-04-10,BL1,VfB Stuttgart,SV 07 Elversberg
 2027-04-10,FL1,AS Monaco FC,Stade Rennais FC 1901
 2027-04-10,FL1,ES Troyes AC,Angers SCO
-2027-04-10,FL1,Paris Saint-Germain FC,Le Havre AC
-2027-04-10,FL1,Olympique Lyonnais,RC Strasbourg Alsace
+2027-04-10,FL1,FC Lorient,Racing Club de Lens
 2027-04-10,FL1,Le Mans FC,AJ Auxerre
 2027-04-10,FL1,Lille OSC,Toulouse FC
 2027-04-10,FL1,OGC Nice,Paris FC
+2027-04-10,FL1,Olympique Lyonnais,RC Strasbourg Alsace
+2027-04-10,FL1,Olympique de Marseille,Stade Brestois 29
+2027-04-10,FL1,Paris Saint-Germain FC,Le Havre AC
+2027-04-10,PL,AFC Bournemouth,Manchester City FC
+2027-04-10,PL,Aston Villa FC,Brighton & Hove Albion FC
+2027-04-10,PL,Chelsea FC,Fulham FC
+2027-04-10,PL,Coventry City FC,Arsenal FC
+2027-04-10,PL,Crystal Palace FC,Everton FC
+2027-04-10,PL,Leeds United FC,Nottingham Forest FC
+2027-04-10,PL,Liverpool FC,Newcastle United FC
+2027-04-10,PL,Manchester United FC,Hull City AFC
+2027-04-10,PL,Sunderland AFC,Ipswich Town FC
+2027-04-10,PL,Tottenham Hotspur FC,Brentford FC
+2027-04-11,PD,CA Osasuna,Real Madrid CF
+2027-04-11,PD,Club Atlético de Madrid,Levante UD
+2027-04-11,PD,Deportivo Alavés,Real Betis Balompié
+2027-04-11,PD,RC Celta de Vigo,Elche CF
+2027-04-11,PD,RCD Espanyol de Barcelona,Málaga CF
+2027-04-11,PD,Rayo Vallecano de Madrid,Real Sociedad de Fútbol
+2027-04-11,PD,Real Racing Club de Santander,FC Barcelona
+2027-04-11,PD,Sevilla FC,RC Deportivo La Coruña
+2027-04-11,PD,Valencia CF,Getafe CF
+2027-04-11,PD,Villarreal CF,Athletic Club
+2027-04-11,SA,ACF Fiorentina,AC Milan
+2027-04-11,SA,Bologna FC 1909,Venezia FC
+2027-04-11,SA,Cagliari Calcio,Atalanta BC
+2027-04-11,SA,FC Internazionale Milano,AS Roma
+2027-04-11,SA,Frosinone Calcio,Genoa CFC
+2027-04-11,SA,Juventus FC,US Lecce
+2027-04-11,SA,Parma Calcio 1913,Como 1907
+2027-04-11,SA,SS Lazio,Torino FC
+2027-04-11,SA,SSC Napoli,US Sassuolo Calcio
+2027-04-11,SA,Udinese Calcio,AC Monza
+2027-04-17,BL1,1. FC Union Berlin,VfB Stuttgart
+2027-04-17,BL1,Bayer 04 Leverkusen,SV Werder Bremen
+2027-04-17,BL1,Eintracht Frankfurt,Borussia Mönchengladbach
+2027-04-17,BL1,FC Augsburg,Borussia Dortmund
+2027-04-17,BL1,FC Bayern München,TSG 1899 Hoffenheim
+2027-04-17,BL1,FC Schalke 04,Hamburger SV
+2027-04-17,BL1,RB Leipzig,1. FC Köln
+2027-04-17,BL1,SC Freiburg,1. FSV Mainz 05
+2027-04-17,BL1,SV 07 Elversberg,SC Paderborn 07
 2027-04-17,FL1,AJ Auxerre,FC Lorient
-2027-04-17,FL1,Stade Brestois 29,Le Mans FC
 2027-04-17,FL1,AS Monaco FC,RC Strasbourg Alsace
 2027-04-17,FL1,Angers SCO,Olympique Lyonnais
-2027-04-17,FL1,Racing Club de Lens,OGC Nice
-2027-04-17,FL1,Stade Rennais FC 1901,ES Troyes AC
 2027-04-17,FL1,Le Havre AC,Olympique de Marseille
 2027-04-17,FL1,Paris Saint-Germain FC,Lille OSC
+2027-04-17,FL1,Racing Club de Lens,OGC Nice
+2027-04-17,FL1,Stade Brestois 29,Le Mans FC
+2027-04-17,FL1,Stade Rennais FC 1901,ES Troyes AC
 2027-04-17,FL1,Toulouse FC,Paris FC
-2027-04-24,FL1,Paris FC,Racing Club de Lens
-2027-04-24,FL1,Olympique de Marseille,AJ Auxerre
-2027-04-24,FL1,Lille OSC,AS Monaco FC
-2027-04-24,FL1,FC Lorient,Paris Saint-Germain FC
+2027-04-17,PL,Arsenal FC,Aston Villa FC
+2027-04-17,PL,Brentford FC,Leeds United FC
+2027-04-17,PL,Brighton & Hove Albion FC,Chelsea FC
+2027-04-17,PL,Everton FC,AFC Bournemouth
+2027-04-17,PL,Fulham FC,Sunderland AFC
+2027-04-17,PL,Hull City AFC,Coventry City FC
+2027-04-17,PL,Ipswich Town FC,Manchester United FC
+2027-04-17,PL,Manchester City FC,Crystal Palace FC
+2027-04-17,PL,Newcastle United FC,Tottenham Hotspur FC
+2027-04-17,PL,Nottingham Forest FC,Liverpool FC
+2027-04-18,PD,Club Atlético de Madrid,Sevilla FC
+2027-04-18,PD,Deportivo Alavés,Rayo Vallecano de Madrid
+2027-04-18,PD,Elche CF,CA Osasuna
+2027-04-18,PD,FC Barcelona,RCD Espanyol de Barcelona
+2027-04-18,PD,Getafe CF,Real Madrid CF
+2027-04-18,PD,Levante UD,Villarreal CF
+2027-04-18,PD,Málaga CF,Valencia CF
+2027-04-18,PD,RC Deportivo La Coruña,RC Celta de Vigo
+2027-04-18,PD,Real Betis Balompié,Athletic Club
+2027-04-18,PD,Real Sociedad de Fútbol,Real Racing Club de Santander
+2027-04-18,SA,AC Milan,SSC Napoli
+2027-04-18,SA,AC Monza,FC Internazionale Milano
+2027-04-18,SA,ACF Fiorentina,Parma Calcio 1913
+2027-04-18,SA,AS Roma,SS Lazio
+2027-04-18,SA,Atalanta BC,Udinese Calcio
+2027-04-18,SA,Bologna FC 1909,Cagliari Calcio
+2027-04-18,SA,Como 1907,Frosinone Calcio
+2027-04-18,SA,Torino FC,Genoa CFC
+2027-04-18,SA,US Sassuolo Calcio,US Lecce
+2027-04-18,SA,Venezia FC,Juventus FC
+2027-04-21,PD,Athletic Club,RC Deportivo La Coruña
+2027-04-21,PD,CA Osasuna,Deportivo Alavés
+2027-04-21,PD,Getafe CF,Real Betis Balompié
+2027-04-21,PD,RC Celta de Vigo,FC Barcelona
+2027-04-21,PD,RCD Espanyol de Barcelona,Real Sociedad de Fútbol
+2027-04-21,PD,Real Madrid CF,Elche CF
+2027-04-21,PD,Real Racing Club de Santander,Málaga CF
+2027-04-21,PD,Sevilla FC,Levante UD
+2027-04-21,PD,Valencia CF,Rayo Vallecano de Madrid
+2027-04-21,PD,Villarreal CF,Club Atlético de Madrid
+2027-04-24,BL1,1. FC Köln,1. FSV Mainz 05
+2027-04-24,BL1,Borussia Dortmund,RB Leipzig
+2027-04-24,BL1,Borussia Mönchengladbach,FC Schalke 04
+2027-04-24,BL1,Eintracht Frankfurt,Bayer 04 Leverkusen
+2027-04-24,BL1,Hamburger SV,SV 07 Elversberg
+2027-04-24,BL1,SC Paderborn 07,FC Augsburg
+2027-04-24,BL1,SV Werder Bremen,FC Bayern München
+2027-04-24,BL1,TSG 1899 Hoffenheim,1. FC Union Berlin
+2027-04-24,BL1,VfB Stuttgart,SC Freiburg
 2027-04-24,FL1,ES Troyes AC,Toulouse FC
+2027-04-24,FL1,FC Lorient,Paris Saint-Germain FC
+2027-04-24,FL1,Le Mans FC,Le Havre AC
+2027-04-24,FL1,Lille OSC,AS Monaco FC
 2027-04-24,FL1,OGC Nice,Angers SCO
 2027-04-24,FL1,Olympique Lyonnais,Stade Brestois 29
-2027-04-24,FL1,Le Mans FC,Le Havre AC
+2027-04-24,FL1,Olympique de Marseille,AJ Auxerre
+2027-04-24,FL1,Paris FC,Racing Club de Lens
 2027-04-24,FL1,RC Strasbourg Alsace,Stade Rennais FC 1901
-2027-05-01,FL1,RC Strasbourg Alsace,Lille OSC
+2027-04-24,PL,AFC Bournemouth,Arsenal FC
+2027-04-24,PL,Aston Villa FC,Coventry City FC
+2027-04-24,PL,Brentford FC,Fulham FC
+2027-04-24,PL,Chelsea FC,Manchester City FC
+2027-04-24,PL,Everton FC,Brighton & Hove Albion FC
+2027-04-24,PL,Leeds United FC,Liverpool FC
+2027-04-24,PL,Manchester United FC,Crystal Palace FC
+2027-04-24,PL,Newcastle United FC,Ipswich Town FC
+2027-04-24,PL,Nottingham Forest FC,Sunderland AFC
+2027-04-24,PL,Tottenham Hotspur FC,Hull City AFC
+2027-04-25,SA,Cagliari Calcio,AC Monza
+2027-04-25,SA,FC Internazionale Milano,Bologna FC 1909
+2027-04-25,SA,Frosinone Calcio,AS Roma
+2027-04-25,SA,Genoa CFC,US Sassuolo Calcio
+2027-04-25,SA,Juventus FC,ACF Fiorentina
+2027-04-25,SA,Parma Calcio 1913,Atalanta BC
+2027-04-25,SA,SS Lazio,Como 1907
+2027-04-25,SA,SSC Napoli,Udinese Calcio
+2027-04-25,SA,US Lecce,AC Milan
+2027-04-25,SA,Venezia FC,Torino FC
+2027-05-01,FL1,AJ Auxerre,Olympique Lyonnais
 2027-05-01,FL1,AS Monaco FC,FC Lorient
 2027-05-01,FL1,ES Troyes AC,Stade Brestois 29
-2027-05-01,FL1,Racing Club de Lens,Le Mans FC
-2027-05-01,FL1,Paris Saint-Germain FC,Angers SCO
 2027-05-01,FL1,Le Havre AC,Paris FC
-2027-05-01,FL1,AJ Auxerre,Olympique Lyonnais
+2027-05-01,FL1,Paris Saint-Germain FC,Angers SCO
+2027-05-01,FL1,RC Strasbourg Alsace,Lille OSC
+2027-05-01,FL1,Racing Club de Lens,Le Mans FC
 2027-05-01,FL1,Stade Rennais FC 1901,OGC Nice
 2027-05-01,FL1,Toulouse FC,Olympique de Marseille
-2027-05-08,FL1,Paris FC,Lille OSC
-2027-05-08,FL1,FC Lorient,RC Strasbourg Alsace
-2027-05-08,FL1,Stade Brestois 29,AJ Auxerre
-2027-05-08,FL1,Le Mans FC,ES Troyes AC
-2027-05-08,FL1,Stade Rennais FC 1901,Le Havre AC
-2027-05-08,FL1,Racing Club de Lens,AS Monaco FC
+2027-05-01,PL,Arsenal FC,Tottenham Hotspur FC
+2027-05-01,PL,Brighton & Hove Albion FC,Nottingham Forest FC
+2027-05-01,PL,Coventry City FC,Manchester United FC
+2027-05-01,PL,Crystal Palace FC,Aston Villa FC
+2027-05-01,PL,Fulham FC,Everton FC
+2027-05-01,PL,Hull City AFC,AFC Bournemouth
+2027-05-01,PL,Ipswich Town FC,Leeds United FC
+2027-05-01,PL,Liverpool FC,Chelsea FC
+2027-05-01,PL,Manchester City FC,Brentford FC
+2027-05-01,PL,Sunderland AFC,Newcastle United FC
+2027-05-02,PD,Club Atlético de Madrid,Deportivo Alavés
+2027-05-02,PD,Elche CF,RCD Espanyol de Barcelona
+2027-05-02,PD,FC Barcelona,CA Osasuna
+2027-05-02,PD,Levante UD,Real Madrid CF
+2027-05-02,PD,Málaga CF,Getafe CF
+2027-05-02,PD,RC Celta de Vigo,Sevilla FC
+2027-05-02,PD,RC Deportivo La Coruña,Real Racing Club de Santander
+2027-05-02,PD,Rayo Vallecano de Madrid,Villarreal CF
+2027-05-02,PD,Real Betis Balompié,Valencia CF
+2027-05-02,PD,Real Sociedad de Fútbol,Athletic Club
+2027-05-02,SA,AC Milan,SS Lazio
+2027-05-02,SA,AC Monza,Venezia FC
+2027-05-02,SA,AS Roma,SSC Napoli
+2027-05-02,SA,Atalanta BC,Juventus FC
+2027-05-02,SA,Bologna FC 1909,ACF Fiorentina
+2027-05-02,SA,Como 1907,FC Internazionale Milano
+2027-05-02,SA,Torino FC,Parma Calcio 1913
+2027-05-02,SA,US Lecce,Cagliari Calcio
+2027-05-02,SA,US Sassuolo Calcio,Frosinone Calcio
+2027-05-02,SA,Udinese Calcio,Genoa CFC
+2027-05-08,BL1,1. FC Union Berlin,SV Werder Bremen
+2027-05-08,BL1,1. FSV Mainz 05,Borussia Dortmund
+2027-05-08,BL1,Bayer 04 Leverkusen,Hamburger SV
+2027-05-08,BL1,FC Augsburg,VfB Stuttgart
+2027-05-08,BL1,FC Bayern München,Borussia Mönchengladbach
+2027-05-08,BL1,FC Schalke 04,Eintracht Frankfurt
+2027-05-08,BL1,RB Leipzig,SC Paderborn 07
+2027-05-08,BL1,SC Freiburg,1. FC Köln
+2027-05-08,BL1,SV 07 Elversberg,TSG 1899 Hoffenheim
 2027-05-08,FL1,Angers SCO,Toulouse FC
+2027-05-08,FL1,FC Lorient,RC Strasbourg Alsace
+2027-05-08,FL1,Le Mans FC,ES Troyes AC
 2027-05-08,FL1,OGC Nice,Olympique de Marseille
+2027-05-08,FL1,Paris FC,Lille OSC
+2027-05-08,FL1,Racing Club de Lens,AS Monaco FC
+2027-05-08,FL1,Stade Brestois 29,AJ Auxerre
+2027-05-08,FL1,Stade Rennais FC 1901,Le Havre AC
+2027-05-08,PL,AFC Bournemouth,Manchester United FC
+2027-05-08,PL,Brentford FC,Aston Villa FC
+2027-05-08,PL,Brighton & Hove Albion FC,Sunderland AFC
+2027-05-08,PL,Everton FC,Hull City AFC
+2027-05-08,PL,Fulham FC,Ipswich Town FC
+2027-05-08,PL,Leeds United FC,Arsenal FC
+2027-05-08,PL,Manchester City FC,Liverpool FC
+2027-05-08,PL,Newcastle United FC,Coventry City FC
+2027-05-08,PL,Nottingham Forest FC,Crystal Palace FC
+2027-05-08,PL,Tottenham Hotspur FC,Chelsea FC
 2027-05-09,FL1,Olympique Lyonnais,Paris Saint-Germain FC
-2027-05-16,FL1,AS Monaco FC,Paris FC
-2027-05-16,FL1,Olympique Lyonnais,Le Mans FC
-2027-05-16,FL1,Paris Saint-Germain FC,OGC Nice
-2027-05-16,FL1,Toulouse FC,FC Lorient
-2027-05-16,FL1,Stade Brestois 29,Le Havre AC
-2027-05-16,FL1,Olympique de Marseille,Racing Club de Lens
-2027-05-16,FL1,Lille OSC,Angers SCO
+2027-05-09,PD,Athletic Club,Málaga CF
+2027-05-09,PD,CA Osasuna,Real Sociedad de Fútbol
+2027-05-09,PD,Deportivo Alavés,Levante UD
+2027-05-09,PD,Getafe CF,Elche CF
+2027-05-09,PD,Rayo Vallecano de Madrid,RC Deportivo La Coruña
+2027-05-09,PD,Real Betis Balompié,RCD Espanyol de Barcelona
+2027-05-09,PD,Real Madrid CF,FC Barcelona
+2027-05-09,PD,Real Racing Club de Santander,Sevilla FC
+2027-05-09,PD,Valencia CF,Club Atlético de Madrid
+2027-05-09,PD,Villarreal CF,RC Celta de Vigo
+2027-05-09,SA,ACF Fiorentina,AS Roma
+2027-05-09,SA,FC Internazionale Milano,US Lecce
+2027-05-09,SA,Frosinone Calcio,Atalanta BC
+2027-05-09,SA,Genoa CFC,Cagliari Calcio
+2027-05-09,SA,Parma Calcio 1913,AC Milan
+2027-05-09,SA,SS Lazio,US Sassuolo Calcio
+2027-05-09,SA,SSC Napoli,AC Monza
+2027-05-09,SA,Torino FC,Bologna FC 1909
+2027-05-09,SA,Udinese Calcio,Juventus FC
+2027-05-09,SA,Venezia FC,Como 1907
+2027-05-15,BL1,Bayer 04 Leverkusen,FC Bayern München
+2027-05-15,BL1,Borussia Dortmund,1. FC Köln
+2027-05-15,BL1,Borussia Mönchengladbach,FC Augsburg
+2027-05-15,BL1,Eintracht Frankfurt,SV 07 Elversberg
+2027-05-15,BL1,Hamburger SV,SC Freiburg
+2027-05-15,BL1,SC Paderborn 07,1. FC Union Berlin
+2027-05-15,BL1,SV Werder Bremen,FC Schalke 04
+2027-05-15,BL1,TSG 1899 Hoffenheim,1. FSV Mainz 05
+2027-05-15,BL1,VfB Stuttgart,RB Leipzig
+2027-05-15,PL,Arsenal FC,Nottingham Forest FC
+2027-05-15,PL,Aston Villa FC,Newcastle United FC
+2027-05-15,PL,Chelsea FC,Everton FC
+2027-05-15,PL,Coventry City FC,Tottenham Hotspur FC
+2027-05-15,PL,Crystal Palace FC,Brighton & Hove Albion FC
+2027-05-15,PL,Hull City AFC,Fulham FC
+2027-05-15,PL,Ipswich Town FC,Manchester City FC
+2027-05-15,PL,Liverpool FC,Brentford FC
+2027-05-15,PL,Manchester United FC,Leeds United FC
+2027-05-15,PL,Sunderland AFC,AFC Bournemouth
 2027-05-16,FL1,AJ Auxerre,Stade Rennais FC 1901
+2027-05-16,FL1,AS Monaco FC,Paris FC
+2027-05-16,FL1,Lille OSC,Angers SCO
+2027-05-16,FL1,Olympique Lyonnais,Le Mans FC
+2027-05-16,FL1,Olympique de Marseille,Racing Club de Lens
+2027-05-16,FL1,Paris Saint-Germain FC,OGC Nice
 2027-05-16,FL1,RC Strasbourg Alsace,ES Troyes AC
-2027-05-22,FL1,OGC Nice,AS Monaco FC
+2027-05-16,FL1,Stade Brestois 29,Le Havre AC
+2027-05-16,FL1,Toulouse FC,FC Lorient
+2027-05-16,PD,CA Osasuna,Real Betis Balompié
+2027-05-16,PD,Club Atlético de Madrid,Rayo Vallecano de Madrid
+2027-05-16,PD,Elche CF,Athletic Club
+2027-05-16,PD,Levante UD,Getafe CF
+2027-05-16,PD,Málaga CF,RC Celta de Vigo
+2027-05-16,PD,RC Deportivo La Coruña,Deportivo Alavés
+2027-05-16,PD,RCD Espanyol de Barcelona,Valencia CF
+2027-05-16,PD,Real Madrid CF,Real Racing Club de Santander
+2027-05-16,PD,Real Sociedad de Fútbol,FC Barcelona
+2027-05-16,PD,Sevilla FC,Villarreal CF
+2027-05-16,SA,AC Milan,AS Roma
+2027-05-16,SA,AC Monza,Parma Calcio 1913
+2027-05-16,SA,Bologna FC 1909,Frosinone Calcio
+2027-05-16,SA,Cagliari Calcio,Torino FC
+2027-05-16,SA,Como 1907,Atalanta BC
+2027-05-16,SA,Juventus FC,FC Internazionale Milano
+2027-05-16,SA,SS Lazio,Udinese Calcio
+2027-05-16,SA,SSC Napoli,Genoa CFC
+2027-05-16,SA,US Lecce,ACF Fiorentina
+2027-05-16,SA,US Sassuolo Calcio,Venezia FC
+2027-05-22,BL1,1. FC Köln,SC Paderborn 07
+2027-05-22,BL1,1. FC Union Berlin,Borussia Mönchengladbach
+2027-05-22,BL1,1. FSV Mainz 05,VfB Stuttgart
+2027-05-22,BL1,FC Augsburg,Hamburger SV
+2027-05-22,BL1,FC Bayern München,Eintracht Frankfurt
+2027-05-22,BL1,FC Schalke 04,Bayer 04 Leverkusen
+2027-05-22,BL1,RB Leipzig,TSG 1899 Hoffenheim
+2027-05-22,BL1,SC Freiburg,Borussia Dortmund
+2027-05-22,BL1,SV 07 Elversberg,SV Werder Bremen
 2027-05-22,FL1,Angers SCO,Stade Brestois 29
-2027-05-22,FL1,FC Lorient,Olympique Lyonnais
 2027-05-22,FL1,ES Troyes AC,Paris Saint-Germain FC
-2027-05-22,FL1,Le Mans FC,RC Strasbourg Alsace
-2027-05-22,FL1,Toulouse FC,AJ Auxerre
+2027-05-22,FL1,FC Lorient,Olympique Lyonnais
 2027-05-22,FL1,Le Havre AC,Lille OSC
+2027-05-22,FL1,Le Mans FC,RC Strasbourg Alsace
+2027-05-22,FL1,OGC Nice,AS Monaco FC
 2027-05-22,FL1,Paris FC,Olympique de Marseille
 2027-05-22,FL1,Racing Club de Lens,Stade Rennais FC 1901
-2027-05-29,FL1,AS Monaco FC,ES Troyes AC
-2027-05-29,FL1,Paris Saint-Germain FC,Toulouse FC
-2027-05-29,FL1,Lille OSC,Le Mans FC
-2027-05-29,FL1,Stade Brestois 29,Racing Club de Lens
-2027-05-29,FL1,Olympique de Marseille,FC Lorient
-2027-05-29,FL1,Stade Rennais FC 1901,Angers SCO
-2027-05-29,FL1,Olympique Lyonnais,Paris FC
+2027-05-22,FL1,Toulouse FC,AJ Auxerre
+2027-05-23,PD,Club Atlético de Madrid,Athletic Club
+2027-05-23,PD,Deportivo Alavés,Real Madrid CF
+2027-05-23,PD,FC Barcelona,Málaga CF
+2027-05-23,PD,RC Celta de Vigo,Real Sociedad de Fútbol
+2027-05-23,PD,RC Deportivo La Coruña,RCD Espanyol de Barcelona
+2027-05-23,PD,Rayo Vallecano de Madrid,Real Betis Balompié
+2027-05-23,PD,Real Racing Club de Santander,Levante UD
+2027-05-23,PD,Sevilla FC,Getafe CF
+2027-05-23,PD,Valencia CF,Elche CF
+2027-05-23,PD,Villarreal CF,CA Osasuna
+2027-05-23,PL,AFC Bournemouth,Chelsea FC
+2027-05-23,PL,Brentford FC,Hull City AFC
+2027-05-23,PL,Brighton & Hove Albion FC,Liverpool FC
+2027-05-23,PL,Everton FC,Arsenal FC
+2027-05-23,PL,Fulham FC,Coventry City FC
+2027-05-23,PL,Leeds United FC,Sunderland AFC
+2027-05-23,PL,Manchester City FC,Aston Villa FC
+2027-05-23,PL,Newcastle United FC,Crystal Palace FC
+2027-05-23,PL,Nottingham Forest FC,Ipswich Town FC
+2027-05-23,PL,Tottenham Hotspur FC,Manchester United FC
+2027-05-23,SA,ACF Fiorentina,AC Monza
+2027-05-23,SA,AS Roma,Como 1907
+2027-05-23,SA,Atalanta BC,US Lecce
+2027-05-23,SA,FC Internazionale Milano,SS Lazio
+2027-05-23,SA,Frosinone Calcio,Cagliari Calcio
+2027-05-23,SA,Genoa CFC,Bologna FC 1909
+2027-05-23,SA,Parma Calcio 1913,Juventus FC
+2027-05-23,SA,Torino FC,SSC Napoli
+2027-05-23,SA,Udinese Calcio,US Sassuolo Calcio
+2027-05-23,SA,Venezia FC,AC Milan
 2027-05-29,FL1,AJ Auxerre,Le Havre AC
+2027-05-29,FL1,AS Monaco FC,ES Troyes AC
+2027-05-29,FL1,Lille OSC,Le Mans FC
+2027-05-29,FL1,Olympique Lyonnais,Paris FC
+2027-05-29,FL1,Olympique de Marseille,FC Lorient
+2027-05-29,FL1,Paris Saint-Germain FC,Toulouse FC
 2027-05-29,FL1,RC Strasbourg Alsace,OGC Nice
-2026-12-09,CL,Real Betis Balompié,Como 1907
-2026-12-09,CL,ŠK Slovan Bratislava,FK Shakhtar Donetsk
-2026-12-09,CL,Arsenal FC,Real Madrid CF
-2026-12-09,CL,Borussia Dortmund,FC Internazionale Milano
-2026-12-09,CL,PSV,Club Atlético de Madrid
-2026-12-09,CL,Liverpool FC,FC Porto
-2026-12-09,CL,Racing Club de Lens,FK Bodø/Glimt
-2026-12-09,CL,LASK Linz,Fenerbahçe SK
-2026-12-09,CL,VfB Stuttgart,Lille OSC
-2027-01-19,CL,FK Bodø/Glimt,Club Atlético de Madrid
-2027-01-19,CL,Galatasaray SK,Feyenoord Rotterdam
-2027-01-19,CL,Real Madrid CF,LASK Linz
-2027-01-19,CL,FC Internazionale Milano,Liverpool FC
-2027-01-19,CL,VfB Stuttgart,Club Brugge KV
-2027-01-19,CL,Aston Villa FC,Borussia Dortmund
-2027-01-19,CL,PAE AEK,AS Roma
-2027-01-19,CL,FC Porto,SK Slavia Praha
-2027-01-19,CL,Lille OSC,ŠK Slovan Bratislava
-2027-01-20,CL,Fenerbahçe SK,Villarreal CF
-2027-01-20,CL,Sabah FK,SSC Napoli
-2027-01-20,CL,Racing Club de Lens,Manchester City FC
-2027-01-20,CL,Sporting Clube de Portugal,FC Barcelona
-2027-01-20,CL,Como 1907,Paris Saint-Germain FC
-2027-01-20,CL,Real Betis Balompié,Arsenal FC
-2027-01-20,CL,Manchester United FC,FC Bayern München
-2027-01-20,CL,Viking FK,PSV
-2027-01-20,CL,RB Leipzig,FK Shakhtar Donetsk
-2027-01-27,CL,FK Shakhtar Donetsk,Real Madrid CF
-2027-01-27,CL,Manchester City FC,Sporting Clube de Portugal
-2027-01-27,CL,ŠK Slovan Bratislava,FC Internazionale Milano
-2027-01-27,CL,FC Barcelona,Como 1907
-2027-01-27,CL,Club Atlético de Madrid,Fenerbahçe SK
-2027-01-27,CL,Paris Saint-Germain FC,Galatasaray SK
-2027-01-27,CL,Liverpool FC,Racing Club de Lens
-2027-01-27,CL,Arsenal FC,Sabah FK
-2027-01-27,CL,FC Bayern München,Real Betis Balompié
-2027-01-27,CL,Club Brugge KV,FK Bodø/Glimt
-2027-01-27,CL,Borussia Dortmund,PAE AEK
-2027-01-27,CL,SK Slavia Praha,Aston Villa FC
-2027-01-27,CL,AS Roma,Lille OSC
-2027-01-27,CL,LASK Linz,FC Porto
-2027-01-27,CL,Villarreal CF,Manchester United FC
-2027-01-27,CL,PSV,VfB Stuttgart
-2027-01-27,CL,Feyenoord Rotterdam,RB Leipzig
-2027-01-27,CL,SSC Napoli,Viking FK
+2027-05-29,FL1,Stade Brestois 29,Racing Club de Lens
+2027-05-29,FL1,Stade Rennais FC 1901,Angers SCO
+2027-05-30,PD,Athletic Club,Rayo Vallecano de Madrid
+2027-05-30,PD,CA Osasuna,Valencia CF
+2027-05-30,PD,Elche CF,Real Racing Club de Santander
+2027-05-30,PD,Getafe CF,FC Barcelona
+2027-05-30,PD,Levante UD,RC Celta de Vigo
+2027-05-30,PD,Málaga CF,Sevilla FC
+2027-05-30,PD,RCD Espanyol de Barcelona,Deportivo Alavés
+2027-05-30,PD,Real Betis Balompié,Club Atlético de Madrid
+2027-05-30,PD,Real Madrid CF,RC Deportivo La Coruña
+2027-05-30,PD,Real Sociedad de Fútbol,Villarreal CF
+2027-05-30,PL,Arsenal FC,Brighton & Hove Albion FC
+2027-05-30,PL,Aston Villa FC,Tottenham Hotspur FC
+2027-05-30,PL,Chelsea FC,Brentford FC
+2027-05-30,PL,Coventry City FC,Nottingham Forest FC
+2027-05-30,PL,Crystal Palace FC,Leeds United FC
+2027-05-30,PL,Hull City AFC,Newcastle United FC
+2027-05-30,PL,Ipswich Town FC,Everton FC
+2027-05-30,PL,Liverpool FC,AFC Bournemouth
+2027-05-30,PL,Manchester United FC,Fulham FC
+2027-05-30,PL,Sunderland AFC,Manchester City FC
+2027-05-30,SA,AC Milan,Udinese Calcio
+2027-05-30,SA,AC Monza,Torino FC
+2027-05-30,SA,Bologna FC 1909,Parma Calcio 1913
+2027-05-30,SA,Cagliari Calcio,AS Roma
+2027-05-30,SA,Como 1907,Genoa CFC
+2027-05-30,SA,Juventus FC,Frosinone Calcio
+2027-05-30,SA,SS Lazio,ACF Fiorentina
+2027-05-30,SA,SSC Napoli,Atalanta BC
+2027-05-30,SA,US Lecce,Venezia FC
+2027-05-30,SA,US Sassuolo Calcio,FC Internazionale Milano

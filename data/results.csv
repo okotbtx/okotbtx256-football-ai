@@ -290,6 +290,7 @@ date,competition,home_team,away_team,home_goals,away_goals
 2026-12-06,PD,Getafe CF,Valencia CF,0,3
 2026-12-06,PD,Club Atlético de Madrid,Real Betis Balompié,5,6
 2026-12-07,PD,Sevilla FC,Málaga CF,6,1
+2026-12-09,PD,Rayo Vallecano de Madrid,Athletic Club,0,5
 2026-08-28,BL1,FC Bayern München,VfB Stuttgart,5,1
 2026-08-29,BL1,RB Leipzig,Borussia Mönchengladbach,3,0
 2026-08-29,BL1,1. FSV Mainz 05,SC Paderborn 07,0,0
@@ -754,3 +755,12 @@ date,competition,home_team,away_team,home_goals,away_goals
 2026-12-08,CL,AS Roma,Sporting Clube de Portugal,0,0
 2026-12-08,CL,Manchester United FC,RB Leipzig,1,1
 2026-12-08,CL,PAE AEK,Galatasaray SK,3,3
+2026-12-09,CL,Real Betis Balompié,Como 1907,0,0
+2026-12-09,CL,ŠK Slovan Bratislava,FK Shakhtar Donetsk,0,3
+2026-12-09,CL,Arsenal FC,Real Madrid CF,2,4
+2026-12-09,CL,Borussia Dortmund,FC Internazionale Milano,2,1
+2026-12-09,CL,PSV,Club Atlético de Madrid,1,1
+2026-12-09,CL,Liverpool FC,FC Porto,1,2
+2026-12-09,CL,Racing Club de Lens,FK Bodø/Glimt,4,0
+2026-12-09,CL,LASK Linz,Fenerbahçe SK,2,2
+2026-12-09,CL,VfB Stuttgart,Lille OSC,0,1
