@@ -234,6 +234,12 @@ function render(){
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
   foot.append(xg,score);card.append(top,teams,markets,foot);
+  if(m.history_quality==='limited'){
+   const historyNote=document.createElement('div');
+   historyNote.style.cssText='margin-top:9px;color:#f5c66b;font-size:11px';
+   historyNote.textContent='Limited history: one or both teams have only 2 verified prior matches. Probabilities are strongly shrunk toward the scoring baseline.';
+   card.append(historyNote);
+  }
   if(m.status!=='fixture_only'){
    card.append(buildDetailedStats(m));
    const picks=createOkotPicks(m);if(picks)card.append(picks);
