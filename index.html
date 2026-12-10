@@ -20,7 +20,7 @@
 footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer strong{color:#a9c2d0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:24px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.tools{width:100%;justify-content:stretch}.tools input{flex:1;width:auto}.tools select{max-width:125px}.toolbar{margin-top:22px}.topbar{padding-top:16px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tab{padding:8px 10px}.match{padding:13px}.team{font-size:14px}}
-</style>
+.comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -44,6 +44,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
   <button class="tab" data-filter="today" type="button">Today</button>
   <button class="tab" data-filter="upcoming" type="button">Upcoming</button>
   <button class="tab" data-filter="played" type="button">Played</button>
+  <button class="tab" data-filter="compare" type="button">Compare</button>
  </div>
  <div class="tools"><input id="search" type="search" placeholder="Search a team…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
 </div>
@@ -83,7 +84,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
-let all=[],played=[],filter='all',generatedAt=null;
+let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[];
 const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=dateKey(new Date());
@@ -119,6 +120,7 @@ function renderPlayed(){
 }
 function render(){
  if(filter==='played'){renderPlayed();return;}
+ if(filter==='compare'){renderComparison();return;}
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
  let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
  if(filter==='today')rows=rows.filter(m=>m.date===today);
@@ -153,6 +155,44 @@ function render(){
   foot.append(xg,score);card.append(top,teams,markets,foot);matchesEl.append(card);
  }
 }
+
+function metricValue(value,suffix=''){return value===null||value===undefined?'—':Number(value).toFixed(2)+suffix;}
+function renderComparison(){
+ $('listTitle').textContent='Head-to-head model comparison';
+ $('countLabel').textContent='Okot vs Forebet vs SofaScore';
+ matchesEl.innerHTML='';
+ const reports=[{name:'Forebet',data:forebetReport,kind:'manual forecast'},{name:'SofaScore',data:sofascoreReport,kind:'market-implied probabilities'}];
+ reports.forEach(source=>{
+  const card=document.createElement('section');card.className='comparison';
+  const title=document.createElement('h3');title.textContent='Okot vs '+source.name;card.append(title);
+  const count=source.data?Number(source.data.matched_completed_matches||0):0;
+  const grid=document.createElement('div');grid.className='comparison-grid';
+  const values=[
+   ['Completed matches',String(count)],
+   [source.name+' accuracy',source.data?metricValue(source.data[source.name.toLowerCase()]?.accuracy,'%'):'—'],
+   [source.name+' Brier score',source.data?metricValue(source.data[source.name.toLowerCase()]?.brier):'—']
+  ];
+  values.forEach(([label,value])=>{const box=document.createElement('div');box.className='comparison-metric';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;box.append(l,v);grid.append(box)});
+  card.append(grid);
+  const note=document.createElement('p');note.className='comparison-note';
+  note.textContent=source.data?(source.data.method||('Compared on identical completed fixtures; source type: '+source.kind+'.')):'Comparison report is not available yet.';
+  card.append(note);matchesEl.append(card);
+ });
+ const pending=[...forebetRows.map(r=>({...r,source:'Forebet'})),...sofascoreRows.map(r=>({...r,source:'SofaScore'}))];
+ const upcoming=pending.filter(r=>r.date&&!r.actual_home_goals);
+ const section=document.createElement('section');section.className='comparison';
+ const heading=document.createElement('h3');heading.textContent='Recorded source probabilities';section.append(heading);
+ if(!upcoming.length){const note=document.createElement('p');note.className='comparison-note';note.textContent='No ungraded source predictions are currently recorded.';section.append(note);}
+ else{
+  const table=document.createElement('table');table.className='comparison-table';
+  const head=document.createElement('thead');head.innerHTML='<tr><th>Match / source</th><th>Home</th><th>Draw</th><th>Away</th></tr>';table.append(head);
+  const body=document.createElement('tbody');
+  upcoming.forEach(r=>{const tr=document.createElement('tr');const name=document.createElement('td');name.textContent=r.date+' · '+r.home_team+' vs '+r.away_team+' · '+r.source;tr.append(name);['home_win','draw','away_win'].forEach(k=>{const td=document.createElement('td');td.textContent=r[k]+'%';tr.append(td)});body.append(tr)});
+  table.append(body);section.append(table);
+ }
+ matchesEl.append(section);
+}
+
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
 searchEl.addEventListener('input',render);competitionEl.addEventListener('change',render);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
@@ -169,6 +209,18 @@ fetch('./data/predictions.json',{cache:'no-store'})
   render();
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
+
+Promise.all([
+ fetch('./data/forebet_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('./data/sofascore_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('./data/forebet_predictions.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=> ''),
+ fetch('./data/sofascore_predictions.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=> '')
+]).then(([fr,sr,fc,sc])=>{
+ forebetReport=fr;sofascoreReport=sr;
+ forebetRows=fc?csvRows(fc):[];sofascoreRows=sc?csvRows(sc):[];
+ if(filter==='compare')renderComparison();
+});
+
 fetch('./data/prediction_history.csv',{cache:'no-store'})
  .then(r=>r.ok?r.text():'')
  .then(csv=>{
