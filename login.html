@@ -50,10 +50,10 @@ footer{text-align:center;color:#637d8e;font-size:11px;margin-top:24px}
  <section class="card" aria-labelledby="title">
   <div class="eyebrow">Welcome back</div>
   <h2 id="title">Sign in</h2>
-  <p class="intro">Access your football insights and match dashboard.</p>
+  <p class="intro">This sign-in screen is reserved for the authorized account below.</p>
   <form id="loginForm">
    <label for="email">Email address</label>
-   <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+   <input id="email" name="email" type="email" value="okotbtx@gmail.com" autocomplete="username" readonly aria-readonly="true" required>
    <label for="password">Password</label>
    <div class="password-wrap">
     <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
@@ -64,9 +64,9 @@ footer{text-align:center;color:#637d8e;font-size:11px;margin-top:24px}
     <a class="forgot" href="#" id="forgot">Forgot password?</a>
    </div>
    <button class="submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
-   <div class="notice" id="notice" role="status" aria-live="polite">This is a visual preview only. Account sign-in and password recovery are not connected yet. No details have been sent or saved.</div>
+   <div class="notice" id="notice" role="status" aria-live="polite">Preview only: sign-in is not connected to secure authentication yet. The dashboard is not access-protected, and no password is saved.</div>
   </form>
-  <p class="demo">Secure account access will be enabled when authentication is connected.</p>
+  <p class="demo">Authorized account: okotbtx@gmail.com · Registration is not offered.</p>
  </section>
  <a class="back" href="./index.html">← Back to match dashboard</a>
  <footer>© Okot Football AI · Predictions are estimates, not guarantees.</footer>
@@ -76,7 +76,7 @@ const password=document.getElementById('password');
 const toggle=document.getElementById('togglePassword');
 toggle.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-pressed',String(show));});
 document.getElementById('loginForm').addEventListener('submit',event=>{event.preventDefault();document.getElementById('notice').style.display='block';});
-document.getElementById('forgot').addEventListener('click',event=>{event.preventDefault();const notice=document.getElementById('notice');notice.style.display='block';notice.textContent='Password recovery is part of the visual preview and is not connected yet. No details have been sent or saved.';});
+document.getElementById('forgot').addEventListener('click',event=>{event.preventDefault();const notice=document.getElementById('notice');notice.style.display='block';notice.textContent='Password recovery is not connected yet. No details have been sent or saved.';});
 </script>
 </body>
 </html>
