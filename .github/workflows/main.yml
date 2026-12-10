@@ -7,6 +7,9 @@ on:
       - 'update_data.py'
       - 'enrich_pitchapi.py'
       - 'market_intelligence.py'
+      - 'bot_engine.py'
+      - 'bot.html'
+      - 'BOT_ENGINE.md'
       - 'predict.py'
       - 'import_scottish_results.py'
       - 'track_predictions.py'
@@ -52,7 +55,7 @@ jobs:
 
       - name: Update football data
         env:
-          FOOTBALL_DATA_TOKEN: ${{ secrets.Football_Data_Token }}
+          FOOTBALL_DATA_TOKEN: \${{ secrets.Football_Data_Token }}
         run: python update_data.py
 
       - name: Validate optional PitchAPI enrichment
@@ -60,7 +63,7 @@ jobs:
 
       - name: Enrich upcoming fixtures with PitchAPI statistics and lineups
         env:
-          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          PITCHAPI_API_KEY: \${{ secrets.PITCHAPI_API_KEY }}
           PITCHAPI_LOOKAHEAD_DAYS: '14'
           PITCHAPI_MAX_MATCHES: '180'
         run: python enrich_pitchapi.py
@@ -97,10 +100,16 @@ jobs:
 
       - name: Collect bookmaker odds and calculate market intelligence
         env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDS_API_KEY: \${{ secrets.ODDS_API_KEY }}
           ODDS_API_REGIONS: 'eu'
           ODDS_API_MAX_EVENTS: '300'
         run: python market_intelligence.py
+
+      - name: Validate autonomous bot decision engine
+        run: python bot_engine.py --self-test
+
+      - name: Generate autonomous bot insights
+        run: python bot_engine.py
 
       - name: Record pre-match predictions and grade completed matches
         run: python track_predictions.py
@@ -114,7 +123,7 @@ jobs:
             echo "No data changes to save."
             exit 0
           fi
-          git commit -m "Update football data and model evaluation"
+          git commit -m "Update football data, predictions and bot intelligence"
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
@@ -126,7 +135,7 @@ jobs:
               echo "Updated data successfully saved to main."
               exit 0
             fi
-            echo "Push attempt ${attempt} failed; retrying with the latest main."
+            echo "Push attempt \${attempt} failed; retrying with the latest main."
             sleep 2
           done
           echo "Could not push after 3 attempts."
