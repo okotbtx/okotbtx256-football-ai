@@ -27,14 +27,3 @@ python predict.py
 ```
 
 The prediction and evaluation scripts use only the Python standard library. Evaluation is chronological and excludes same-day/future matches from each training sample. The evaluation report is a historical diagnostic, not a guarantee of future performance. Compare Brier scores and accuracy over time before relying on the probabilities.
-
-## Automatic BetPawa Uganda odds
-
-1. Create a free OddsRelay account at https://app.oddsrelay.io/ (the free feed includes BetPawa Uganda football prices).
-2. Copy the server API key shown once after creation. Keep it private.
-3. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Name the secret exactly `ODDSRELAY_KEY` and paste the API key as its value.
-5. Open **Actions → Okot BetPawa Uganda Odds → Run workflow** to fetch the first odds snapshot. The workflow also refreshes automatically every three hours.
-6. The dashboard reads `data/odds.json` and uses the BetPawa Uganda 1X2 prices in the value checker. If a match or price is not supplied by the feed, it says odds are unavailable and does not invent a price.
-
-The API key stays in GitHub Actions and is not sent to the public website. The free OddsRelay allowance is 50,000 tokens for 14 days; request costs depend on coverage and filters. The fetch script checks the quoted request cost before downloading.
