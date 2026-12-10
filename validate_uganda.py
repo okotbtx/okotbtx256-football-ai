@@ -58,6 +58,7 @@ def main():
     evaluated = 0
     actual_counts = Counter()
     predicted_counts = Counter()
+    probability_rows = []
     evaluated_dates = []
 
     target_dates = sorted({
@@ -121,6 +122,7 @@ def main():
             "away": prediction["away_win"] / 100.0,
         }
         actual = outcome(int(match["home_goals"]), int(match["away_goals"]))
+        probability_rows.append((probabilities, actual))
         predicted = max(probabilities, key=probabilities.get)
         correct += int(predicted == actual)
         actual_counts[actual] += 1
@@ -157,6 +159,37 @@ def main():
     if evaluated == 0:
         raise SystemExit("No UPL matches met the minimum prior-history requirement.")
 
+    # Diagnostic only: compare flattening the 1X2 probabilities. This sweep
+    # does not select or apply a production temperature; the same walk-forward
+    # sample is used only to show whether draw probabilities are suppressed.
+    temperature_sweep = []
+    for temperature in (0.8, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 2.0):
+        temp_brier = temp_log_loss = 0.0
+        temp_correct = 0
+        temp_predicted = Counter()
+        for raw_probs, actual in probability_rows:
+            powered = {
+                label: max(1e-15, value) ** (1.0 / temperature)
+                for label, value in raw_probs.items()
+            }
+            total = sum(powered.values())
+            calibrated = {label: value / total for label, value in powered.items()}
+            predicted = max(calibrated, key=calibrated.get)
+            temp_predicted[predicted] += 1
+            temp_correct += int(predicted == actual)
+            temp_brier += sum(
+                (calibrated[label] - (1.0 if label == actual else 0.0)) ** 2
+                for label in ("home", "draw", "away")
+            ) / 3.0
+            temp_log_loss += -math.log(max(1e-15, calibrated[actual]))
+        temperature_sweep.append({
+            "temperature": temperature,
+            "accuracy_pct": round(100.0 * temp_correct / evaluated, 2),
+            "multiclass_brier_score": round(temp_brier / evaluated, 5),
+            "log_loss": round(temp_log_loss / evaluated, 5),
+            "predicted_outcomes": dict(temp_predicted),
+        })
+
     result = {
         "competition": COMPETITION,
         "method": "Walk-forward by match date; all same-day and future results excluded",
@@ -174,7 +207,7 @@ def main():
                 (brier_total - baseline_brier_total) / evaluated, 5
             ),
         },
-        "actual_outcomes": dict(actual_counts),
+        "diagnostic_temperature_sweep": temperature_sweep,\n        "actual_outcomes": dict(actual_counts),
         "predicted_outcomes": dict(predicted_counts),
         "first_evaluated_match_date": min(evaluated_dates),
         "last_evaluated_match_date": max(evaluated_dates),
