@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'update_data.py'
+      - 'enrich_pitchapi.py'
       - 'predict.py'
       - 'import_scottish_results.py'
       - 'track_predictions.py'
@@ -52,6 +53,16 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.Football_Data_Token }}
         run: python update_data.py
+
+      - name: Validate optional PitchAPI enrichment
+        run: python enrich_pitchapi.py --self-test
+
+      - name: Enrich upcoming fixtures with PitchAPI statistics and lineups
+        env:
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+          PITCHAPI_LOOKAHEAD_DAYS: '14'
+          PITCHAPI_MAX_MATCHES: '180'
+        run: python enrich_pitchapi.py
 
       - name: Validate cross-provider team-name matching
         run: |
