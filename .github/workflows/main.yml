@@ -38,9 +38,8 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python update_data.py
 
-      - name: Evaluate historical predictions
-        run: python evaluate.py
-
+      # Reuse the latest validated settings in data/evaluation.json.
+      # Full chronological evaluation runs separately on the weekly schedule.
       - name: Generate upcoming predictions
         run: python predict.py
 
