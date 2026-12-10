@@ -164,7 +164,7 @@ def self_test():
     rows, rejected = parse_archive(sample, today=date(2026, 12, 10))
     assert len(rows) == 3, rows
     assert rows[0]["home_team"] == "SC Villa"
-    assert rows[1]["away_goals"] == 0
+    assert rows[0]["away_goals"] == 0
     assert any(row["away_team"] == "Team B" for row in rows)
     assert rejected["postponed_or_unplayed"] >= 1
     assert rejected["invalid_or_future"] >= 1
