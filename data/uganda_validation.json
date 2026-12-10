@@ -114,6 +114,44 @@
       }
     }
   ],
+  "walk_forward_dixon_coles": {
+    "method": "Dixon-Coles low-score correction; rho fitted on earlier evaluated matches only",
+    "warmup_matches": 20,
+    "rho_grid": "\u22120.040 to +0.040 in 0.002 increments",
+    "baseline_same_holdout": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.19716,
+      "log_loss": 0.99161,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "dixon_coles": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.19737,
+      "log_loss": 0.9932,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "rho_min": -0.004,
+    "rho_max": 0.04,
+    "rho_mean": 0.031
+  },
   "walk_forward_draw_calibration": {
     "method": "Regularized draw-log-odds shift fitted on prior evaluated matches only",
     "warmup_matches": 20,
