@@ -64,6 +64,8 @@ jobs:
           for left, right in pairs:
               assert team_key(left) == team_key(right), (left, right, team_key(left), team_key(right))
           assert team_key("Manchester City") != team_key("Manchester United")
+          assert competition_key("PL") == "PL"
+          assert competition_key("BL1") == "BL1"
           assert competition_key("Premier League") == "PL"
           assert competition_key("Bundesliga") == "BL1"
           assert competition_key("La Liga") == "PD"
