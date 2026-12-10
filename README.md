@@ -7,6 +7,7 @@ Daily football match probabilities using a competition-aware, recency-weighted, 
 - Provider coverage is limited to competitions available under the account's football-data.org plan; it is not a complete worldwide fixture feed.
 - Preserves competition names in results and fixtures.
 - Uses competition-specific scoring baselines when both teams have enough history in that competition, with a global fallback for sparse samples.
+- Allows forecasts with at least two verified prior matches per team; two-match samples are clearly labeled as limited history and strongly Bayesian-shrunk toward the scoring baseline.
 - Estimates home/away attacking and defensive strength separately.
 - Weights recent matches more heavily and shrinks small samples toward scoring averages.
 - Publishes 1X2, over/under 2.5, BTTS, expected goals, and most likely score probabilities.
