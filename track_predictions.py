@@ -52,6 +52,8 @@ def main():
 
     added = 0
     for prediction in payload.get("predictions", []):
+        if prediction.get("status") == "fixture_only":
+            continue
         # Fixtures have dates but no kickoff times. Only archive fixtures on a
         # later UTC calendar day, so the first recorded estimate is pre-match.
         try:
