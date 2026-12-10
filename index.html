@@ -46,7 +46,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
   <button class="tab" data-filter="played" type="button">Played</button>
   <button class="tab" data-filter="compare" type="button">Compare</button>
  </div>
- <div class="tools"><input id="search" type="search" placeholder="Search a team…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
+ <div class="tools"><input id="search" type="search" placeholder="Search teams or leagues…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
 </div>
 <div class="section-head"><h3 id="listTitle">Available predictions</h3><span id="countLabel">Loading…</span></div>
 <main id="matches" class="grid" aria-live="polite"><div class="empty">Loading match predictions…</div></main>
@@ -97,7 +97,7 @@ function csvRows(text){
 }
 function renderPlayed(){
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
- const rows=played.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
+ const rows=played.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||m.competition===league));
  rows.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  $('listTitle').textContent='Played matches · prediction results';$('countLabel').textContent=rows.length+' completed predictions';matchesEl.innerHTML='';
  if(!rows.length){matchesEl.innerHTML='<div class="empty">No completed tracked predictions yet. Results will appear here after the matches finish and the tracker updates.</div>';return;}
@@ -123,7 +123,7 @@ function render(){
  if(filter==='played'){renderPlayed();return;}
  if(filter==='compare'){renderComparison();return;}
  const q=searchEl.value.trim().toLowerCase(),league=competitionEl.value;
- let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date).toLowerCase().includes(q))&&(!league||m.competition===league));
+ let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||m.competition===league));
  if(filter==='today')rows=rows.filter(m=>m.date===today);
  if(filter==='upcoming')rows=rows.filter(m=>m.date>=today);
  rows.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
