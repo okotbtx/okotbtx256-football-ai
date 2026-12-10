@@ -114,6 +114,41 @@
       }
     }
   ],
+  "walk_forward_draw_classifier": {
+    "method": "Ridge logistic classifier using prior UPL draw rates, recent draw rates, Poisson draw probability, xG gap and total xG; trained only on earlier evaluated matches",
+    "warmup_matches": 20,
+    "baseline_same_holdout": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.19716,
+      "log_loss": 0.99161,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "draw_classifier": {
+      "evaluated_matches": 68,
+      "accuracy_pct": 54.41,
+      "multiclass_brier_score": 0.20117,
+      "log_loss": 1.01088,
+      "actual_outcomes": {
+        "home": 30,
+        "draw": 18,
+        "away": 20
+      },
+      "predicted_outcomes": {
+        "home": 40,
+        "away": 28
+      }
+    },
+    "draw_recall_pct": 0.0
+  },
   "walk_forward_dixon_coles": {
     "method": "Dixon-Coles low-score correction; rho fitted on earlier evaluated matches only",
     "warmup_matches": 20,
