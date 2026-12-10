@@ -44,7 +44,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
   <button class="tab active" data-filter="all" type="button">All matches</button>
   <button class="tab" data-filter="today" type="button">Today</button>
   <button class="tab" data-filter="upcoming" type="button">Upcoming</button>
-  <button class="tab" data-filter="highconfidence" type="button">70%+ likely</button>
+  <button class="tab" data-filter="highconfidence" type="button">85%+ likely</button>
   <button class="tab" data-filter="played" type="button">Played</button>
   <button class="tab" data-filter="compare" type="button">Compare</button>
  </div>
@@ -173,9 +173,9 @@ function render(){
  let rows=all.filter(m=>(!q||(m.home_team+' '+m.away_team+' '+m.date+' '+competitionLabel(m.competition||'')).toLowerCase().includes(q))&&(!league||m.competition===league));
  if(filter==='today')rows=rows.filter(m=>m.date===today);
  if(filter==='upcoming')rows=rows.filter(m=>m.date>=today);
- if(filter==='highconfidence')rows=rows.filter(m=>m.date>=today&&m.status!=='fixture_only'&&Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)>=70);
+ if(filter==='highconfidence')rows=rows.filter(m=>m.date>=today&&m.status!=='fixture_only'&&Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)>=85);
  rows.sort((a,b)=>filter==='highconfidence'?Math.max(Number(b.home_win)||0,Number(b.draw)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.draw)||0,Number(a.away_win)||0)||(a.date||'').localeCompare(b.date||''):(a.date||'').localeCompare(b.date||''));
- $('listTitle').textContent=filter==='today'?'Today’s matches':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 70%+':'Available predictions';
+ $('listTitle').textContent=filter==='today'?'Today’s matches':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 85%+':'Available predictions';
  $('countLabel').textContent=rows.length+' matches';
  matchesEl.innerHTML='';
  if(!rows.length){matchesEl.innerHTML='<div class="empty">No matches found. Try another filter or search.</div>';return;}
@@ -201,7 +201,7 @@ function render(){
   const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
-  foot.append(xg,score);if(filter==='highconfidence'){const picks=[['Home win',Number(m.home_win)||0],['Draw',Number(m.draw)||0],['Away win',Number(m.away_win)||0]].sort((a,b)=>b[1]-a[1]);const pick=document.createElement('div');pick.className='confidence-pick';pick.innerHTML='MODEL TOP OUTCOME: <strong>'+picks[0][0]+' · '+picks[0][1].toFixed(1)+'%</strong><div class="confidence-note">Estimated probability, not a guaranteed result. Matches below 70% are not shown.</div>';card.append(top,teams,markets,foot,pick);}else if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{const valueChecker=createValueChecker(m);if(valueChecker)card.append(top,teams,markets,foot,valueChecker);else card.append(top,teams,markets,foot);}matchesEl.append(card);
+  foot.append(xg,score);if(filter==='highconfidence'){const picks=[['Home win',Number(m.home_win)||0],['Draw',Number(m.draw)||0],['Away win',Number(m.away_win)||0]].sort((a,b)=>b[1]-a[1]);const pick=document.createElement('div');pick.className='confidence-pick';pick.innerHTML='MODEL TOP OUTCOME: <strong>'+picks[0][0]+' · '+picks[0][1].toFixed(1)+'%</strong><div class="confidence-note">Estimated probability, not a guaranteed result. Matches below 85% are not shown.</div>';card.append(top,teams,markets,foot,pick);}else if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{const valueChecker=createValueChecker(m);if(valueChecker)card.append(top,teams,markets,foot,valueChecker);else card.append(top,teams,markets,foot);}matchesEl.append(card);
  }
 }
 
