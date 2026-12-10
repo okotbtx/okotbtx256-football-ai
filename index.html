@@ -178,7 +178,17 @@ function render(){
  $('listTitle').textContent=filter==='today'?'Today’s matches':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 85%+':'Available predictions';
  $('countLabel').textContent=rows.length+' matches';
  matchesEl.innerHTML='';
- if(!rows.length){matchesEl.innerHTML='<div class="empty">No matches found. Try another filter or search.</div>';return;}
+ if(!rows.length){
+  if(filter==='highconfidence'){
+   const eligible=all.filter(m=>m.date>=today&&m.status!=='fixture_only');
+   const top=eligible.map(m=>({match:m,probability:Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)})).sort((a,b)=>b.probability-a.probability)[0];
+   const detail=top?' Highest available: '+top.match.home_team+' vs '+top.match.away_team+' · '+top.probability.toFixed(1)+'%.':' No eligible upcoming forecasts are currently available.';
+   matchesEl.innerHTML='<div class="empty">No upcoming matches currently meet the 85% confidence threshold.'+detail+' Check again after the next prediction update. The threshold has not been lowered.</div>';
+  }else{
+   matchesEl.innerHTML='<div class="empty">No matches found. Try another filter or search.</div>';
+  }
+  return;
+ }
  for(const m of rows){
   const card=document.createElement('article');card.className='match';
   const top=document.createElement('div');top.className='match-top';
