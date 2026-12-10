@@ -7,7 +7,7 @@ on:
       - 'update_data.py'
       - 'predict.py'
       - 'data/local_fixtures.csv'
-      - 'data/all_sports_statistics.json'
+      - 'data/sportmonks_statistics.json'
       - '.github/workflows/main.yml'
   workflow_dispatch:
   schedule:
@@ -38,7 +38,7 @@ jobs:
 
       - name: Update football data
         env:
-          ALLSPORTS_API_KEY: ${{ secrets.ALLSPORTS_API_KEY }}
+          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: python update_data.py
 
       # Reuse the latest validated settings in data/evaluation.json.
