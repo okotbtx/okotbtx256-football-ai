@@ -1,61 +1,120 @@
-"""Fetch verified football results, fixtures and match statistics from AllSportsAPI.
+"""Import football fixtures, results and available statistics from Sportmonks API v3.
 
-The API key is read only from the ALLSPORTS_API_KEY environment variable.
-Historical training data is maintained separately in historical_results.csv.
+The token is read only from SPORTMONKS_API_TOKEN. Historical training data is
+kept separately and is never overwritten by this importer.
 """
 import csv
 import json
 import os
-import re
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-BASE = "https://apiv2.allsportsapi.com/football/"
-API_KEY = os.environ.get("ALLSPORTS_API_KEY", "").strip()
+BASE = "https://api.sportmonks.com/v3/football"
+TOKEN = os.environ.get("SPORTMONKS_API_TOKEN", "").strip()
 DATA = Path("data")
 DATA.mkdir(exist_ok=True)
-PAST_DAYS = 180
+PAST_DAYS = 90
 FUTURE_DAYS = 14
-TIMEZONE = "Africa/Kampala"
+INCLUDES = "participants;league;state;scores;statistics.type;lineups.details.type;sidelined.player;sidelined.type;venue;referees"
 
 
-def allsports_request(method, **params):
-    query = {"met": method, "APIkey": API_KEY, **params}
-    url = BASE + "?" + urllib.parse.urlencode(query)
-    request = urllib.request.Request(url, headers={"User-Agent": "OkotFootballAI/1.0"})
-    with urllib.request.urlopen(request, timeout=45) as response:
+def sportmonks_get(path, params=None):
+    query = {"api_token": TOKEN, "include": INCLUDES, "per_page": 100}
+    if params:
+        query.update(params)
+    url = BASE + path + "?" + urllib.parse.urlencode(query, safe=";,:")
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "User-Agent": "OkotFootballAI/1.0",
+    })
+    with urllib.request.urlopen(request, timeout=60) as response:
         payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict) or payload.get("success") != 1:
-        detail = payload.get("error", payload.get("message", "API returned an unsuccessful response")) if isinstance(payload, dict) else "Invalid API response"
-        raise RuntimeError(str(detail))
-    result = payload.get("result")
-    if not isinstance(result, list):
-        raise RuntimeError("AllSportsAPI Fixtures response did not contain a result list.")
-    return result
+    if not isinstance(payload, dict) or "data" not in payload:
+        message = payload.get("message", payload.get("error", "Unexpected Sportmonks response")) if isinstance(payload, dict) else "Invalid API response"
+        raise RuntimeError(str(message))
+    return payload
 
 
-def parse_score(value):
-    if not isinstance(value, str):
+def relation_name(value, fallback=""):
+    if isinstance(value, dict):
+        return str(value.get("name") or fallback)
+    return str(fallback or "")
+
+
+def nested_data(value):
+    if isinstance(value, dict):
+        return value.get("data", []) if isinstance(value.get("data", []), list) else []
+    return value if isinstance(value, list) else []
+
+
+def fixture_parts(item):
+    participants = nested_data(item.get("participants"))
+    home = away = None
+    for participant in participants:
+        meta = participant.get("meta") or {}
+        location = str(meta.get("location") or "").casefold()
+        if location == "home":
+            home = participant
+        elif location == "away":
+            away = participant
+    if not home or not away:
         return None
-    match = re.match(r"^\s*(\d+)\s*[-:]\s*(\d+)\s*$", value)
-    return (int(match.group(1)), int(match.group(2))) if match else None
-
-
-def normalize_event(event):
-    home = (event.get("event_home_team") or "").strip()
-    away = (event.get("event_away_team") or "").strip()
-    event_date = (event.get("event_date") or "").strip()[:10]
-    league = (event.get("league_name") or "").strip()
-    if not (home and away and event_date and league):
+    start = str(item.get("starting_at") or "")[:10]
+    league = relation_name(item.get("league"), str(item.get("league_id") or ""))
+    home_name = str(home.get("name") or "").strip()
+    away_name = str(away.get("name") or "").strip()
+    if not (start and league and home_name and away_name):
         return None
     return {
-        "date": event_date,
-        "competition": league,
-        "home_team": home,
-        "away_team": away,
+        "date": start, "competition": league,
+        "home_team": home_name, "away_team": away_name,
+        "home_id": home.get("id"), "away_id": away.get("id"),
     }
+
+
+def full_time_score(item, home_id, away_id):
+    scores = nested_data(item.get("scores"))
+    goals = {}
+    for entry in scores:
+        description = str(entry.get("description") or "").casefold()
+        score = entry.get("score") or {}
+        if description in ("ft", "fulltime", "full-time", "current"):
+            try:
+                goals[int(score.get("participant_id"))] = int(score.get("goals"))
+            except (TypeError, ValueError):
+                continue
+    if home_id in goals and away_id in goals:
+        return goals[home_id], goals[away_id]
+    return None
+
+
+def stat_rows(item, home_id, away_id):
+    rows = []
+    for stat in nested_data(item.get("statistics")):
+        stat_type = stat.get("type") or {}
+        name = stat_type.get("name") if isinstance(stat_type, dict) else None
+        if not name:
+            name = stat.get("name") or stat.get("type_id") or "Statistic"
+        participant = stat.get("participant_id")
+        rows.append({
+            "type": str(name),
+            "home": stat.get("data", {}).get("value") if isinstance(stat.get("data"), dict) and participant == home_id else (stat.get("value") if participant == home_id else None),
+            "away": stat.get("data", {}).get("value") if isinstance(stat.get("data"), dict) and participant == away_id else (stat.get("value") if participant == away_id else None),
+        })
+    return rows
+
+
+def player_names(entries):
+    names = []
+    for entry in nested_data(entries):
+        player = entry.get("player") or {}
+        if isinstance(player, dict):
+            name = player.get("display_name") or player.get("name")
+            if name:
+                names.append(name)
+    return names
 
 
 def save_csv(path, columns, rows):
@@ -66,82 +125,76 @@ def save_csv(path, columns, rows):
 
 
 def main():
-    if not API_KEY:
-        raise RuntimeError("ALLSPORTS_API_KEY secret is missing.")
+    if not TOKEN:
+        raise RuntimeError("SPORTMONKS_API_TOKEN secret is missing.")
 
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=PAST_DAYS)
     end = today + timedelta(days=FUTURE_DAYS)
-    events = allsports_request(
-        "Fixtures",
-        **{"from": start.isoformat(), "to": end.isoformat(),
-           "timezone": TIMEZONE, "withPlayerStats": "1"}
+    payload = sportmonks_get(
+        f"/fixtures/between/{start.isoformat()}/{end.isoformat()}"
     )
-    if not events:
-        raise RuntimeError(
-            "AllSportsAPI returned no fixtures for the requested date range; "
-            "existing data files were left unchanged."
-        )
+    fixtures_data = payload.get("data")
+    if not isinstance(fixtures_data, list):
+        raise RuntimeError("Sportmonks response did not contain a fixtures list.")
+    if not fixtures_data:
+        raise RuntimeError("Sportmonks returned no fixtures in the requested date range; existing files were left unchanged.")
 
     results, fixtures, statistics = [], [], {}
-    for event in events:
-        match = normalize_event(event)
-        if not match:
+    for item in fixtures_data:
+        parts = fixture_parts(item)
+        if not parts:
             continue
-        status = (event.get("event_status") or "").strip().casefold()
-        score = parse_score(event.get("event_ft_result")) or parse_score(event.get("event_final_result"))
-        if status in {"finished", "after et", "after pen.", "after penalties"} and score:
+        home_id, away_id = parts.pop("home_id"), parts.pop("away_id")
+        state = relation_name(item.get("state"), "")
+        state_lower = state.casefold()
+        score = full_time_score(item, home_id, away_id)
+        if state_lower in {"finished", "ft", "after extra time", "after penalties"} and score:
             results.append({
-                **match, "home_goals": score[0], "away_goals": score[1],
+                **parts, "home_goals": score[0], "away_goals": score[1],
             })
-        elif match["date"] >= today.isoformat() and status not in {"cancelled", "abandoned"}:
-            fixtures.append(match)
+        elif parts["date"] >= today.isoformat() and state_lower not in {"cancelled", "abandoned"}:
+            fixtures.append(parts)
 
-        # Retain only factual provider fields useful to the match statistics tile.
-        lineups = event.get("lineups") if isinstance(event.get("lineups"), dict) else {}
-        home_lineup = lineups.get("home_team") if isinstance(lineups.get("home_team"), dict) else {}
-        away_lineup = lineups.get("away_team") if isinstance(lineups.get("away_team"), dict) else {}
-        stats = event.get("statistics") if isinstance(event.get("statistics"), list) else []
-        statistics[str(event.get("event_key") or f'{match["date"]}:{match["home_team"]}:{match["away_team"]}')] = {
-            **match,
-            "event_key": event.get("event_key"),
-            "status": event.get("event_status"),
-            "kickoff": event.get("event_time"),
-            "home_team_id": event.get("home_team_key"),
-            "away_team_id": event.get("away_team_key"),
-            "home_team_logo": event.get("home_team_logo"),
-            "away_team_logo": event.get("away_team_logo"),
-            "venue": event.get("event_stadium"),
-            "referee": event.get("event_referee"),
-            "home_formation": event.get("event_home_formation"),
-            "away_formation": event.get("event_away_formation"),
-            "score": event.get("event_ft_result") or event.get("event_final_result"),
-            "statistics": stats,
-            "missing_players": {
-                "home": home_lineup.get("missing_players", []),
-                "away": away_lineup.get("missing_players", []),
-            },
+        sidelined = nested_data(item.get("sidelined"))
+        missing_home, missing_away = [], []
+        for absence in sidelined:
+            player = absence.get("player") or {}
+            participant_id = absence.get("participant_id")
+            name = player.get("display_name") or player.get("name") if isinstance(player, dict) else None
+            if name:
+                if participant_id == home_id:
+                    missing_home.append(name)
+                elif participant_id == away_id:
+                    missing_away.append(name)
+
+        venue = item.get("venue") or {}
+        referees = nested_data(item.get("referees"))
+        lineups = nested_data(item.get("lineups"))
+        statistics[str(item.get("id"))] = {
+            **parts,
+            "fixture_id": item.get("id"),
+            "status": state,
+            "kickoff": item.get("starting_at"),
+            "venue": venue.get("name") if isinstance(venue, dict) else None,
+            "referee": (referees[0].get("name") if referees else None),
+            "score": score,
+            "statistics": stat_rows(item, home_id, away_id),
+            "missing_players": {"home": missing_home, "away": missing_away},
             "lineups": lineups,
-            "goalscorers": event.get("goalscorers", []),
-            "cards": event.get("cards", []),
         }
 
-    if not results:
-        raise RuntimeError(
-            "AllSportsAPI returned no completed matches with valid scores; "
-            "existing results and fixtures were left unchanged."
-        )
+    # Preserve existing results if the subscription returns no completed games
+    # in this window; never replace a usable results file with an empty dataset.
+    if results:
+        unique_results = {
+            (r["date"], r["competition"], r["home_team"], r["away_team"]): r
+            for r in results
+        }
+        save_csv(DATA / "results.csv",
+                 ["date", "competition", "home_team", "away_team", "home_goals", "away_goals"],
+                 list(unique_results.values()))
 
-    results = list({
-        (r["date"], r["competition"], r["home_team"], r["away_team"]): r
-        for r in results
-    }.values())
-    fixtures = list({
-        (r["date"], r["competition"], r["home_team"], r["away_team"]): r
-        for r in fixtures
-    }.values())
-
-    # Preserve curated Ugandan fixtures while avoiding duplicate entries.
     local_path = DATA / "local_fixtures.csv"
     if local_path.exists():
         with local_path.open(newline="", encoding="utf-8-sig") as handle:
@@ -150,30 +203,28 @@ def main():
                         and row.get("away_team") and row["date"] >= today.isoformat()):
                     fixtures.append({key: row[key] for key in
                                      ("date", "competition", "home_team", "away_team")})
-    fixtures = list({
+    unique_fixtures = {
         (r["date"], r["competition"], r["home_team"], r["away_team"]): r
         for r in fixtures
-    }.values())
-    fixtures.sort(key=lambda r: (r["date"], r["competition"], r["home_team"], r["away_team"]))
-
-    save_csv(DATA / "results.csv",
-             ["date", "competition", "home_team", "away_team", "home_goals", "away_goals"],
-             results)
+    }
+    fixtures = sorted(unique_fixtures.values(),
+                      key=lambda r: (r["date"], r["competition"], r["home_team"], r["away_team"]))
     save_csv(DATA / "fixtures.csv",
              ["date", "competition", "home_team", "away_team"], fixtures)
-    (DATA / "all_sports_statistics.json").write_text(json.dumps({
+
+    (DATA / "sportmonks_statistics.json").write_text(json.dumps({
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "AllSportsAPI",
-        "coverage_note": "Statistics, lineups and missing-player information are included only when supplied by the subscription and provider for a match.",
+        "source": "Sportmonks Football API v3",
+        "coverage_note": "Statistics, lineups and sidelined players appear only where supplied by the Sportmonks subscription and available for the fixture.",
         "matches": statistics,
     }, indent=2), encoding="utf-8")
 
-    print("Data source: AllSportsAPI")
-    print(f"Provider events received: {len(events)}")
-    print(f"Completed results saved: {len(results)}")
+    print("Data source: Sportmonks Football API v3")
+    print(f"Fixtures received: {len(fixtures_data)}")
+    print(f"Completed results imported: {len(results)}")
     print(f"Upcoming fixtures saved: {len(fixtures)}")
     print(f"Match statistics records saved: {len(statistics)}")
-    print("Historical training file data/historical_results.csv was not modified.")
+    print("Historical training data was not modified.")
 
 
 if __name__ == "__main__":
