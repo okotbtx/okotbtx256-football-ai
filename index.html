@@ -124,7 +124,7 @@ function renderPlayed(){
  for(const m of rows.slice(0,visibleLimit)){
   const hg=Number(m.actual_home_goals),ag=Number(m.actual_away_goals);
   const actual=hg>ag?'Home win':hg<ag?'Away win':'Draw';
-  const hasPrediction=m.home_win!==''&&m.home_win!==undefined&&Number.isFinite(Number(m.home_win))&&m.draw!==''&&m.away_win!=='';
+  const hasPrediction=['home_win','draw','away_win'].every(key=>m[key]!==undefined&&m[key]!==null&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>=0&&Number(m[key])<=100);
   const actualMarkets={'Home win':actual==='Home win','Draw':actual==='Draw','Away win':actual==='Away win','Double chance 1X':hg>=ag,'Double chance 12':hg!==ag,'Double chance X2':ag>=hg,'Over 2.5':hg+ag>2.5,'Under 2.5':hg+ag<2.5,'BTTS Yes':hg>0&&ag>0,'BTTS No':hg===0||ag===0};
   const predictionGroups=[
    [['Home win',m.home_win],['Draw',m.draw],['Away win',m.away_win]],
@@ -150,9 +150,9 @@ function renderPlayed(){
    const won=Boolean(actualMarkets[pick.label]);
    const box=document.createElement('div');box.className='market '+(won?'primary':'');const label=document.createElement('label');label.textContent='Okot pick '+(index+1)+' · '+pick.probability.toFixed(1)+'%';const value=document.createElement('b');value.style.fontSize='14px';value.textContent=pick.label+' · '+(won?'WIN':'LOSS');if(!won)value.style.color='var(--amber)';box.append(label,value);markets.append(box);
   });
-  if(!okotPicks.length){const box=document.createElement('div');box.className='market secondary';const label=document.createElement('label');label.textContent='Okot prediction';const value=document.createElement('b');value.style.fontSize='14px';value.textContent='Not archived';box.append(label,value);markets.append(box);}
+  if(!okotPicks.length){const box=document.createElement('div');box.className='market secondary';const label=document.createElement('label');label.textContent='Okot prediction';const value=document.createElement('b');value.style.fontSize='14px';value.textContent='NO TRACKED PREDICTION';box.append(label,value);markets.append(box);}
   const foot=document.createElement('div');foot.className='match-foot';
-  const summary=document.createElement('span');summary.textContent=okotPicks.length?'Okot picks graded: '+okotPicks.filter(p=>Boolean(actualMarkets[p.label])).length+' WIN · '+okotPicks.filter(p=>!actualMarkets[p.label]).length+' LOSS':'Result feed · no pre-match Okot prediction saved';foot.append(summary);
+  const summary=document.createElement('span');summary.textContent=okotPicks.length?'Pre-match tracked picks: '+okotPicks.filter(p=>Boolean(actualMarkets[p.label])).length+' WIN · '+okotPicks.filter(p=>!actualMarkets[p.label]).length+' LOSS':'NO TRACKED PREDICTION · historical result only';foot.append(summary);
   const goals=document.createElement('span');goals.textContent='Goals ';const goalsVal=document.createElement('strong');goalsVal.textContent=String(hg+ag);goals.append(goalsVal);foot.append(goals);card.append(top,teams,markets,foot);matchesEl.append(card);
  }
  appendLoadMore(rows,Math.min(rows.length,visibleLimit),renderPlayed);
