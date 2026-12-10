@@ -83,6 +83,78 @@ def fit_dixon_coles_rho(history):
     return best_rho
 
 
+
+def draw_features(results, target_date, home, away, home_xg, away_xg, base_draw):
+    """Features built exclusively from completed UPL matches before target date."""
+    team_games = {home: [], away: []}
+    for row in results:
+        if (row.get("competition") or "").strip() != COMPETITION:
+            continue
+        d = predict.parse_date(row.get("date"))
+        if not d or d >= target_date:
+            continue
+        h, a = row.get("home_team"), row.get("away_team")
+        try:
+            hg, ag = int(row["home_goals"]), int(row["away_goals"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if h in team_games:
+            team_games[h].append((d, int(hg == ag)))
+        if a in team_games:
+            team_games[a].append((d, int(hg == ag)))
+    rates = []
+    for team in (home, away):
+        games = sorted(team_games[team], reverse=True)
+        recent = games[:10]
+        # Smoothed overall and recent draw rates.
+        overall = (sum(x[1] for x in games) + 2.0) / (len(games) + 8.0)
+        recent_rate = (sum(x[1] for x in recent) + 2.0) / (len(recent) + 6.0)
+        rates.extend((overall, recent_rate))
+    return [
+        1.0,
+        (base_draw - 0.30) * 4.0,
+        abs(home_xg - away_xg),
+        (home_xg + away_xg) - 2.5,
+        rates[0] - 0.25, rates[1] - 0.25,
+        rates[2] - 0.25, rates[3] - 0.25,
+    ]
+
+
+def fit_draw_classifier(history):
+    """Small ridge-logistic model trained only on prior walk-forward rows."""
+    if len(history) < 20:
+        return None
+    width = len(history[0][0])
+    weights = [0.0] * width
+    # Batch gradient descent with strong regularization for this small dataset.
+    for _ in range(700):
+        gradients = [0.0] * width
+        for features, actual_draw in history:
+            z = max(-20.0, min(20.0, sum(w*x for w, x in zip(weights, features))))
+            probability = 1.0 / (1.0 + math.exp(-z))
+            error = probability - actual_draw
+            for j, value in enumerate(features):
+                gradients[j] += error * value / len(history)
+        for j in range(width):
+            gradients[j] += (0.0 if j == 0 else 0.08 * weights[j])
+            weights[j] -= 0.08 * gradients[j]
+    return weights
+
+
+def draw_classifier_probabilities(base, features, weights):
+    z = max(-20.0, min(20.0, sum(w*x for w, x in zip(weights, features))))
+    draw_probability = min(0.85, max(0.05, 1.0 / (1.0 + math.exp(-z))))
+    non_draw = base["home"] + base["away"]
+    if non_draw <= 0:
+        return {"home": (1-draw_probability)/2, "draw": draw_probability,
+                "away": (1-draw_probability)/2}
+    return {
+        "home": (1-draw_probability) * base["home"] / non_draw,
+        "draw": draw_probability,
+        "away": (1-draw_probability) * base["away"] / non_draw,
+    }
+
+
 def summarize_rows(rows):
     if not rows:
         return {"evaluated_matches": 0}
@@ -150,6 +222,8 @@ def main():
     dc_history = []
     dc_probability_rows = []
     dc_rhos = []
+    draw_model_history = []
+    draw_model_rows = []
     evaluated_dates = []
 
     target_dates = sorted({
@@ -213,6 +287,19 @@ def main():
             "away": prediction["away_win"] / 100.0,
         }
         actual = outcome(int(match["home_goals"]), int(match["away_goals"]))
+        # Draw classifier: features and labels are added only after scoring this match.
+        features = draw_features(
+            matches, match_date, home, away,
+            prediction["home_xg"], prediction["away_xg"], probabilities["draw"]
+        )
+        draw_weights = fit_draw_classifier(draw_model_history)
+        if draw_weights is not None:
+            candidate_probs = draw_classifier_probabilities(
+                probabilities, features, draw_weights
+            )
+            draw_model_rows.append((candidate_probs, actual))
+        draw_model_history.append((features, int(actual == "draw")))
+
         # Online Dixon-Coles test: fit rho only on earlier evaluated results.
         if len(dc_history) >= 20:
             rho = fit_dixon_coles_rho(dc_history)
@@ -317,6 +404,13 @@ def main():
             ),
         },
         "diagnostic_temperature_sweep": temperature_sweep,
+        "walk_forward_draw_classifier": {
+            "method": "Ridge logistic classifier using prior UPL draw rates, recent draw rates, Poisson draw probability, xG gap and total xG; trained only on earlier evaluated matches",
+            "warmup_matches": 20,
+            "baseline_same_holdout": summarize_rows(probability_rows[20:]),
+            "draw_classifier": summarize_rows(draw_model_rows),
+            "draw_recall_pct": round(100.0 * sum(1 for (p, actual) in draw_model_rows if actual == "draw" and max(p, key=p.get) == "draw") / max(1, sum(1 for _, actual in draw_model_rows if actual == "draw")), 2),
+        },
         "walk_forward_dixon_coles": {
             "method": "Dixon-Coles low-score correction; rho fitted on earlier evaluated matches only",
             "warmup_matches": 20,
