@@ -299,7 +299,8 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 fetch('./data/predictions.json',{cache:'default'})
  .then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
  .then(data=>{
-  all=(Array.isArray(data.predictions)?data.predictions:[]).filter(m=>m.status!=='fixture_only');
+  const forecastFields=['home_win','draw','away_win','over_2_5','under_2_5','btts_yes','btts_no'];
+  all=(Array.isArray(data.predictions)?data.predictions:[]).filter(m=>m.status!=='fixture_only'&&forecastFields.some(key=>m[key]!==null&&m[key]!==undefined&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>0));
   $('totalStat').textContent=all.length.toLocaleString();
   $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
   $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
