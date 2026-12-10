@@ -1,0 +1,43 @@
+name: Okot BetPawa Uganda Odds
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: okot-football-ai-odds
+  cancel-in-progress: false
+
+jobs:
+  fetch-odds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch BetPawa Uganda odds
+        env:
+          ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
+        run: python fetch_odds.py
+      - name: Save odds snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/odds.json
+          if git diff --cached --quiet; then
+            echo "No odds changes to save."
+            exit 0
+          fi
+          git commit -m "Refresh BetPawa Uganda odds"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
