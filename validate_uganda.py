@@ -52,6 +52,9 @@ def main():
     skipped = 0
     brier_total = 0.0
     log_loss_total = 0.0
+    baseline_brier_total = 0.0
+    baseline_log_loss_total = 0.0
+    baseline_correct = 0
     evaluated = 0
     actual_counts = Counter()
     predicted_counts = Counter()
@@ -127,6 +130,27 @@ def main():
             for label in ("home", "draw", "away")
         ) / 3.0
         log_loss_total += -math.log(max(1e-15, probabilities[actual]))
+
+        # Leakage-safe baseline: smoothed historical 1X2 frequencies from
+        # Uganda results dated strictly before this target match date.
+        prior_outcomes = [
+            outcome(int(row["home_goals"]), int(row["away_goals"]))
+            for row in matches
+            if predict.parse_date(row.get("date")) < match_date
+        ]
+        prior_counts = Counter(prior_outcomes)
+        baseline_probs = {
+            label: (prior_counts[label] + 1.0) / (len(prior_outcomes) + 3.0)
+            for label in ("home", "draw", "away")
+        }
+        baseline_predicted = max(baseline_probs, key=baseline_probs.get)
+        baseline_correct += int(baseline_predicted == actual)
+        baseline_brier_total += sum(
+            (baseline_probs[label] - (1.0 if label == actual else 0.0)) ** 2
+            for label in ("home", "draw", "away")
+        ) / 3.0
+        baseline_log_loss_total += -math.log(max(1e-15, baseline_probs[actual]))
+
         evaluated += 1
         evaluated_dates.append(match_date.isoformat())
 
@@ -142,6 +166,14 @@ def main():
         "accuracy_pct": round(100.0 * correct / evaluated, 2),
         "multiclass_brier_score": round(brier_total / evaluated, 5),
         "log_loss": round(log_loss_total / evaluated, 5),
+        "historical_frequency_baseline": {
+            "accuracy_pct": round(100.0 * baseline_correct / evaluated, 2),
+            "multiclass_brier_score": round(baseline_brier_total / evaluated, 5),
+            "log_loss": round(baseline_log_loss_total / evaluated, 5),
+            "brier_difference_model_minus_baseline": round(
+                (brier_total - baseline_brier_total) / evaluated, 5
+            ),
+        },
         "actual_outcomes": dict(actual_counts),
         "predicted_outcomes": dict(predicted_counts),
         "first_evaluated_match_date": min(evaluated_dates),
