@@ -304,19 +304,19 @@ function buildDetailedStats(m){
  });
  if(provider.statistics&&provider.statistics.length){
   const section=document.createElement('section');section.className='detailed-stat-section';
-  const heading=document.createElement('h4');heading.textContent='MATCH STATISTICS · ALLSPORTSAPI';section.append(heading);
+  const heading=document.createElement('h4');heading.textContent='MATCH STATISTICS · SPORTMONKS';section.append(heading);
   provider.statistics.forEach(item=>{const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=item.type||'Match metric';const home=document.createElement('span');home.textContent=item.home===undefined?'Unavailable':item.home;const away=document.createElement('span');away.textContent=item.away===undefined?'Unavailable':item.away;row.append(label,home,away);section.append(row);});
   scroll.append(section);
  }
  if(provider.missing_players){
   const missing=provider.missing_players;
   if((missing.home&&missing.home.length)||(missing.away&&missing.away.length)){
-   const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='REPORTED MISSING PLAYERS · ALLSPORTSAPI';section.append(heading);
+   const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='REPORTED MISSING PLAYERS · SPORTMONKS';section.append(heading);
    [['Home',missing.home],['Away',missing.away]].forEach(pair=>{const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=pair[0]+' absentees';const value=document.createElement('span');value.style.gridColumn='span 2';value.textContent=show(pair[1]||[]);row.append(label,value);section.append(row);});scroll.append(section);
   }
  }
  if(provider.venue||provider.referee||provider.status){
-  const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='MATCH DETAILS · ALLSPORTSAPI';section.append(heading);
+  const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='MATCH DETAILS · SPORTMONKS';section.append(heading);
   [['Venue',provider.venue],['Referee',provider.referee],['Status',provider.status]].forEach(pair=>{if(!pair[1])return;const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=pair[0];const value=document.createElement('span');value.style.gridColumn='span 2';value.textContent=show(pair[1]);row.append(label,value);section.append(row);});scroll.append(section);
  }
  const source=document.createElement('div');source.className='detailed-stat-note';
@@ -378,7 +378,7 @@ fetch('./data/predictions.json',{cache:'default'})
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
-fetch('./data/all_sports_statistics.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const records=data&&data.matches?Object.values(data.matches):[];providerStatsByFixture={};records.forEach(item=>{providerStatsByFixture[providerFixtureKey(item)]=item;});render();}).catch(()=>{});
+fetch('./data/sportmonks_statistics.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const records=data&&data.matches?Object.values(data.matches):[];providerStatsByFixture={};records.forEach(item=>{providerStatsByFixture[providerFixtureKey(item)]=item;});render();}).catch(()=>{});
 const loadOptionalData=()=>Promise.all([
  fetch('./data/forebet_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('./data/sofascore_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
