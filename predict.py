@@ -103,7 +103,9 @@ def build_team_stats(results, today, competition=None, half_life_days=HALF_LIFE_
         away = (row.get("away_team") or "").strip()
         if not match_date or not home or not away or hg < 0 or ag < 0:
             continue
-        if match_date > today:
+        # Exclude every match played on the fixture date: the source stores
+        # dates but not kickoff times, so same-day scores could leak post-match data.
+        if match_date >= today:
             continue
         age = max(0, (today - match_date).days)
         weight = 0.5 ** (age / half_life_days)
