@@ -2,6 +2,8 @@
 import csv
 import json
 import math
+import re
+import unicodedata
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -15,6 +17,28 @@ HALF_LIFE_DAYS = 240.0
 PRIOR_MATCHES = 10.0
 MIN_TEAM_MATCHES = 3
 MAX_GOALS = 10
+
+
+def team_key(value):
+    """Normalize provider-specific club-name variants to a shared matching key."""
+    name = unicodedata.normalize("NFKD", str(value or ""))
+    name = name.encode("ascii", "ignore").decode("ascii").casefold()
+    name = name.replace("&", " and ")
+    name = re.sub(r"[^a-z0-9]+", " ", name).strip()
+    # Common club prefixes/suffixes differ between data providers.
+    name = re.sub(
+        r"^(?:(?:\\d+\\s+)?(?:fc|sv|sc|afc|ac|as|rc|rsc|tsg|vfl|vfb|bsc|fsv)\\s+)+",
+        "", name,
+    )
+    name = re.sub(r"^(?:18|19|20)\\d{2}\\s+", "", name)
+    name = re.sub(r"\\s+(?:fc|afc|cf|sc|sv|ac)$", "", name)
+    aliases = {
+        "bayern munchen": "bayern munich",
+        "club atletico de madrid": "atletico madrid",
+        "real betis balompie": "real betis",
+        "real sociedad de futbol": "real sociedad",
+    }
+    return aliases.get(name, name)
 
 
 def read_csv(path):
@@ -109,7 +133,10 @@ def build_team_stats(results, today, competition=None, half_life_days=HALF_LIFE_
             continue
         age = max(0, (today - match_date).days)
         weight = 0.5 ** (age / half_life_days)
-        valid.append((home, away, hg, ag, weight))
+        home_key, away_key = team_key(home), team_key(away)
+        if not home_key or not away_key:
+            continue
+        valid.append((home_key, away_key, hg, ag, weight))
         league["home_goals"] += hg * weight
         league["away_goals"] += ag * weight
         league["weight"] += weight
@@ -164,8 +191,8 @@ def build_recent_form(results, today, competition=None, last_n=5, prior_matches=
     league_rate = total_goals / (2 * len(matches))
     team_matches = defaultdict(list)
     for match_date, home, away, hg, ag in matches:
-        team_matches[home].append((match_date, hg, ag))
-        team_matches[away].append((match_date, ag, hg))
+        team_matches[team_key(home)].append((match_date, hg, ag))
+        team_matches[team_key(away)].append((match_date, ag, hg))
     form = {}
     for name, games in team_matches.items():
         recent = sorted(games, key=lambda x: x[0], reverse=True)[:last_n]
@@ -198,9 +225,10 @@ def build_recent_match_stats(results, target_date, team, competition=None, last_
             continue
         if not match_date or match_date >= target_date or hg < 0 or ag < 0:
             continue
-        if team == home:
+        wanted = team_key(team)
+        if wanted == team_key(home):
             gf, ga = hg, ag
-        elif team == away:
+        elif wanted == team_key(away):
             gf, ga = ag, hg
         else:
             continue
@@ -235,7 +263,7 @@ def build_elo_snapshots(rows, target_dates, initial_rating=1500.0, k_factor=20.0
         home = (row.get("home_team") or "").strip()
         away = (row.get("away_team") or "").strip()
         if match_date and home and away and hg >= 0 and ag >= 0:
-            grouped[match_date].append((home, away, hg, ag))
+            grouped[match_date].append((team_key(home), team_key(away), hg, ag))
     ratings = defaultdict(lambda: initial_rating)
     snapshots = {}
     wanted = set(target_dates)
@@ -258,7 +286,7 @@ def build_elo_snapshots(rows, target_dates, initial_rating=1500.0, k_factor=20.0
 
 def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_strength=0.0, home_advantage_ratio=1.0, home_advantage_strength=0.0, elo_ratings=None, elo_strength=0.0):
     home, away = match["home_team"], match["away_team"]
-    hs, aws = stats[home], stats[away]
+    hs, aws = stats[team_key(home)], stats[team_key(away)]
     home_xg = avg_home * hs["home_attack"] * aws["away_defence"]
     away_xg = avg_away * aws["away_attack"] * hs["home_defence"]
     # Apply only the competition-specific home-edge difference versus the pooled baseline.
@@ -268,8 +296,8 @@ def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_str
         home_xg *= edge ** (0.5 * home_advantage_strength)
         away_xg *= edge ** (-0.5 * home_advantage_strength)
     if recent_form and form_strength > 0:
-        hf = recent_form.get(home, {"attack": 1.0, "defence": 1.0})
-        af = recent_form.get(away, {"attack": 1.0, "defence": 1.0})
+        hf = recent_form.get(team_key(home), {"attack": 1.0, "defence": 1.0})
+        af = recent_form.get(team_key(away), {"attack": 1.0, "defence": 1.0})
         home_factor = min(1.3, max(0.7, hf["attack"] * af["defence"]))
         away_factor = min(1.3, max(0.7, af["attack"] * hf["defence"]))
         home_xg *= 1.0 + form_strength * (home_factor - 1.0)
@@ -370,19 +398,20 @@ def predict():
         # Prefer competition-specific rates only when both clubs have enough
         # history there. Otherwise use the global fallback rather than mixing
         # incompatible competition baselines within one prediction.
-        if (home in comp_stats and away in comp_stats
-                and min(comp_stats[home]["played"], comp_stats[away]["played"]) >= MIN_TEAM_MATCHES):
+        home_key, away_key = team_key(home), team_key(away)
+        if (home_key in comp_stats and away_key in comp_stats
+                and min(comp_stats[home_key]["played"], comp_stats[away_key]["played"]) >= MIN_TEAM_MATCHES):
             stats, avg_home, avg_away = comp_stats, comp_home, comp_away
             recent_form = build_recent_form(results, today, competition=competition)
         else:
             stats, avg_home, avg_away = global_stats, global_home, global_away
             recent_form = build_recent_form(results, today)
 
-        if (home not in stats or away not in stats
-                or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
+        if (home_key not in stats or away_key not in stats
+                or min(stats[home_key]["played"], stats[away_key]["played"]) < MIN_TEAM_MATCHES):
             missing_teams = [
-                team for team in (home, away)
-                if team not in stats or stats[team]["played"] < MIN_TEAM_MATCHES
+                team for team, key in ((home, home_key), (away, away_key))
+                if key not in stats or stats[key]["played"] < MIN_TEAM_MATCHES
             ]
             predictions.append({
                 "date": fixture_date.isoformat(),
