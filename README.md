@@ -3,24 +3,30 @@
 Daily football match probabilities using a competition-aware, recency-weighted, venue-specific Poisson model.
 
 ## What it does
-- Downloads finished matches, upcoming fixtures and available match statistics from Sportmonks Football API v3.
-- Preserves competition codes in results and fixtures.
+- Downloads scheduled fixtures and completed scores from football-data.org API v4.
+- Provider coverage is limited to competitions available under the account's football-data.org plan; it is not a complete worldwide fixture feed.
+- Preserves competition names in results and fixtures.
 - Uses competition-specific scoring baselines when both teams have enough history in that competition, with a global fallback for sparse samples.
 - Estimates home/away attacking and defensive strength separately.
-- Weights recent matches more heavily (120-day half-life) and shrinks small samples toward scoring averages.
+- Weights recent matches more heavily and shrinks small samples toward scoring averages.
 - Publishes 1X2, over/under 2.5, BTTS, expected goals, and most likely score probabilities.
-- Stores provider match statistics, lineups and reported missing players in `data/sportmonks_statistics.json` when supplied by the subscription.\n- Displays `data/predictions.json` in the static website dashboard.
-- Runs a chronological holdout evaluation and writes `data/evaluation.json`.
+- Keeps historical training datasets separate from the live provider import.
+- Displays data/predictions.json in the static website dashboard.
+- Runs a chronological holdout evaluation and writes data/evaluation.json.
 
 ## Setup
-1. Create a football-data.org API token.
-2. Add it to GitHub repository **Settings → Secrets and variables → Actions** as `FOOTBALL_DATA_TOKEN`.
+1. Create an API token at https://www.football-data.org/client/register.
+2. In GitHub repository **Settings → Secrets and variables → Actions**, add the token as a repository secret named exactly `Football_Data_Token`.
 3. Run **Actions → Okot Football AI Daily Updates → Run workflow** once. It also runs daily at 03:17 UTC.
 4. Enable GitHub Pages from the repository root (or publish the root directory using your preferred static host).
 
+## Provider limitations
+football-data.org provides fixtures, scores and selected match metadata for competitions included in the account plan. This importer does not receive Sportmonks detailed match statistics, injury/sidelined player reports, or the same worldwide competition coverage. Those fields will be unavailable unless a separate verified source is added.
+
 ## Run locally
 ```bash
-export SPORTMONKS_API_TOKEN="your-key"
+export FOOTBALL_DATA_TOKEN="your-key"
+python update_data.py --self-test
 python update_data.py
 python evaluate.py
 python predict.py
