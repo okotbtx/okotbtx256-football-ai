@@ -3,12 +3,13 @@
 The token is read only from SPORTMONKS_API_TOKEN. Historical training data is
 kept separately and is never overwritten by this importer.
 """
+import argparse
 import csv
 import json
 import os
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = "https://api.sportmonks.com/v3/football"
@@ -17,11 +18,13 @@ DATA = Path("data")
 DATA.mkdir(exist_ok=True)
 PAST_DAYS = 90
 FUTURE_DAYS = 9  # Keep the requested range below Sportmonks' 100-day maximum.
+MAX_FIXTURE_PAGES = 50
+PAGE_SIZE = 50
 INCLUDES = "participants;league;state;scores;statistics;lineups;sidelined;venue;referees"
 
 
 def sportmonks_get(path, params=None):
-    query = {"api_token": TOKEN, "include": INCLUDES, "per_page": 50}
+    query = {"api_token": TOKEN, "include": INCLUDES, "per_page": PAGE_SIZE}
     if params:
         query.update(params)
     url = BASE + path + "?" + urllib.parse.urlencode(query, safe=";,:")
@@ -39,6 +42,31 @@ def sportmonks_get(path, params=None):
         message = payload.get("message", payload.get("error", "Unexpected Sportmonks response")) if isinstance(payload, dict) else "Invalid API response"
         raise RuntimeError(str(message))
     return payload
+
+
+def fetch_all_pages(fetch_page, max_pages=MAX_FIXTURE_PAGES):
+    """Collect every page and fail rather than silently accepting truncated data."""
+    rows = []
+    for page in range(1, max_pages + 1):
+        payload = fetch_page(page)
+        page_rows = payload.get("data")
+        if not isinstance(page_rows, list):
+            raise RuntimeError(f"Sportmonks page {page} did not contain a fixtures list.")
+        rows.extend(page_rows)
+        pagination = payload.get("pagination")
+        if not isinstance(pagination, dict) or "has_more" not in pagination:
+            if len(page_rows) >= PAGE_SIZE:
+                raise RuntimeError(
+                    f"Sportmonks page {page} was full but pagination metadata was missing; "
+                    "refusing to silently truncate fixtures."
+                )
+            return rows, page
+        if not pagination["has_more"]:
+            return rows, page
+    raise RuntimeError(
+        f"Sportmonks still reports more fixtures after {max_pages} pages. "
+        "No partial fixture dataset will be saved; increase MAX_FIXTURE_PAGES if appropriate."
+    )
 
 
 def relation_name(value, fallback=""):
@@ -128,6 +156,26 @@ def save_csv(path, columns, rows):
         writer.writerows(rows)
 
 
+def self_test():
+    pages = {
+        1: {"data": [{"id": 1}, {"id": 2}], "pagination": {"has_more": True}},
+        2: {"data": [{"id": 3}], "pagination": {"has_more": False}},
+    }
+    rows, count = fetch_all_pages(lambda page: pages[page], max_pages=2)
+    assert [row["id"] for row in rows] == [1, 2, 3]
+    assert count == 2
+    try:
+        fetch_all_pages(
+            lambda page: {"data": [{"id": page}], "pagination": {"has_more": True}},
+            max_pages=2,
+        )
+    except RuntimeError as exc:
+        assert "still reports more fixtures" in str(exc)
+    else:
+        raise AssertionError("Expected pagination cap to reject truncated fixture data.")
+    print("SELF-TEST PASS: all pages collected; incomplete pagination is rejected.")
+
+
 def main():
     if not TOKEN:
         raise RuntimeError("SPORTMONKS_API_TOKEN secret is missing.")
@@ -135,12 +183,12 @@ def main():
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=PAST_DAYS)
     end = today + timedelta(days=FUTURE_DAYS)
-    payload = sportmonks_get(
-        f"/fixtures/between/{start.isoformat()}/{end.isoformat()}"
+    fixtures_data, fixture_pages = fetch_all_pages(
+        lambda page: sportmonks_get(
+            f"/fixtures/between/{start.isoformat()}/{end.isoformat()}",
+            {"page": page},
+        )
     )
-    fixtures_data = payload.get("data")
-    if not isinstance(fixtures_data, list):
-        raise RuntimeError("Sportmonks response did not contain a fixtures list.")
     if not fixtures_data:
         raise RuntimeError("Sportmonks returned no fixtures in the requested date range; existing files were left unchanged.")
 
@@ -224,7 +272,8 @@ def main():
     }, indent=2), encoding="utf-8")
 
     print("Data source: Sportmonks Football API v3")
-    print(f"Fixtures received: {len(fixtures_data)}")
+    print(f"Fixture pages fetched: {fixture_pages}")
+    print(f"Fixtures received across all pages: {len(fixtures_data)}")
     print(f"Completed results imported: {len(results)}")
     print(f"Upcoming fixtures saved: {len(fixtures)}")
     print(f"Match statistics records saved: {len(statistics)}")
@@ -232,4 +281,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--self-test" in sys.argv:
+        self_test()
+    else:
+        main()
