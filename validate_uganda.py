@@ -207,7 +207,8 @@ def main():
                 (brier_total - baseline_brier_total) / evaluated, 5
             ),
         },
-        "diagnostic_temperature_sweep": temperature_sweep,\n        "actual_outcomes": dict(actual_counts),
+        "diagnostic_temperature_sweep": temperature_sweep,
+        "actual_outcomes": dict(actual_counts),
         "predicted_outcomes": dict(predicted_counts),
         "first_evaluated_match_date": min(evaluated_dates),
         "last_evaluated_match_date": max(evaluated_dates),
