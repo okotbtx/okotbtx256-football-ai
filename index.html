@@ -52,7 +52,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
  <p>Explore upcoming domestic league fixtures worldwide, with Okot predictions wherever verified team history is available.</p>
 </section>
 <section class="stats" aria-label="Prediction summary">
- <div class="stat"><span>Fixtures available</span><strong id="totalStat">—</strong><small>In the current forecast</small></div>
+ <div class="stat"><span>Fixtures available</span><strong id="totalStat">—</strong><small>In the worldwide fixture feed</small></div>
  <div class="stat"><span>Training matches</span><strong id="trainingStat">—</strong><small>Historical results used</small></div>
  <div class="stat"><span>Last refreshed</span><strong id="updatedStat" style="font-size:17px">—</strong><small id="modelStat">Model information loading</small></div>
 </section>
@@ -67,7 +67,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
  </div>
  <div class="tools"><input id="search" type="search" placeholder="Search teams or leagues…" aria-label="Search teams"><select id="competition" aria-label="Filter competition"><option value="">All leagues</option></select></div>
 </div>
-<div class="section-head"><h3 id="listTitle">Available predictions</h3><span id="countLabel">Loading…</span></div>
+<div class="section-head"><h3 id="listTitle">All league fixtures worldwide</h3><span id="countLabel">Loading…</span></div>
 <main id="matches" class="grid" aria-live="polite"><div class="empty">Loading match predictions…</div></main>
 <footer><strong>Okot Football AI</strong> · Probabilities are statistical estimates, not guarantees. Please use responsibly.</footer>
 </div>
@@ -191,7 +191,7 @@ function render(){
  if(filter==='upcoming')rows=rows.filter(m=>m.date>=today);
  if(filter==='highconfidence')rows=rows.filter(m=>m.date>=today&&m.status!=='fixture_only'&&Math.max(Number(m.home_win)||0,Number(m.draw)||0,Number(m.away_win)||0)>=65);
  rows.sort((a,b)=>(filter==='highconfidence'?Math.max(Number(b.home_win)||0,Number(b.draw)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.draw)||0,Number(a.away_win)||0):filter==='popularbets'?Math.max(Number(b.home_win)||0,Number(b.away_win)||0)-Math.max(Number(a.home_win)||0,Number(a.away_win)||0):(a.date||'').localeCompare(b.date||''))||(a.date||'').localeCompare(b.date||''));
- $('listTitle').textContent=filter==='popularbets'?'Popular bets · likely home/away wins (65%+)':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 65%+':'Available predictions';
+ $('listTitle').textContent=filter==='popularbets'?'Popular bets · likely home/away wins (65%+)':filter==='upcoming'?'Upcoming matches':filter==='highconfidence'?'High-confidence predictions · 65%+':'All league fixtures worldwide';
  $('countLabel').textContent=rows.length+' matches';
  matchesEl.innerHTML='';
  if(!rows.length){
