@@ -102,7 +102,7 @@ function updateValueResult(panel){
  result.innerHTML='<strong>'+status+'</strong> · Fair odds: '+fair.toFixed(2)+' · Estimated edge: '+(edge>0?'+':'')+edge.toFixed(1)+'%';
 }
 function getAutoOdds(m){return betpawaOdds.matches?.find(o=>o.date===m.date&&normalizeTeam(o.home_team)===normalizeTeam(m.home_team)&&normalizeTeam(o.away_team)===normalizeTeam(m.away_team))||null;}
-function normalizeTeam(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\b(fc|sc|afc|cf|club)\\b/g,'').replace(/[^a-z0-9]/g,'');}
+function normalizeTeam(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|sc|afc|cf|club)\b/g,'').replace(/[^a-z0-9]/g,'');}
 function createValueChecker(m){
  const auto=getAutoOdds(m);
  const options=valueMarketFields.filter(([label,key])=>m[key]!==null&&m[key]!==undefined&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>0);
