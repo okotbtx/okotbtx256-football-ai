@@ -58,13 +58,17 @@ def parse_archive(html, today=None):
 
     for text in parser.links:
         date_match = DATE_RE.search(text)
-        teams_match = TEAMS_RE.search(text)
         score_match = SCORE_RE.search(text)
-        if not date_match or not teams_match:
+        if not date_match:
             rejected["not_result_link"] += 1
             continue
         if not score_match:
             rejected["postponed_or_unplayed"] += 1
+            continue
+        teams_text = text[score_match.end():].strip()
+        teams_match = TEAMS_RE.fullmatch(teams_text)
+        if not teams_match:
+            rejected["invalid_or_future"] += 1
             continue
         try:
             match_date = datetime.strptime(date_match.group(1), "%d/%m/%Y").date()
