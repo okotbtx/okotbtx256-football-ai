@@ -1,8 +1,7 @@
-"""Fetch BetPawa Uganda pre-match football odds from OddsRelay."""
+"""Fetch BetPawa Uganda pre-match 1X2 odds from OddsRelay raw feed."""
 import gzip
 import json
 import os
-import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -37,41 +36,35 @@ def norm(value):
     return "".join(ch.lower() for ch in str(value or "") if ch.isalnum())
 
 
-def event_date(event):
-    value = event.get("commence_time") or event.get("start_time") or event.get("commenceTime") or ""
-    return str(value)[:10]
-
-
 def extract_prices(event):
+    """Read only BetPawa's h2h outcomes; never substitute another bookmaker."""
+    home = str(event.get("home_team") or "")
+    away = str(event.get("away_team") or "")
     prices = {}
-    bookmakers = event.get("bookmakers") or event.get("books") or []
-    for bookmaker in bookmakers:
-        key = bookmaker.get("key") or bookmaker.get("id")
-        if key != BOOKMAKER:
+    bookmaker_update = None
+    for bookmaker in event.get("bookmakers") or []:
+        if bookmaker.get("key") != BOOKMAKER:
             continue
+        bookmaker_update = bookmaker.get("last_update")
         for market in bookmaker.get("markets") or []:
-            market_key = market.get("key") or market.get("name")
-            if market_key not in ("h2h", "h2h_3way"):
+            if market.get("key") != "h2h":
                 continue
             for outcome in market.get("outcomes") or []:
-                side = str(outcome.get("side") or "").lower()
-                name = str(outcome.get("name") or "").lower()
-                price = outcome.get("price", outcome.get("odds"))
+                name = norm(outcome.get("name"))
+                price = outcome.get("price")
                 try:
                     price = float(price)
                 except (TypeError, ValueError):
                     continue
                 if price <= 1:
                     continue
-                if side in ("home", "draw", "away"):
-                    prices[{"home": "home_win", "draw": "draw", "away": "away_win"}[side]] = price
-                elif name == str(event.get("home_team", "")).lower():
+                if name == norm(home):
                     prices["home_win"] = price
-                elif name == str(event.get("away_team", "")).lower():
+                elif name == norm(away):
                     prices["away_win"] = price
-                elif name in ("draw", "the draw"):
+                elif name in ("draw", "thedraw"):
                     prices["draw"] = price
-    return prices
+    return prices, bookmaker_update
 
 
 def main():
@@ -92,52 +85,57 @@ def main():
         print(payload["message"])
         return
 
-    from_time = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    to_time = (now + timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
     params = {
         "region": REGION,
         "sports": "soccer",
         "bookmakers": BOOKMAKER,
         "markets": "h2h",
-        "commenceTimeFrom": from_time,
-        "commenceTimeTo": to_time,
+        "commenceTimeFrom": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "commenceTimeTo": (now + timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "quote": "true",
     }
     quote = request_json(params)
-    meta = quote.get("meta") or {}
-    quoted_cost = int(meta.get("cost", quote.get("cost", 0)) or 0)
-    remaining = meta.get("remaining", quote.get("remaining"))
+    quoted_cost = int(quote.get("cost", 0) or 0)
+    remaining = quote.get("remaining")
     if remaining is not None and quoted_cost > int(remaining):
         raise RuntimeError(f"OddsRelay token balance too low: quote {quoted_cost}, remaining {remaining}.")
+
     params.pop("quote")
     collected = {}
     cursor = None
+    processed_at = None
     while True:
         page_params = dict(params)
         if cursor:
             page_params["cursor"] = cursor
         page = request_json(page_params)
+        meta = page.get("meta") or {}
+        processed_at = meta.get("processed_at") or processed_at
         for event in page.get("data") or []:
-            home = event.get("home_team") or event.get("home")
-            away = event.get("away_team") or event.get("away")
-            date = event_date(event)
-            prices = extract_prices(event)
-            if not home or not away or not date or not prices:
+            home = event.get("home_team")
+            away = event.get("away_team")
+            commence = event.get("commence_time") or ""
+            if not home or not away or not commence:
                 continue
-            key = (date, norm(home), norm(away))
-            collected[key] = {
-                "date": date,
+            prices, bookie_updated = extract_prices(event)
+            if not prices:
+                continue
+            item = {
+                "date": str(commence)[:10],
                 "home_team": home,
                 "away_team": away,
-                "competition": event.get("competition") or event.get("sport_title") or "",
-                "commence_time": event.get("commence_time") or event.get("start_time"),
+                "competition": event.get("sport_title") or event.get("competition_key") or "",
+                "commence_time": commence,
                 "odds": prices,
+                "updated_at": bookie_updated or processed_at or now.isoformat(),
                 "event_id": event.get("id"),
             }
-        cursor = (page.get("meta") or {}).get("next_cursor")
+            collected[(item["date"], norm(home), norm(away))] = item
+        cursor = meta.get("next_cursor")
         if not cursor:
             break
 
+    payload["updated_at"] = processed_at or now.isoformat()
     payload["matches"] = list(collected.values())
     payload["event_count"] = len(payload["matches"])
     payload["quoted_tokens"] = quoted_cost
@@ -146,8 +144,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, RuntimeError) as error:
-        print(f"BetPawa odds update failed: {error}")
-        raise
+    main()
