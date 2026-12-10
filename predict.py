@@ -303,7 +303,7 @@ def make_prediction(match, stats, avg_home, avg_away, recent_form=None, form_str
         home_xg *= 1.0 + form_strength * (home_factor - 1.0)
         away_xg *= 1.0 + form_strength * (away_factor - 1.0)
     if elo_ratings is not None and elo_strength > 0:
-        rating_gap = elo_ratings.get(home, 1500.0) - elo_ratings.get(away, 1500.0)
+        rating_gap = elo_ratings.get(team_key(home), 1500.0) - elo_ratings.get(team_key(away), 1500.0)
         elo_factor = math.exp(max(-0.35, min(0.35, rating_gap / 400.0 * elo_strength)))
         home_xg *= elo_factor
         away_xg /= elo_factor
