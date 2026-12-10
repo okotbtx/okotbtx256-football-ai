@@ -209,6 +209,9 @@ function render(){
  }
  for(const m of rows.slice(0,visibleLimit)){
   const card=document.createElement('article');card.className='match';
+  const collapse=document.createElement('button');collapse.type='button';collapse.className='prediction-toggle';collapse.textContent='Minimise prediction';collapse.setAttribute('aria-expanded','true');collapse.setAttribute('aria-label','Minimise match prediction details');
+  collapse.addEventListener('click',()=>{const isCollapsed=card.classList.toggle('prediction-collapsed');collapse.textContent=isCollapsed?'Expand prediction':'Minimise prediction';collapse.setAttribute('aria-expanded',String(!isCollapsed));collapse.setAttribute('aria-label',(isCollapsed?'Expand':'Minimise')+' match prediction details');});
+  card.append(collapse);
   const top=document.createElement('div');top.className='match-top';
   const leagueName=document.createElement('span');leagueName.className='league';leagueName.textContent=competitionLabel(m.competition||'FOOTBALL');
   const date=document.createElement('span');date.className='date';date.textContent=fmtDate(m.date);top.append(leagueName,date);
