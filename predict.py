@@ -179,6 +179,47 @@ def build_recent_form(results, today, competition=None, last_n=5, prior_matches=
 
 
 
+
+def build_recent_match_stats(results, target_date, team, competition=None, last_n=5):
+    """Summarize a team's latest verified completed matches before a fixture."""
+    games = []
+    for row in results:
+        if competition and (row.get("competition") or "").strip() != competition:
+            continue
+        match_date = parse_date(row.get("date"))
+        home = (row.get("home_team") or "").strip()
+        away = (row.get("away_team") or "").strip()
+        try:
+            hg, ag = int(row["home_goals"]), int(row["away_goals"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not match_date or match_date >= target_date or hg < 0 or ag < 0:
+            continue
+        if team == home:
+            gf, ga = hg, ag
+        elif team == away:
+            gf, ga = ag, hg
+        else:
+            continue
+        outcome = "W" if gf > ga else ("D" if gf == ga else "L")
+        games.append((match_date, gf, ga, outcome))
+    games.sort(key=lambda item: item[0], reverse=True)
+    recent = games[:last_n]
+    if not recent:
+        return {
+            "matches": 0, "form": "", "goals_scored_avg": None,
+            "goals_conceded_avg": None, "source": "verified results dataset",
+        }
+    count = len(recent)
+    return {
+        "matches": count,
+        "form": "-".join(item[3] for item in recent),
+        "goals_scored_avg": round(sum(item[1] for item in recent) / count, 2),
+        "goals_conceded_avg": round(sum(item[2] for item in recent) / count, 2),
+        "source": "verified results dataset",
+    }
+
+
 def build_elo_snapshots(rows, target_dates, initial_rating=1500.0, k_factor=20.0):
     """Return pre-match Elo ratings for target dates, using strictly earlier dates."""
     grouped = defaultdict(list)
@@ -356,14 +397,27 @@ def predict():
             skipped += 1
             continue
         elo_ratings = elo_snapshots.get(fixture_date, {})
-        predictions.append(make_prediction(
+        home_recent_stats = build_recent_match_stats(
+            results, fixture_date, home,
+            competition=competition if stats is comp_stats and comp_stats else None,
+        )
+        away_recent_stats = build_recent_match_stats(
+            results, fixture_date, away,
+            competition=competition if stats is comp_stats and comp_stats else None,
+        )
+        prediction = make_prediction(
             match, stats, avg_home, avg_away,
             recent_form=recent_form,
             form_strength=float(selected_settings.get("recent_form_strength", 0.1)),
             home_advantage_strength=float(selected_settings.get("home_advantage_strength", 0.0)),
             elo_ratings=elo_ratings,
             elo_strength=elo_strength,
-        ))
+        )
+        prediction["home_recent_stats"] = home_recent_stats
+        prediction["away_recent_stats"] = away_recent_stats
+        prediction["statistics_source"] = "Verified historical match results"
+        prediction["statistics_as_of"] = fixture_date.isoformat()
+        predictions.append(prediction)
 
     DATA.mkdir(parents=True, exist_ok=True)
     payload = {
