@@ -1,6 +1,11 @@
 name: Okot Football AI Daily Updates
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'update_data.py'
+      - '.github/workflows/main.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 3 * * *'
