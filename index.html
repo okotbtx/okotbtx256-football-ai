@@ -85,7 +85,8 @@ const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('searc
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
 let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[];
-const pct=v=>Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—';
+const pct=v=>(v===null||v===undefined||v==='')?'—':(Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—');
+const competitionLabel=code=>({'UG-UPL':'Uganda Premier League','UG-FBL':'FUFA Big League','UG-FWSL':'FUFA Women Super League','UG-FWEL-CENTRAL':'FUFA Women Elite League · Central'})[code]||code;
 const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=dateKey(new Date());
 const fmtDate=s=>{if(!s)return 'Date unavailable';const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}).format(d)};
@@ -107,7 +108,7 @@ function renderPlayed(){
   const predicted=probs[0][0],correct=predicted===actual;
   const card=document.createElement('article');card.className='match';
   const top=document.createElement('div');top.className='match-top';
-  const leagueName=document.createElement('span');leagueName.className='league';leagueName.textContent=m.competition||'FOOTBALL';
+  const leagueName=document.createElement('span');leagueName.className='league';leagueName.textContent=competitionLabel(m.competition||'FOOTBALL');
   const date=document.createElement('span');date.className='date';date.textContent=fmtDate(m.date);top.append(leagueName,date);
   const teams=document.createElement('div');teams.className='teams';
   const home=document.createElement('div');home.className='team';home.textContent=m.home_team;
@@ -152,7 +153,7 @@ function render(){
   const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
-  foot.append(xg,score);card.append(top,teams,markets,foot);matchesEl.append(card);
+  foot.append(xg,score);if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{card.append(top,teams,markets,foot);}matchesEl.append(card);
  }
 }
 
@@ -205,7 +206,7 @@ fetch('./data/predictions.json',{cache:'no-store'})
   $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
   $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
   $('modelStat').textContent=data.model||'Prediction model';
-  [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;competitionEl.append(o)});
+  [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=competitionLabel(code);competitionEl.append(o)});
   render();
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
