@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<meta name="description" content="Sign in page design for Okot Football AI.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Sign in · Okot Football AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07131f;--panel:#0e2030;--line:#20394c;--muted:#91a7b8;--text:#eff7fb;--green:#4be0a0;--cyan:#69c9ef}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#17483f 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+a{color:inherit;text-decoration:none}
+.shell{width:min(100%,440px)}
+.brand{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 26px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#164e45,#0c2936);border:1px solid #286052;display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:20px;letter-spacing:-.5px;margin:0}
+.brand p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.card{background:linear-gradient(145deg,#112638,#0b1c29);border:1px solid var(--line);border-radius:22px;padding:clamp(23px,6vw,34px);box-shadow:0 22px 70px #0005}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h2{font-size:30px;letter-spacing:-1px;margin:7px 0 5px}
+.intro{color:var(--muted);margin:0 0 25px}
+label{display:block;font-size:12px;font-weight:700;color:#c8d8e2;margin:16px 0 7px}
+input{width:100%;background:#081824;border:1px solid #294255;border-radius:11px;padding:13px 14px;color:var(--text);font:inherit;outline:none}
+input:focus{border-color:#43bd8b;box-shadow:0 0 0 3px #43bd8b20}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:70px}
+.show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#8edbb9;font-weight:700;font-size:12px;cursor:pointer;padding:7px}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:15px 0 20px;font-size:12px;color:var(--muted)}
+.remember{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;color:var(--muted)}
+.remember input{width:15px;height:15px;accent-color:#4be0a0}
+.forgot{color:#8ee7bd}
+.submit{width:100%;border:0;border-radius:11px;padding:14px;background:linear-gradient(100deg,#39c98c,#63e4aa);color:#062319;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 8px 24px #32c88725}
+.submit:active{transform:translateY(1px)}
+.notice{display:none;margin-top:15px;padding:11px 12px;border:1px solid #715d32;background:#292516;border-radius:10px;color:#f5d68d;font-size:12px}
+.demo{margin:18px 0 0;text-align:center;color:#7893a5;font-size:11px}
+.back{display:block;text-align:center;margin:20px 0 0;color:#9bb0bf;font-size:13px}
+.back:hover,.forgot:hover{color:var(--green)}
+footer{text-align:center;color:#637d8e;font-size:11px;margin-top:24px}
+@media(max-width:380px){body{padding:16px}.card{padding:22px}h2{font-size:27px}.options{font-size:11px}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <a class="brand" href="./index.html" aria-label="Okot Football AI home">
+  <span class="logo" aria-hidden="true">⚽</span>
+  <span><h1>Okot Football AI</h1><p>Match intelligence · probability dashboard</p></span>
+ </a>
+ <section class="card" aria-labelledby="title">
+  <div class="eyebrow">Welcome back</div>
+  <h2 id="title">Sign in</h2>
+  <p class="intro">Access your football insights and match dashboard.</p>
+  <form id="loginForm">
+   <label for="email">Email address</label>
+   <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+   <label for="password">Password</label>
+   <div class="password-wrap">
+    <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+    <button class="show" id="togglePassword" type="button" aria-controls="password" aria-pressed="false">Show</button>
+   </div>
+   <div class="options">
+    <label class="remember"><input type="checkbox" name="remember"> Remember me</label>
+    <a class="forgot" href="#" id="forgot">Forgot password?</a>
+   </div>
+   <button class="submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+   <div class="notice" id="notice" role="status" aria-live="polite">This is a visual preview only. Account sign-in and password recovery are not connected yet. No details have been sent or saved.</div>
+  </form>
+  <p class="demo">Secure account access will be enabled when authentication is connected.</p>
+ </section>
+ <a class="back" href="./index.html">← Back to match dashboard</a>
+ <footer>© Okot Football AI · Predictions are estimates, not guarantees.</footer>
+</main>
+<script>
+const password=document.getElementById('password');
+const toggle=document.getElementById('togglePassword');
+toggle.addEventListener('click',()=>{const show=password.type==='password';password.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-pressed',String(show));});
+document.getElementById('loginForm').addEventListener('submit',event=>{event.preventDefault();document.getElementById('notice').style.display='block';});
+document.getElementById('forgot').addEventListener('click',event=>{event.preventDefault();const notice=document.getElementById('notice');notice.style.display='block';notice.textContent='Password recovery is part of the visual preview and is not connected yet. No details have been sent or saved.';});
+</script>
+</body>
+</html>
