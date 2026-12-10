@@ -245,7 +245,10 @@ function render(){
 
 function metricValue(value,suffix=''){return value===null||value===undefined?'—':Number(value).toFixed(2)+suffix;}
 
+let providerStatsByFixture={};
+function providerFixtureKey(m){return [m.date,String(m.home_team||'').trim().toLowerCase(),String(m.away_team||'').trim().toLowerCase()].join('|');}
 function buildDetailedStats(m){
+ const provider=providerStatsByFixture[providerFixtureKey(m)]||{};
  const tile=document.createElement('section');tile.className='detailed-stat-tile is-collapsed';
  const head=document.createElement('div');head.className='detailed-stat-head';
  const title=document.createElement('strong');title.textContent='▤ Full match statistics';
