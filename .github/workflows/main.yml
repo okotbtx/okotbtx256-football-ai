@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'update_data.py'
+      - 'predict.py'
       - 'data/local_fixtures.csv'
       - '.github/workflows/main.yml'
   workflow_dispatch:
