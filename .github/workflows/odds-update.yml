@@ -1,6 +1,11 @@
 name: Okot BetPawa Uganda Odds
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'fetch_odds.py'
+      - '.github/workflows/odds-update.yml'
   workflow_dispatch:
   schedule:
     - cron: '23 */3 * * *'
