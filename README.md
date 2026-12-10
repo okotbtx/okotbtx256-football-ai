@@ -3,13 +3,13 @@
 Daily football match probabilities using a competition-aware, recency-weighted, venue-specific Poisson model.
 
 ## What it does
-- Downloads finished matches and upcoming fixtures from football-data.org.
+- Downloads finished matches, upcoming fixtures and available match statistics from AllSportsAPI.
 - Preserves competition codes in results and fixtures.
 - Uses competition-specific scoring baselines when both teams have enough history in that competition, with a global fallback for sparse samples.
 - Estimates home/away attacking and defensive strength separately.
 - Weights recent matches more heavily (120-day half-life) and shrinks small samples toward scoring averages.
 - Publishes 1X2, over/under 2.5, BTTS, expected goals, and most likely score probabilities.
-- Displays `data/predictions.json` in the static website dashboard.
+- Stores provider match statistics, lineups and reported missing players in `data/all_sports_statistics.json` when supplied by the subscription.\n- Displays `data/predictions.json` in the static website dashboard.
 - Runs a chronological holdout evaluation and writes `data/evaluation.json`.
 
 ## Setup
@@ -20,7 +20,7 @@ Daily football match probabilities using a competition-aware, recency-weighted, 
 
 ## Run locally
 ```bash
-export FOOTBALL_DATA_TOKEN="your-token"
+export ALLSPORTS_API_KEY="your-key"
 python update_data.py
 python evaluate.py
 python predict.py
