@@ -55,6 +55,7 @@ def main():
     evaluated = 0
     actual_counts = Counter()
     predicted_counts = Counter()
+    evaluated_dates = []
 
     target_dates = sorted({
         predict.parse_date(row.get("date")) for row in matches
@@ -68,10 +69,14 @@ def main():
             skipped += 1
             continue
 
-        comp_stats, _, comp_home, comp_away = predict.build_team_stats(
-            all_results, match_date, competition=COMPETITION,
-            half_life_days=half_life, prior_matches=prior_matches,
-        )
+        try:
+            comp_stats, _, comp_home, comp_away = predict.build_team_stats(
+                all_results, match_date, competition=COMPETITION,
+                half_life_days=half_life, prior_matches=prior_matches,
+            )
+        except ZeroDivisionError:
+            skipped += 1
+            continue
         home, away = match["home_team"], match["away_team"]
 
         if (home in comp_stats and away in comp_stats and
@@ -82,10 +87,14 @@ def main():
                 last_n=form_matches,
             )
         else:
-            stats, _, avg_home, avg_away = predict.build_team_stats(
-                all_results, match_date,
-                half_life_days=half_life, prior_matches=prior_matches,
-            )
+            try:
+                stats, _, avg_home, avg_away = predict.build_team_stats(
+                    all_results, match_date,
+                    half_life_days=half_life, prior_matches=prior_matches,
+                )
+            except ZeroDivisionError:
+                skipped += 1
+                continue
             recent_form = predict.build_recent_form(
                 all_results, match_date, last_n=form_matches,
             )
@@ -119,6 +128,7 @@ def main():
         ) / 3.0
         log_loss_total += -math.log(max(1e-15, probabilities[actual]))
         evaluated += 1
+        evaluated_dates.append(match_date.isoformat())
 
     if evaluated == 0:
         raise SystemExit("No UPL matches met the minimum prior-history requirement.")
@@ -134,14 +144,8 @@ def main():
         "log_loss": round(log_loss_total / evaluated, 5),
         "actual_outcomes": dict(actual_counts),
         "predicted_outcomes": dict(predicted_counts),
-        "first_evaluated_match_date": min(
-            row["date"] for row in matches
-            if predict.parse_date(row["date"]) is not None
-        ),
-        "last_evaluated_match_date": max(
-            row["date"] for row in matches
-            if predict.parse_date(row["date"]) is not None
-        ),
+        "first_evaluated_match_date": min(evaluated_dates),
+        "last_evaluated_match_date": max(evaluated_dates),
         "minimum_team_matches": predict.MIN_TEAM_MATCHES,
         "selected_settings": {
             "half_life_days": half_life,
