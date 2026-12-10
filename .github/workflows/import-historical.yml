@@ -37,15 +37,14 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python import_historical.py
 
-      - name: Import Uganda Premier League history from Sportmonks
-        env:
-          SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
-        run: python import_uganda_history.py
-
       - name: Save historical dataset
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/historical_results.csv
-          git commit -m "Import historical football results"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "No historical dataset changes to save."
+          else
+            git commit -m "Import historical football results"
+            git push origin HEAD:main
+          fi
