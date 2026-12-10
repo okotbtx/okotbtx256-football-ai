@@ -27,11 +27,11 @@ def team_key(value):
     name = re.sub(r"[^a-z0-9]+", " ", name).strip()
     # Common club prefixes/suffixes differ between data providers.
     name = re.sub(
-        r"^(?:(?:\\d+\\s+)?(?:fc|sv|sc|afc|ac|as|rc|rsc|tsg|vfl|vfb|bsc|fsv)\\s+)+",
+        r"^(?:(?:\d+\s+)?(?:fc|sv|sc|afc|ac|as|rc|rsc|tsg|vfl|vfb|bsc|fsv)\s+)+",
         "", name,
     )
-    name = re.sub(r"^(?:18|19|20)\\d{2}\\s+", "", name)
-    name = re.sub(r"\\s+(?:fc|afc|cf|sc|sv|ac)$", "", name)
+    name = re.sub(r"^(?:18|19|20)\d{2}\s+", "", name)
+    name = re.sub(r"\s+(?:fc|afc|cf|sc|sv|ac)$", "", name)
     aliases = {
         "bayern munchen": "bayern munich",
         "club atletico de madrid": "atletico madrid",
