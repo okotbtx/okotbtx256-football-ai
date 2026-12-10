@@ -45,6 +45,12 @@ def competition_key(value):
     """Map provider display names to the competition codes used by history."""
     name = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
     aliases = {
+        "pl": "PL",
+        "bl1": "BL1",
+        "pd": "PD",
+        "sa": "SA",
+        "fl1": "FL1",
+        "cl": "CL",
         "premier league": "PL",
         "english premier league": "PL",
         "bundesliga": "BL1",
