@@ -190,7 +190,7 @@ function render(){
   const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
-  foot.append(xg,score);if(m.status!=='fixture_only'){const valueChecker=createValueChecker(m);if(valueChecker)card.append(top,teams,markets,foot,valueChecker);}if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{card.append(top,teams,markets,foot);}matchesEl.append(card);
+  foot.append(xg,score);if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{const valueChecker=createValueChecker(m);if(valueChecker)card.append(top,teams,markets,foot,valueChecker);else card.append(top,teams,markets,foot);}matchesEl.append(card);
  }
 }
 
