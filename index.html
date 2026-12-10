@@ -116,7 +116,7 @@ function createValueChecker(m){
  if(options.some(([,field])=>field===saved.market))select.value=saved.market;
  const odds=document.createElement('input');odds.className='bookmaker-odds';odds.type='number';odds.min='1.01';odds.step='0.01';odds.inputMode='decimal';odds.placeholder='BetPawa decimal odds';odds.setAttribute('aria-label','BetPawa Uganda decimal odds');
  const autoStatus=document.createElement('div');autoStatus.className='value-result';
- function fillAuto(){const field=select.value;const price=auto?.odds?.[field];if(price&&Number(price)>1){odds.value=Number(price).toFixed(2);odds.dataset.auto='true';}else{odds.value=saved.market===field?(saved.odds||''):'';odds.dataset.auto='false';}}
+ function fillAuto(){const field=select.value;const price=auto?.odds?.[field];if(price&&Number(price)>1){odds.value=Number(price).toFixed(2);odds.dataset.auto='true';autoStatus.textContent='Automatic BetPawa price · updated '+(auto.updated_at?new Date(auto.updated_at).toLocaleString():'time unavailable')+'.';}else{odds.value=saved.market===field?(saved.odds||''):'';odds.dataset.auto='false';autoStatus.textContent='No BetPawa price for this market. Enter the odds manually if available.';}}
  if(auto){fillAuto();autoStatus.textContent='Automatic BetPawa price · updated '+(auto.updated_at?new Date(auto.updated_at).toLocaleString():'time unavailable')+'.';}
  else{odds.value=saved.odds||'';autoStatus.textContent='BetPawa odds unavailable for this match. You can enter the price manually.';}
  controls.append(select,odds);
