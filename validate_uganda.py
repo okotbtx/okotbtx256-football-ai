@@ -1,0 +1,160 @@
+"""Walk-forward validation for Okot Football AI's Uganda Premier League model.
+
+Every target match is predicted using strictly earlier calendar dates only.
+All matches on the target date are excluded because source timestamps are unavailable.
+"""
+import json
+import math
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+import predict
+
+DATA = Path(__file__).resolve().parent / "data"
+OUTPUT = DATA / "uganda_validation.json"
+COMPETITION = "UG-UPL"
+
+
+def outcome(home_goals, away_goals):
+    if home_goals > away_goals:
+        return "home"
+    if home_goals == away_goals:
+        return "draw"
+    return "away"
+
+
+def main():
+    all_results = predict.load_results()
+    matches = [
+        row for row in all_results
+        if (row.get("competition") or "").strip() == COMPETITION
+    ]
+    if not matches:
+        raise SystemExit("No Uganda Premier League completed results available.")
+
+    evaluation_path = DATA / "evaluation.json"
+    try:
+        settings = json.loads(evaluation_path.read_text(encoding="utf-8")).get(
+            "selected_settings", {}
+        )
+    except (OSError, json.JSONDecodeError):
+        settings = {}
+
+    half_life = float(settings.get("half_life_days", predict.HALF_LIFE_DAYS))
+    prior_matches = float(settings.get("prior_matches", predict.PRIOR_MATCHES))
+    form_matches = int(settings.get("recent_form_matches", 5))
+    form_strength = float(settings.get("recent_form_strength", 0.1))
+    home_advantage = float(settings.get("home_advantage_strength", 0.0))
+    elo_strength = float(settings.get("elo_strength", 0.25))
+
+    correct = 0
+    skipped = 0
+    brier_total = 0.0
+    log_loss_total = 0.0
+    evaluated = 0
+    actual_counts = Counter()
+    predicted_counts = Counter()
+
+    target_dates = sorted({
+        predict.parse_date(row.get("date")) for row in matches
+        if predict.parse_date(row.get("date")) is not None
+    })
+    elo_snapshots = predict.build_elo_snapshots(all_results, target_dates)
+
+    for match in matches:
+        match_date = predict.parse_date(match.get("date"))
+        if not match_date:
+            skipped += 1
+            continue
+
+        comp_stats, _, comp_home, comp_away = predict.build_team_stats(
+            all_results, match_date, competition=COMPETITION,
+            half_life_days=half_life, prior_matches=prior_matches,
+        )
+        home, away = match["home_team"], match["away_team"]
+
+        if (home in comp_stats and away in comp_stats and
+                min(comp_stats[home]["played"], comp_stats[away]["played"]) >= predict.MIN_TEAM_MATCHES):
+            stats, avg_home, avg_away = comp_stats, comp_home, comp_away
+            recent_form = predict.build_recent_form(
+                all_results, match_date, competition=COMPETITION,
+                last_n=form_matches,
+            )
+        else:
+            stats, _, avg_home, avg_away = predict.build_team_stats(
+                all_results, match_date,
+                half_life_days=half_life, prior_matches=prior_matches,
+            )
+            recent_form = predict.build_recent_form(
+                all_results, match_date, last_n=form_matches,
+            )
+
+        if (home not in stats or away not in stats or
+                min(stats[home]["played"], stats[away]["played"]) < predict.MIN_TEAM_MATCHES):
+            skipped += 1
+            continue
+
+        prediction = predict.make_prediction(
+            match, stats, avg_home, avg_away,
+            recent_form=recent_form,
+            form_strength=form_strength,
+            home_advantage_strength=home_advantage,
+            elo_ratings=elo_snapshots.get(match_date, {}),
+            elo_strength=elo_strength,
+        )
+        probabilities = {
+            "home": prediction["home_win"] / 100.0,
+            "draw": prediction["draw"] / 100.0,
+            "away": prediction["away_win"] / 100.0,
+        }
+        actual = outcome(int(match["home_goals"]), int(match["away_goals"]))
+        predicted = max(probabilities, key=probabilities.get)
+        correct += int(predicted == actual)
+        actual_counts[actual] += 1
+        predicted_counts[predicted] += 1
+        brier_total += sum(
+            (probabilities[label] - (1.0 if label == actual else 0.0)) ** 2
+            for label in ("home", "draw", "away")
+        ) / 3.0
+        log_loss_total += -math.log(max(1e-15, probabilities[actual]))
+        evaluated += 1
+
+    if evaluated == 0:
+        raise SystemExit("No UPL matches met the minimum prior-history requirement.")
+
+    result = {
+        "competition": COMPETITION,
+        "method": "Walk-forward by match date; all same-day and future results excluded",
+        "source_matches": len(matches),
+        "evaluated_matches": evaluated,
+        "skipped_for_insufficient_prior_history": skipped,
+        "accuracy_pct": round(100.0 * correct / evaluated, 2),
+        "multiclass_brier_score": round(brier_total / evaluated, 5),
+        "log_loss": round(log_loss_total / evaluated, 5),
+        "actual_outcomes": dict(actual_counts),
+        "predicted_outcomes": dict(predicted_counts),
+        "first_evaluated_match_date": min(
+            row["date"] for row in matches
+            if predict.parse_date(row["date"]) is not None
+        ),
+        "last_evaluated_match_date": max(
+            row["date"] for row in matches
+            if predict.parse_date(row["date"]) is not None
+        ),
+        "minimum_team_matches": predict.MIN_TEAM_MATCHES,
+        "selected_settings": {
+            "half_life_days": half_life,
+            "prior_matches": prior_matches,
+            "recent_form_matches": form_matches,
+            "recent_form_strength": form_strength,
+            "home_advantage_strength": home_advantage,
+            "elo_strength": elo_strength,
+        },
+    }
+    OUTPUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
