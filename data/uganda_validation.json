@@ -13,6 +13,107 @@
     "log_loss": 1.09667,
     "brier_difference_model_minus_baseline": -0.01786
   },
+  "diagnostic_temperature_sweep": [
+    {
+      "temperature": 0.8,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20318,
+      "log_loss": 1.0166,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.0,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20404,
+      "log_loss": 1.02063,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.1,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.2047,
+      "log_loss": 1.02356,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.2,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20541,
+      "log_loss": 1.02663,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.3,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20612,
+      "log_loss": 1.02967,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.4,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20682,
+      "log_loss": 1.0326,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.5,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20748,
+      "log_loss": 1.03539,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 1.7,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.20869,
+      "log_loss": 1.04048,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    },
+    {
+      "temperature": 2.0,
+      "accuracy_pct": 51.14,
+      "multiclass_brier_score": 0.21024,
+      "log_loss": 1.04696,
+      "predicted_outcomes": {
+        "home": 55,
+        "away": 32,
+        "draw": 1
+      }
+    }
+  ],
   "actual_outcomes": {
     "home": 36,
     "away": 29,
