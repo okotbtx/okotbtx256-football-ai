@@ -108,9 +108,10 @@ function renderPlayed(){
   const hg=Number(m.actual_home_goals),ag=Number(m.actual_away_goals);
   const actual=hg>ag?'Home win':hg<ag?'Away win':'Draw';
   const hasPrediction=m.home_win!==''&&m.home_win!==undefined&&Number.isFinite(Number(m.home_win))&&m.draw!==''&&m.away_win!=='';
-  const actualMarkets={'Home win':actual,'Draw':actual,'Away win':actual,'Over 2.5':hg+ag>2.5,'Under 2.5':hg+ag<2.5,'BTTS Yes':hg>0&&ag>0,'BTTS No':hg===0||ag===0};
+  const actualMarkets={'Home win':actual==='Home win','Draw':actual==='Draw','Away win':actual==='Away win','Double chance 1X':hg>=ag,'Double chance 12':hg!==ag,'Double chance X2':ag>=hg,'Over 2.5':hg+ag>2.5,'Under 2.5':hg+ag<2.5,'BTTS Yes':hg>0&&ag>0,'BTTS No':hg===0||ag===0};
   const predictionGroups=[
    [['Home win',m.home_win],['Draw',m.draw],['Away win',m.away_win]],
+   [['Double chance 1X',Number(m.home_win)+Number(m.draw)],['Double chance 12',Number(m.home_win)+Number(m.away_win)],['Double chance X2',Number(m.draw)+Number(m.away_win)]],
    [['Over 2.5',m.over_2_5],['Under 2.5',m.over_2_5===''||m.over_2_5===undefined?'':100-Number(m.over_2_5)]],
    [['BTTS Yes',m.btts_yes],['BTTS No',m.btts_yes===''||m.btts_yes===undefined?'':100-Number(m.btts_yes)]]
   ];
