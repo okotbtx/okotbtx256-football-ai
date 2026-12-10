@@ -261,7 +261,7 @@ matchesEl.addEventListener('change',event=>{if(event.target.classList.contains('
 searchEl.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{visibleLimit=40;render();},180);});competitionEl.addEventListener('change',()=>{visibleLimit=40;render();});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 // Load the essential predictions first; optional played history must never block fixtures.
-fetch('./data/predictions.json',{cache:'no-store'})
+fetch('./data/predictions.json',{cache:'default'})
  .then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
  .then(data=>{
   all=Array.isArray(data.predictions)?data.predictions:[];
@@ -274,19 +274,19 @@ fetch('./data/predictions.json',{cache:'no-store'})
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
-fetch('./data/odds.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{betpawaOdds=data||{};if(filter!=='compare')render();}).catch(()=>{betpawaOdds={};});
-Promise.all([
- fetch('./data/forebet_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
- fetch('./data/sofascore_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
- fetch('./data/forebet_predictions.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=> ''),
- fetch('./data/sofascore_predictions.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=> '')
+fetch('./data/odds.json',{cache:'default'}).then(r=>r.ok?r.json():null).then(data=>{betpawaOdds=data||{};}).catch(()=>{betpawaOdds={};});
+const loadOptionalData=()=>Promise.all([
+ fetch('./data/forebet_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('./data/sofascore_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('./data/forebet_predictions.csv',{cache:'default'}).then(r=>r.ok?r.text():'').catch(()=> ''),
+ fetch('./data/sofascore_predictions.csv',{cache:'default'}).then(r=>r.ok?r.text():'').catch(()=> '')
 ]).then(([fr,sr,fc,sc])=>{
  forebetReport=fr;sofascoreReport=sr;
  forebetRows=fc?csvRows(fc):[];sofascoreRows=sc?csvRows(sc):[];
  if(filter==='compare')renderComparison();
 });
 
-fetch('./data/prediction_history.csv',{cache:'no-store'})
+const loadPlayedHistory=()=>fetch('./data/prediction_history.csv',{cache:'default'})
  .then(r=>r.ok?r.text():'')
  .then(csv=>{
   played=csv?csvRows(csv).filter(m=>m.actual_home_goals!==''&&m.actual_away_goals!==''):[];
@@ -295,5 +295,6 @@ fetch('./data/prediction_history.csv',{cache:'no-store'})
   if(filter==='played')render();
  })
  .catch(err=>console.warn('Played-match history unavailable:',err));
+if('requestIdleCallback' in window){requestIdleCallback(loadOptionalData,{timeout:2500});requestIdleCallback(loadPlayedHistory,{timeout:3000});}else{setTimeout(loadOptionalData,700);setTimeout(loadPlayedHistory,1000);}
 </script>
 </body></html>
