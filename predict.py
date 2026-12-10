@@ -47,6 +47,9 @@ def competition_key(value):
     aliases = {
         "pl": "PL",
         "bl1": "BL1",
+        "sc0": "SC0",
+        "premiership": "SC0",
+        "scottish premiership": "SC0",
         "pd": "PD",
         "sa": "SA",
         "fl1": "FL1",
@@ -81,8 +84,9 @@ def load_results():
     """
     historical_path = DATA / "historical_results.csv"
     uganda_path = DATA / "uganda_premier_league_results.csv"
+    scottish_path = DATA / "scottish_premiership_results.csv"
     combined = {}
-    for path in (historical_path, uganda_path, RESULTS):
+    for path in (historical_path, uganda_path, scottish_path, RESULTS):
         for row in read_csv(path):
             match_date = parse_date(row.get("date"))
             home = (row.get("home_team") or "").strip()
