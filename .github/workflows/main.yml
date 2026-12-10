@@ -17,7 +17,7 @@ on:
   schedule:
     - cron: '17 3 * * *'
 
-# Avoid two scheduled/manual runs trying to update data at the same time.
+# Fixture refresh uses the current Sportmonks API feed; avoid overlapping data imports.
 concurrency:
   group: okot-football-ai-data-update
   cancel-in-progress: false
