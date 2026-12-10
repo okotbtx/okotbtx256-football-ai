@@ -49,7 +49,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 <section class="hero">
  <div class="eyebrow">Football, backed by data</div>
  <h2>Know the numbers<br>before kick-off.</h2>
- <p>Explore match probabilities, goal markets and expected scores from the Okot Football AI model.</p>
+ <p>Explore upcoming domestic league fixtures worldwide, with Okot predictions wherever verified team history is available.</p>
 </section>
 <section class="stats" aria-label="Prediction summary">
  <div class="stat"><span>Fixtures available</span><strong id="totalStat">—</strong><small>In the current forecast</small></div>
@@ -363,20 +363,29 @@ function renderComparison(){
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{if(filter===btn.dataset.filter)return;filter=btn.dataset.filter;visibleLimit=40;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));render()}));
 searchEl.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{visibleLimit=40;render();},180);});competitionEl.addEventListener('change',()=>{visibleLimit=40;render();});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-// Load the essential predictions first; optional played history must never block fixtures.
-fetch('./data/predictions.json',{cache:'default'})
- .then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
- .then(data=>{
-  const forecastFields=['home_win','draw','away_win','over_2_5','under_2_5','btts_yes','btts_no'];
-  all=(Array.isArray(data.predictions)?data.predictions:[]).filter(m=>m.status!=='fixture_only'&&forecastFields.some(key=>m[key]!==null&&m[key]!==undefined&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>0));
-  $('totalStat').textContent=all.length.toLocaleString();
-  $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
-  $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
-  $('modelStat').textContent=data.model||'Prediction model';
-  [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=competitionLabel(code);competitionEl.append(o)});
-  render();
- })
- .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
+// Load every fixture returned by the connected provider, then attach forecasts where available.
+Promise.all([
+ fetch('./data/predictions.json',{cache:'default'}).then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();}),
+ fetch('./data/fixtures.csv',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Fixtures HTTP '+r.status);return r.text();})
+]).then(([data,fixtureCsv])=>{
+ const forecastRows=Array.isArray(data.predictions)?data.predictions:[];
+ const fixtureRows=fixtureCsv?csvRows(fixtureCsv):[];
+ const key=m=>[m.date,m.competition,m.home_team,m.away_team].map(v=>(v||'').trim().toLowerCase()).join('|');
+ const byKey=new Map();
+ forecastRows.forEach(m=>byKey.set(key(m),m));
+ fixtureRows.forEach(m=>{
+  const k=key(m),existing=byKey.get(k);
+  if(existing){byKey.set(k,{...m,...existing});}
+  else byKey.set(k,{...m,status:'fixture_only',home_win:null,draw:null,away_win:null,over_2_5:null,under_2_5:null,btts_yes:null,btts_no:null,home_xg:null,away_xg:null,most_likely_score:null,statistics_source:'Fixture feed; forecast not available'}); 
+ });
+ all=[...byKey.values()].filter(m=>m.date);
+ $('totalStat').textContent=all.length.toLocaleString();
+ $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
+ $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
+ $('modelStat').textContent='Worldwide fixtures · provider coverage';
+ [...new Set(all.map(m=>m.competition).filter(Boolean))].sort().forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=competitionLabel(code);competitionEl.append(o)});
+ render();
+}).catch(err=>{matchesEl.innerHTML='<div class="error">Could not load worldwide fixtures. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
 fetch('./data/sportmonks_statistics.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const records=data&&data.matches?Object.values(data.matches):[];providerStatsByFixture={};records.forEach(item=>{providerStatsByFixture[providerFixtureKey(item)]=item;});render();}).catch(()=>{});
 const loadOptionalData=()=>Promise.all([
