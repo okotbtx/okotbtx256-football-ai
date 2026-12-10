@@ -21,7 +21,19 @@
 footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer strong{color:#a9c2d0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:24px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tab{min-height:62px;padding:10px 6px;font-size:12px}.tools{width:100%;justify-content:stretch}.tools input{flex:1;width:auto}.tools select{max-width:125px}.toolbar{margin-top:22px}.topbar{padding-top:16px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{min-height:58px;padding:9px 6px}.match{padding:13px}.team{font-size:14px}}
-.comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}.confidence-pick{margin-top:11px;padding:10px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px;color:#a5f4ce;font-size:12px}.confidence-pick strong{color:#8df0bd;font-size:15px}.confidence-note{margin-top:8px;color:#91a7b8;font-size:11px}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}.okot-picks{margin-top:11px;padding:11px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px}.okot-picks-title{font-size:11px;font-weight:800;color:#a5f4ce;margin-bottom:8px}.okot-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okot-pick{background:#091f1c;border:1px solid #285346;border-radius:8px;padding:9px;min-width:0}.okot-pick label{display:block;color:#91b6a7;font-size:10px}.okot-pick strong{display:block;color:#8df0bd;font-size:14px;margin-top:2px}.okot-pick small{display:block;color:#b2c9bf;font-size:10px;margin-top:2px}.okot-picks-note{color:#91a7b8;font-size:10px;margin-top:8px}@media(max-width:390px){.okot-picks-grid{grid-template-columns:1fr 1fr}}</style>
+.comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}.confidence-pick{margin-top:11px;padding:10px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px;color:#a5f4ce;font-size:12px}.confidence-pick strong{color:#8df0bd;font-size:15px}.confidence-note{margin-top:8px;color:#91a7b8;font-size:11px}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}.okot-picks{margin-top:11px;padding:11px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px}.okot-picks-title{font-size:11px;font-weight:800;color:#a5f4ce;margin-bottom:8px}.okot-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okot-pick{background:#091f1c;border:1px solid #285346;border-radius:8px;padding:9px;min-width:0}.okot-pick label{display:block;color:#91b6a7;font-size:10px}.okot-pick strong{display:block;color:#8df0bd;font-size:14px;margin-top:2px}.okot-pick small{display:block;color:#b2c9bf;font-size:10px;margin-top:2px}.okot-picks-note{color:#91a7b8;font-size:10px;margin-top:8px}@media(max-width:390px){.okot-picks-grid{grid-template-columns:1fr 1fr}}
+.detailed-stat-tile{margin-top:12px;border:1px solid #31536a;border-radius:12px;background:linear-gradient(145deg,#0b1d2a,#081722);overflow:hidden}
+.detailed-stat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;background:#102b3b;border-bottom:1px solid #29465a}
+.detailed-stat-head strong{font-size:13px;color:#b9f2dc}.detailed-stat-head span{font-size:10px;color:#9bb2c1}
+.detailed-stat-scroll{max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;scrollbar-width:thin;scrollbar-color:#47766e #0a1b27}
+.detailed-stat-scroll::-webkit-scrollbar{width:6px}.detailed-stat-scroll::-webkit-scrollbar-thumb{background:#47766e;border-radius:8px}
+.detailed-stat-section{margin:0 0 12px}.detailed-stat-section:last-child{margin-bottom:0}
+.detailed-stat-section h4{margin:0 0 7px;color:#75dcb3;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.detailed-stat-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:7px;padding:6px 0;border-bottom:1px solid #1a3040;font-size:11px;align-items:start}
+.detailed-stat-row:last-child{border-bottom:0}.detailed-stat-row span:first-child{color:#91a7b8}.detailed-stat-row span:nth-child(2),.detailed-stat-row span:nth-child(3){color:#e6f1f6;text-align:right;overflow-wrap:anywhere}
+.detailed-stat-note{font-size:10px;color:#8da5b6;margin-top:8px;line-height:1.45}
+@media(max-width:390px){.detailed-stat-scroll{max-height:270px}.detailed-stat-row{font-size:10px;gap:4px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -227,6 +239,7 @@ function render(){
    };
    addTeamStats(m.home_team,m.home_recent_stats);addTeamStats(m.away_team,m.away_recent_stats);
    statsPanel.append(statsGrid);
+   card.append(buildDetailedStats(m));
    const source=document.createElement('div');source.style.cssText='margin-top:8px;color:var(--muted,#98a2b3);font-size:10px';
    source.textContent='Source: '+(m.statistics_source||'verified match results')+' · xG shown above is model-estimated.';
    statsPanel.append(source);card.append(statsPanel);
@@ -238,6 +251,56 @@ function render(){
 }
 
 function metricValue(value,suffix=''){return value===null||value===undefined?'—':Number(value).toFixed(2)+suffix;}
+
+function buildDetailedStats(m){
+ const tile=document.createElement('section');tile.className='detailed-stat-tile';
+ const head=document.createElement('div');head.className='detailed-stat-head';
+ const title=document.createElement('strong');title.textContent='▤ Full match statistics';
+ const hint=document.createElement('span');hint.textContent='Scroll for details ↓';head.append(title,hint);
+ const scroll=document.createElement('div');scroll.className='detailed-stat-scroll';
+ const show=value=>{if(value===null||value===undefined||value==='')return 'Unavailable';if(Array.isArray(value))return value.map(x=>typeof x==='object'?(x.name||x.player||JSON.stringify(x)):String(x)).join(', ');if(typeof value==='object')return value.name||value.player||JSON.stringify(value);return String(value);};
+ const read=(obj,key)=>{const v=obj&&obj[key];return v===undefined||v===null||v===''?null:v;};
+ const groups=[
+  ['TEAM FORM & HISTORY',[
+   ['Last matches','home_recent_stats.form','away_recent_stats.form'],['Matches in form sample','home_recent_stats.matches','away_recent_stats.matches'],
+   ['Goals scored / match','home_recent_stats.goals_scored_avg','away_recent_stats.goals_scored_avg'],['Goals conceded / match','home_recent_stats.goals_conceded_avg','away_recent_stats.goals_conceded_avg'],
+   ['Home / away win rate','home_win_rate','away_win_rate'],['Head-to-head record','home_head_to_head','away_head_to_head']]],
+  ['PLAYER AVAILABILITY',[
+   ['Injured players','home_injuries','away_injuries'],['Suspended players','home_suspensions','away_suspensions'],
+   ['Other absentees','home_absentees','away_absentees'],['Doubtful players','home_doubtful_players','away_doubtful_players'],
+   ['Unavailable players','home_unavailable_players','away_unavailable_players']]],
+  ['ATTACK & EXPECTED GOALS',[
+   ['Expected goals (xG)','home_xg','away_xg'],['Goals per match','home_goals_avg','away_goals_avg'],
+   ['Shots per match','home_shots_avg','away_shots_avg'],['Shots on target','home_shots_on_target_avg','away_shots_on_target_avg'],
+   ['Big chances','home_big_chances','away_big_chances'],['Corners per match','home_corners_avg','away_corners_avg']]],
+  ['POSSESSION & DEFENCE',[
+   ['Possession','home_possession','away_possession'],['Pass accuracy','home_pass_accuracy','away_pass_accuracy'],
+   ['Tackles per match','home_tackles_avg','away_tackles_avg'],['Clean sheets','home_clean_sheets','away_clean_sheets']]],
+  ['DISCIPLINE',[
+   ['Yellow cards','home_yellow_cards_avg','away_yellow_cards_avg'],['Red cards','home_red_cards','away_red_cards'],['Fouls per match','home_fouls_avg','away_fouls_avg']]],
+  ['LINE-UPS & MATCH DETAILS',[
+   ['Expected formation','home_formation','away_formation'],['Expected starting XI','home_lineup','away_lineup'],
+   ['Manager','home_manager','away_manager'],['Venue','venue','venue'],['Referee','referee','referee']]]
+ ];
+ groups.forEach(([group,rows])=>{
+  const section=document.createElement('section');section.className='detailed-stat-section';
+  const heading=document.createElement('h4');heading.textContent=group;section.append(heading);
+  rows.forEach(([label,hKey,aKey])=>{
+   const row=document.createElement('div');row.className='detailed-stat-row';
+   const name=document.createElement('span');name.textContent=label;
+   const home=document.createElement('span'),away=document.createElement('span');
+   const homeValue=hKey.includes('.')?read(m[hKey.split('.')[0]],hKey.split('.')[1]):read(m,hKey);
+   const awayValue=aKey.includes('.')?read(m[aKey.split('.')[0]],aKey.split('.')[1]):read(m,aKey);
+   home.textContent=show(homeValue);away.textContent=show(awayValue);
+   row.append(name,home,away);section.append(row);
+  });
+  scroll.append(section);
+ });
+ const source=document.createElement('div');source.className='detailed-stat-note';
+ source.textContent='Home: '+(m.home_team||'Home')+' · Away: '+(m.away_team||'Away')+' · Source: '+(m.statistics_source||'No match-specific source supplied')+' · Updated: '+(m.statistics_as_of||'Not provided')+'. “Unavailable” means no verified value was supplied; it is not a zero.';
+ scroll.append(source);tile.append(head,scroll);return tile;
+}
+
 function renderComparison(){
  $('listTitle').textContent='Head-to-head model comparison';
  $('countLabel').textContent='Okot vs Forebet vs SofaScore';
