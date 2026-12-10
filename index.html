@@ -21,7 +21,7 @@
 footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer strong{color:#a9c2d0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding-top:24px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.tools{width:100%;justify-content:stretch}.tools input{flex:1;width:auto}.tools select{max-width:125px}.toolbar{margin-top:22px}.topbar{padding-top:16px}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tab{padding:8px 10px}.match{padding:13px}.team{font-size:14px}}
-.comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}.confidence-pick{margin-top:11px;padding:10px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px;color:#a5f4ce;font-size:12px}.confidence-pick strong{color:#8df0bd;font-size:15px}.confidence-note{margin-top:8px;color:#91a7b8;font-size:11px}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}</style>
+.comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}.confidence-pick{margin-top:11px;padding:10px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px;color:#a5f4ce;font-size:12px}.confidence-pick strong{color:#8df0bd;font-size:15px}.confidence-note{margin-top:8px;color:#91a7b8;font-size:11px}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}.okot-picks{margin-top:11px;padding:11px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px}.okot-picks-title{font-size:11px;font-weight:800;color:#a5f4ce;margin-bottom:8px}.okot-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okot-pick{background:#091f1c;border:1px solid #285346;border-radius:8px;padding:9px;min-width:0}.okot-pick label{display:block;color:#91b6a7;font-size:10px}.okot-pick strong{display:block;color:#8df0bd;font-size:14px;margin-top:2px}.okot-pick small{display:block;color:#b2c9bf;font-size:10px;margin-top:2px}.okot-picks-note{color:#91a7b8;font-size:10px;margin-top:8px}@media(max-width:390px){.okot-picks-grid{grid-template-columns:1fr 1fr}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -174,6 +174,28 @@ function renderPlayed(){
  }
  appendLoadMore(rows,Math.min(rows.length,visibleLimit),renderPlayed);
 }
+function createOkotPicks(m){
+ if(m.status==='fixture_only')return null;
+ const groups=[
+  [['Home win','home_win'],['Draw','draw'],['Away win','away_win']],
+  [['Over 2.5','over_2_5'],['Under 2.5','under_2_5']],
+  [['BTTS Yes','btts_yes'],['BTTS No','btts_no']]
+ ];
+ const candidates=groups.map(group=>group.map(([label,key])=>({label,probability:Number(m[key])})).filter(x=>Number.isFinite(x.probability)&&x.probability>0&&x.probability<=100).sort((a,b)=>b.probability-a.probability)[0]).filter(Boolean).sort((a,b)=>b.probability-a.probability).slice(0,2);
+ if(!candidates.length)return null;
+ const panel=document.createElement('section');panel.className='okot-picks';
+ const heading=document.createElement('div');heading.className='okot-picks-title';heading.textContent="OKOT TOP "+candidates.length+" PICKS · MODEL FAIR ODDS";
+ const grid=document.createElement('div');grid.className='okot-picks-grid';
+ candidates.forEach((pick,index)=>{
+  const item=document.createElement('div');item.className='okot-pick';
+  const label=document.createElement('label');label.textContent=(index+1)+'. '+pick.label;
+  const value=document.createElement('strong');value.textContent=pick.probability.toFixed(1)+'%';
+  const odds=document.createElement('small');odds.textContent='Fair odds: '+(100/pick.probability).toFixed(2);
+  item.append(label,value,odds);grid.append(item);
+ });
+ const note=document.createElement('div');note.className='okot-picks-note';note.textContent='Okot model estimates only. Fair odds = 100 ÷ probability (%); not bookmaker prices or guaranteed wins. Picks are from different market groups.';
+ panel.append(heading,grid,note);return panel;
+}
 function render(){
  if(filter==='played'){renderPlayed();return;}
  if(filter==='compare'){renderComparison();return;}
@@ -219,7 +241,7 @@ function render(){
   const xgVal=document.createElement('strong');xgVal.textContent=(m.home_xg??'—')+' – '+(m.away_xg??'—');xg.append(xgVal);
   const score=document.createElement('span');score.textContent='Likely score  ';
   const scoreVal=document.createElement('strong');scoreVal.textContent=m.most_likely_score||'—';score.append(scoreVal);
-  foot.append(xg,score);if(filter==='highconfidence'){const picks=[['Home win',Number(m.home_win)||0],['Draw',Number(m.draw)||0],['Away win',Number(m.away_win)||0]].sort((a,b)=>b[1]-a[1]);const pick=document.createElement('div');pick.className='confidence-pick';pick.innerHTML='MODEL TOP OUTCOME: <strong>'+picks[0][0]+' · '+picks[0][1].toFixed(1)+'%</strong><div class="confidence-note">Estimated probability, not a guaranteed result. Matches below 65% are not shown.</div>';card.append(top,teams,markets,foot,pick);}else if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(top,teams,markets,foot,note);}else{const valueChecker=createValueChecker(m);if(valueChecker)card.append(top,teams,markets,foot,valueChecker);else card.append(top,teams,markets,foot);}matchesEl.append(card);
+  foot.append(xg,score);card.append(top,teams,markets,foot);if(m.status==='fixture_only'){const note=document.createElement('div');note.style.cssText='margin-top:10px;color:#f5c66b;font-size:11px';note.textContent='Fixture confirmed · model forecast unavailable (local match history not yet verified)';card.append(note);}else{const picks=createOkotPicks(m);if(picks)card.append(picks);const valueChecker=createValueChecker(m);if(valueChecker)card.append(valueChecker);}matchesEl.append(card);
  }
  appendLoadMore(rows,Math.min(rows.length,visibleLimit),render);
 }
