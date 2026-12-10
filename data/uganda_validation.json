@@ -1,0 +1,31 @@
+{
+  "competition": "UG-UPL",
+  "method": "Walk-forward by match date; all same-day and future results excluded",
+  "source_matches": 119,
+  "evaluated_matches": 88,
+  "skipped_for_insufficient_prior_history": 31,
+  "accuracy_pct": 51.14,
+  "multiclass_brier_score": 0.20404,
+  "log_loss": 1.02062,
+  "actual_outcomes": {
+    "home": 36,
+    "away": 29,
+    "draw": 23
+  },
+  "predicted_outcomes": {
+    "home": 55,
+    "away": 32,
+    "draw": 1
+  },
+  "first_evaluated_match_date": "2026-09-15",
+  "last_evaluated_match_date": "2026-12-09",
+  "minimum_team_matches": 3,
+  "selected_settings": {
+    "half_life_days": 240.0,
+    "prior_matches": 10.0,
+    "recent_form_matches": 5,
+    "recent_form_strength": 0.1,
+    "home_advantage_strength": 0.0,
+    "elo_strength": 0.25
+  }
+}
