@@ -49,6 +49,11 @@ class ResultLinkParser(HTMLParser):
             self.current = None
 
 
+def clean_team(value):
+    value = re.sub(r"\\s+View all matches\\s*$", "", value, flags=re.IGNORECASE)
+    return value.strip(" -–:")
+
+
 def parse_archive(html, today=None):
     today = today or date.today()
     parser = ResultLinkParser()
@@ -90,8 +95,8 @@ def parse_archive(html, today=None):
         except (ValueError, TypeError):
             rejected["invalid_or_future"] += 1
             continue
-        home = teams_match.group(1).strip(" -–:")
-        away = teams_match.group(2).strip(" -–:")
+        home = clean_team(teams_match.group(1))
+        away = clean_team(teams_match.group(2))
         if (match_date > today or not home or not away or
                 home.casefold() == away.casefold() or
                 home_goals > 20 or away_goals > 20 or
@@ -132,6 +137,8 @@ def load_existing():
         with OUTPUT.open(newline="", encoding="utf-8-sig") as handle:
             for row in csv.DictReader(handle):
                 if all((row.get(c) or "").strip() for c in COLUMNS):
+                    row["home_team"] = clean_team(row["home_team"])
+                    row["away_team"] = clean_team(row["away_team"])
                     key = (row["date"], row["home_team"].casefold(), row["away_team"].casefold())
                     rows[key] = {c: row[c] for c in COLUMNS}
     return rows
@@ -149,6 +156,7 @@ def self_test():
     sample = """
     <a>09/12/2026 0 - 0 URA FC vs BUL FC</a>
     <a>08/12/2026 1 - 0 SC Villa vs NEC FC</a>
+    <a>08/12/2026 2 - 1 Team A vs Team B View all matches</a>
     <a>07/12/2026 Postponed Kitara FC vs Blacks Power FC</a>
     <a>10/12/2026 N/A Police FC vs Maroons FC</a>
     <a>11/12/2026 2 - 1 Team A vs Team B</a>
@@ -157,6 +165,7 @@ def self_test():
     assert len(rows) == 2, rows
     assert rows[0]["home_team"] == "SC Villa"
     assert rows[1]["away_goals"] == 0
+    assert any(row["away_team"] == "Team B" for row in rows)
     assert rejected["postponed_or_unplayed"] >= 1
     assert rejected["invalid_or_future"] >= 1
     print("SELF-TEST PASS: completed scores accepted; postponed, N/A and future fixtures rejected.")
