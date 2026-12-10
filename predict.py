@@ -41,6 +41,25 @@ def team_key(value):
     return aliases.get(name, name)
 
 
+def competition_key(value):
+    """Map provider display names to the competition codes used by history."""
+    name = re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+    aliases = {
+        "premier league": "PL",
+        "english premier league": "PL",
+        "bundesliga": "BL1",
+        "la liga": "PD",
+        "laliga": "PD",
+        "primera division": "PD",
+        "serie a": "SA",
+        "ligue 1": "FL1",
+        "ligue one": "FL1",
+        "champions league": "CL",
+        "uefa champions league": "CL",
+    }
+    return aliases.get(name, name)
+
+
 def read_csv(path):
     if not path.exists():
         return []
@@ -116,7 +135,7 @@ def build_team_stats(results, today, competition=None, half_life_days=HALF_LIFE_
 
     valid = []
     for row in results:
-        if competition and (row.get("competition") or "").strip() != competition:
+        if competition and competition_key(row.get("competition")) != competition_key(competition):
             continue
         match_date = parse_date(row.get("date"))
         try:
@@ -175,7 +194,7 @@ def build_recent_form(results, today, competition=None, last_n=5, prior_matches=
     """Return smoothed recent scoring/conceding multipliers from prior matches only."""
     matches = []
     for row in results:
-        if competition and (row.get("competition") or "").strip() != competition:
+        if competition and competition_key(row.get("competition")) != competition_key(competition):
             continue
         match_date = parse_date(row.get("date"))
         try:
@@ -214,7 +233,7 @@ def build_recent_match_stats(results, target_date, team, competition=None, last_
     """Summarize a team's latest verified completed matches before a fixture."""
     games = []
     for row in results:
-        if competition and (row.get("competition") or "").strip() != competition:
+        if competition and competition_key(row.get("competition")) != competition_key(competition):
             continue
         match_date = parse_date(row.get("date"))
         home = (row.get("home_team") or "").strip()
