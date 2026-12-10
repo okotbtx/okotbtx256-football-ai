@@ -61,6 +61,15 @@ date,competition,home_team,away_team
 2026-12-19,UG-FWSL,Kawempe Muslim Ladies FC,KCCA Women FC
 2026-12-19,UG-FWSL,She-Corporate FC,Rines SS WFC
 2026-12-19,UG-FWSL,St. Noa Girls-Zana FC,Lady Doves FC
+2026-12-20,Bundesliga,FC Union Berlin,TSG Hoffenheim
+2026-12-20,Bundesliga,SC Freiburg,VfB Stuttgart
+2026-12-20,Bundesliga,Schalke 04,Borussia Mönchengladbach
+2026-12-20,Premier League,Arsenal,Manchester United
+2026-12-20,Premier League,Brighton & Hove Albion,Ipswich Town
+2026-12-20,Premier League,Nottingham Forest,Everton
+2026-12-20,Premier League,Sunderland,Crystal Palace
+2026-12-20,Premiership,Aberdeen,Celtic
+2026-12-20,Premiership,Rangers,Hearts
 2026-12-20,UG-FBL,Onduparaka FC,Kaaro Karungi FC
 2026-12-20,UG-FBL,Pakwach Young Stars FC,CATDA FC
 2026-12-20,UG-FBL,Rwenzori Lions FC,Calvary FC
@@ -70,19 +79,351 @@ date,competition,home_team,away_team
 2026-12-20,UG-FWSL,She Maroons FC,URA Ladies FC
 2026-12-20,UG-UPL,SC Villa,KCCA FC
 2026-12-20,UG-UPL,UPDF FC,Blacks Power FC
+2026-12-21,Premier League,Chelsea,Aston Villa
 2026-12-22,UG-UPL,Maroons FC,Express FC
 2026-12-22,UG-UPL,Mbarara City FC,BUL FC
 2026-12-22,UG-UPL,Police FC,URA FC
 2026-12-23,UG-UPL,Kigezi Homeboyz FC,Blacks Power FC
 2026-12-23,UG-UPL,Lugazi FC,Kataka FC
 2026-12-23,UG-UPL,Ntugasaze FC,UPDF FC
+2026-12-26,Premier League,Aston Villa,Leeds United
+2026-12-26,Premier League,Everton,Sunderland
+2026-12-26,Premier League,Fulham,Brighton & Hove Albion
+2026-12-26,Premier League,Hull City,Liverpool
+2026-12-26,Premier League,Ipswich Town,Brentford
+2026-12-26,Premier League,Newcastle United,Manchester City
+2026-12-26,Premier League,Tottenham Hotspur,AFC Bournemouth
+2026-12-26,Premiership,Celtic,Motherwell
+2026-12-26,Premiership,Dundee,St. Mirren
+2026-12-26,Premiership,Falkirk,Dundee United
+2026-12-26,Premiership,Kilmarnock,Rangers
+2026-12-26,Premiership,St. Johnstone,Aberdeen
+2026-12-27,Premier League,Coventry City,Chelsea
+2026-12-27,Premier League,Crystal Palace,Arsenal
+2026-12-27,Premier League,Manchester United,Nottingham Forest
+2026-12-27,Premiership,Hearts,Hibernian
+2026-12-29,Premier League,Everton,Manchester City
+2026-12-29,Premier League,Hull City,Leeds United
+2026-12-29,Premier League,Tottenham Hotspur,Brighton & Hove Albion
+2026-12-30,Premier League,Aston Villa,Liverpool
+2026-12-30,Premier League,Coventry City,Brentford
+2026-12-30,Premier League,Crystal Palace,AFC Bournemouth
+2026-12-30,Premier League,Fulham,Arsenal
+2026-12-30,Premier League,Ipswich Town,Chelsea
+2026-12-30,Premier League,Manchester United,Sunderland
+2026-12-30,Premier League,Newcastle United,Nottingham Forest
+2026-12-30,Premiership,Aberdeen,Motherwell
+2026-12-30,Premiership,Dundee United,Celtic
+2026-12-30,Premiership,Hibernian,St. Mirren
+2026-12-30,Premiership,Kilmarnock,Falkirk
+2026-12-30,Premiership,Rangers,Dundee
+2026-12-30,Premiership,St. Johnstone,Hearts
 2026-12-30,UG-FWSL,KCCA Women FC,Amus College WFC
 2026-12-30,UG-FWSL,Kawempe Muslim Ladies FC,She-Corporate FC
 2026-12-30,UG-FWSL,Lady Doves FC,Jinja United WFC
 2026-12-30,UG-FWSL,Makerere University WFC,She Maroons FC
 2026-12-30,UG-FWSL,Rines SS WFC,St. Noa Girls-Zana FC
 2026-12-30,UG-FWSL,URA Ladies FC,Uganda Martyrs H/S WFC
+2027-01-01,Premier League,Leeds United,Everton
+2027-01-02,Premier League,AFC Bournemouth,Aston Villa
+2027-01-02,Premier League,Arsenal,Ipswich Town
+2027-01-02,Premier League,Brentford,Crystal Palace
+2027-01-02,Premier League,Brighton & Hove Albion,Manchester United
+2027-01-02,Premier League,Liverpool,Coventry City
+2027-01-02,Premier League,Nottingham Forest,Fulham
+2027-01-02,Premier League,Sunderland,Hull City
+2027-01-02,Premiership,Dundee,Dundee United
+2027-01-02,Premiership,Falkirk,Hibernian
+2027-01-02,Premiership,Hearts,Kilmarnock
+2027-01-02,Premiership,Motherwell,St. Johnstone
+2027-01-03,Premier League,Chelsea,Newcastle United
+2027-01-03,Premier League,Manchester City,Tottenham Hotspur
+2027-01-03,Premiership,Rangers,Celtic
+2027-01-03,Premiership,St. Mirren,Aberdeen
+2027-01-05,Premier League,Arsenal,Brentford
+2027-01-05,Premier League,Brighton & Hove Albion,AFC Bournemouth
+2027-01-05,Premier League,Everton,Aston Villa
+2027-01-05,Premier League,Nottingham Forest,Hull City
+2027-01-05,Premier League,Sunderland,Liverpool
+2027-01-06,Premier League,Crystal Palace,Chelsea
+2027-01-06,Premier League,Fulham,Tottenham Hotspur
+2027-01-06,Premier League,Ipswich Town,Coventry City
+2027-01-06,Premier League,Leeds United,Manchester City
+2027-01-07,Premier League,Manchester United,Newcastle United
+2027-01-08,Bundesliga,Borussia Dortmund,FSV Mainz 05
+2027-01-09,Bundesliga,Borussia Mönchengladbach,FC Bayern München
+2027-01-09,Bundesliga,Eintracht Frankfurt,Schalke 04
+2027-01-09,Bundesliga,FC Köln,SC Freiburg
+2027-01-09,Bundesliga,Paderborn,RB Leipzig
+2027-01-09,Bundesliga,TSG Hoffenheim,Elversberg
+2027-01-09,Bundesliga,VfB Stuttgart,FC Augsburg
+2027-01-09,Premiership,Aberdeen,Hearts
+2027-01-09,Premiership,Celtic,Dundee
+2027-01-09,Premiership,Dundee United,Rangers
+2027-01-09,Premiership,Hibernian,Motherwell
+2027-01-09,Premiership,Kilmarnock,St. Mirren
+2027-01-09,Premiership,St. Johnstone,Falkirk
+2027-01-10,Bundesliga,Hamburger SV,Bayer 04 Leverkusen
+2027-01-10,Bundesliga,Werder Bremen,FC Union Berlin
+2027-01-12,Bundesliga,FC Augsburg,Borussia Mönchengladbach
+2027-01-12,Bundesliga,FC Köln,Borussia Dortmund
+2027-01-12,Bundesliga,FSV Mainz 05,TSG Hoffenheim
+2027-01-12,Bundesliga,RB Leipzig,VfB Stuttgart
+2027-01-12,Premiership,Dundee United,Hearts
+2027-01-13,Bundesliga,Elversberg,Eintracht Frankfurt
+2027-01-13,Bundesliga,FC Bayern München,Bayer 04 Leverkusen
+2027-01-13,Bundesliga,FC Union Berlin,Paderborn
+2027-01-13,Bundesliga,SC Freiburg,Hamburger SV
+2027-01-13,Premiership,Celtic,Hibernian
+2027-01-13,Premiership,St. Johnstone,Rangers
+2027-01-14,Bundesliga,Schalke 04,Werder Bremen
+2027-01-15,Bundesliga,VfB Stuttgart,FSV Mainz 05
+2027-01-16,Bundesliga,Borussia Dortmund,SC Freiburg
+2027-01-16,Bundesliga,Borussia Mönchengladbach,FC Union Berlin
+2027-01-16,Bundesliga,Eintracht Frankfurt,FC Bayern München
+2027-01-16,Bundesliga,Hamburger SV,FC Augsburg
+2027-01-16,Bundesliga,Paderborn,FC Köln
+2027-01-16,Bundesliga,TSG Hoffenheim,RB Leipzig
+2027-01-16,Premier League,Aston Villa,Manchester United
+2027-01-16,Premier League,Chelsea,Sunderland
+2027-01-16,Premier League,Coventry City,Everton
+2027-01-16,Premier League,Hull City,Arsenal
+2027-01-16,Premier League,Liverpool,Crystal Palace
+2027-01-16,Premier League,Manchester City,Nottingham Forest
+2027-01-16,Premier League,Newcastle United,Fulham
+2027-01-17,Bundesliga,Bayer 04 Leverkusen,Schalke 04
+2027-01-17,Bundesliga,Werder Bremen,Elversberg
+2027-01-17,Premier League,AFC Bournemouth,Ipswich Town
+2027-01-17,Premier League,Tottenham Hotspur,Leeds United
+2027-01-18,Premier League,Brentford,Brighton & Hove Albion
+2027-01-22,Bundesliga,Werder Bremen,SC Freiburg
+2027-01-23,Bundesliga,Borussia Mönchengladbach,RB Leipzig
+2027-01-23,Bundesliga,Hamburger SV,Borussia Dortmund
+2027-01-23,Bundesliga,Paderborn,FSV Mainz 05
+2027-01-23,Bundesliga,Schalke 04,FC Augsburg
+2027-01-23,Bundesliga,VfB Stuttgart,FC Bayern München
+2027-01-23,Premier League,Arsenal,Newcastle United
+2027-01-23,Premier League,Brighton & Hove Albion,Manchester City
+2027-01-23,Premier League,Fulham,Aston Villa
+2027-01-23,Premier League,Ipswich Town,Hull City
+2027-01-23,Premiership,Dundee,Aberdeen
+2027-01-23,Premiership,Falkirk,Hearts
+2027-01-23,Premiership,Hibernian,Kilmarnock
+2027-01-23,Premiership,Motherwell,Dundee United
+2027-01-23,Premiership,Rangers,St. Johnstone
+2027-01-24,Bundesliga,Bayer 04 Leverkusen,Elversberg
+2027-01-24,Bundesliga,Eintracht Frankfurt,FC Union Berlin
+2027-01-24,Bundesliga,TSG Hoffenheim,FC Köln
+2027-01-24,Premier League,Crystal Palace,Tottenham Hotspur
+2027-01-24,Premier League,Everton,Brentford
+2027-01-24,Premier League,Manchester United,Liverpool
+2027-01-24,Premier League,Nottingham Forest,AFC Bournemouth
+2027-01-24,Premier League,Sunderland,Coventry City
+2027-01-24,Premiership,St. Mirren,Celtic
+2027-01-25,Premier League,Leeds United,Chelsea
+2027-01-29,Premiership,Aberdeen,Rangers
+2027-01-30,Bundesliga,Borussia Dortmund,TSG Hoffenheim
+2027-01-30,Bundesliga,Elversberg,Borussia Mönchengladbach
+2027-01-30,Bundesliga,FC Augsburg,Eintracht Frankfurt
+2027-01-30,Bundesliga,FC Bayern München,Schalke 04
+2027-01-30,Bundesliga,FC Köln,VfB Stuttgart
+2027-01-30,Bundesliga,FC Union Berlin,Bayer 04 Leverkusen
+2027-01-30,Bundesliga,FSV Mainz 05,Hamburger SV
+2027-01-30,Bundesliga,RB Leipzig,Werder Bremen
+2027-01-30,Bundesliga,SC Freiburg,Paderborn
+2027-01-30,Premier League,Aston Villa,Ipswich Town
+2027-01-30,Premier League,Chelsea,Nottingham Forest
+2027-01-30,Premier League,Liverpool,Everton
+2027-01-30,Premier League,Newcastle United,Brighton & Hove Albion
+2027-01-30,Premiership,Dundee,Hibernian
+2027-01-30,Premiership,Hearts,St. Mirren
+2027-01-30,Premiership,Kilmarnock,Motherwell
+2027-01-30,Premiership,St. Johnstone,Dundee United
 2027-01-30,UG-FWEL-CENTRAL,Dream Girls Soccer Academy,UCU Lady Cardinals FC
+2027-01-31,Premier League,AFC Bournemouth,Fulham
+2027-01-31,Premier League,Coventry City,Leeds United
+2027-01-31,Premier League,Hull City,Crystal Palace
+2027-01-31,Premier League,Manchester City,Arsenal
+2027-01-31,Premier League,Tottenham Hotspur,Sunderland
+2027-01-31,Premiership,Celtic,Falkirk
 2027-01-31,UG-FWEL-CENTRAL,PISGBC Queens FC,Asubo Ladies FC
 2027-01-31,UG-FWEL-CENTRAL,Police Women FC,Luweero Giant Queens FC
 2027-01-31,UG-FWEL-CENTRAL,UPDF Women FC,Wakiso Hills WFC
+2027-02-01,Premier League,Brentford,Manchester United
+2027-02-03,Premiership,Aberdeen,Falkirk
+2027-02-03,Premiership,Dundee United,Hibernian
+2027-02-03,Premiership,Hearts,Dundee
+2027-02-03,Premiership,Motherwell,Celtic
+2027-02-03,Premiership,Rangers,Kilmarnock
+2027-02-03,Premiership,St. Mirren,St. Johnstone
+2027-02-06,Bundesliga,Bayer 04 Leverkusen,FC Augsburg
+2027-02-06,Bundesliga,Borussia Mönchengladbach,SC Freiburg
+2027-02-06,Bundesliga,Eintracht Frankfurt,FSV Mainz 05
+2027-02-06,Bundesliga,FC Bayern München,Elversberg
+2027-02-06,Bundesliga,Hamburger SV,RB Leipzig
+2027-02-06,Bundesliga,Paderborn,Borussia Dortmund
+2027-02-06,Bundesliga,Schalke 04,FC Union Berlin
+2027-02-06,Bundesliga,VfB Stuttgart,TSG Hoffenheim
+2027-02-06,Bundesliga,Werder Bremen,FC Köln
+2027-02-06,Premier League,Arsenal,Liverpool
+2027-02-06,Premier League,Brighton & Hove Albion,Hull City
+2027-02-06,Premier League,Crystal Palace,Coventry City
+2027-02-06,Premier League,Everton,Newcastle United
+2027-02-06,Premier League,Fulham,Manchester City
+2027-02-06,Premier League,Ipswich Town,Tottenham Hotspur
+2027-02-06,Premier League,Leeds United,AFC Bournemouth
+2027-02-06,Premier League,Manchester United,Chelsea
+2027-02-06,Premier League,Nottingham Forest,Brentford
+2027-02-06,Premier League,Sunderland,Aston Villa
+2027-02-10,Premier League,Aston Villa,AFC Bournemouth
+2027-02-10,Premier League,Coventry City,Liverpool
+2027-02-10,Premier League,Crystal Palace,Brentford
+2027-02-10,Premier League,Everton,Leeds United
+2027-02-10,Premier League,Fulham,Nottingham Forest
+2027-02-10,Premier League,Hull City,Sunderland
+2027-02-10,Premier League,Ipswich Town,Arsenal
+2027-02-10,Premier League,Manchester United,Brighton & Hove Albion
+2027-02-10,Premier League,Newcastle United,Chelsea
+2027-02-10,Premier League,Tottenham Hotspur,Manchester City
+2027-02-13,Bundesliga,Borussia Dortmund,VfB Stuttgart
+2027-02-13,Bundesliga,Elversberg,Schalke 04
+2027-02-13,Bundesliga,FC Augsburg,Werder Bremen
+2027-02-13,Bundesliga,FC Köln,Hamburger SV
+2027-02-13,Bundesliga,FC Union Berlin,FC Bayern München
+2027-02-13,Bundesliga,FSV Mainz 05,Borussia Mönchengladbach
+2027-02-13,Bundesliga,RB Leipzig,Bayer 04 Leverkusen
+2027-02-13,Bundesliga,SC Freiburg,Eintracht Frankfurt
+2027-02-13,Bundesliga,TSG Hoffenheim,Paderborn
+2027-02-13,Premiership,Celtic,Hearts
+2027-02-13,Premiership,Dundee,St. Johnstone
+2027-02-13,Premiership,Falkirk,Rangers
+2027-02-13,Premiership,Hibernian,Aberdeen
+2027-02-13,Premiership,Kilmarnock,Dundee United
+2027-02-13,Premiership,St. Mirren,Motherwell
+2027-02-20,Bundesliga,Bayer 04 Leverkusen,FSV Mainz 05
+2027-02-20,Bundesliga,Borussia Mönchengladbach,FC Köln
+2027-02-20,Bundesliga,Eintracht Frankfurt,RB Leipzig
+2027-02-20,Bundesliga,Elversberg,FC Union Berlin
+2027-02-20,Bundesliga,FC Bayern München,FC Augsburg
+2027-02-20,Bundesliga,Hamburger SV,TSG Hoffenheim
+2027-02-20,Bundesliga,Schalke 04,SC Freiburg
+2027-02-20,Bundesliga,VfB Stuttgart,Paderborn
+2027-02-20,Bundesliga,Werder Bremen,Borussia Dortmund
+2027-02-20,Premier League,AFC Bournemouth,Crystal Palace
+2027-02-20,Premier League,Arsenal,Fulham
+2027-02-20,Premier League,Brentford,Coventry City
+2027-02-20,Premier League,Brighton & Hove Albion,Tottenham Hotspur
+2027-02-20,Premier League,Chelsea,Ipswich Town
+2027-02-20,Premier League,Leeds United,Aston Villa
+2027-02-20,Premier League,Liverpool,Hull City
+2027-02-20,Premier League,Manchester City,Newcastle United
+2027-02-20,Premier League,Nottingham Forest,Manchester United
+2027-02-20,Premier League,Sunderland,Everton
+2027-02-20,Premiership,Dundee United,Aberdeen
+2027-02-20,Premiership,Falkirk,Dundee
+2027-02-20,Premiership,Hibernian,Celtic
+2027-02-20,Premiership,Motherwell,Hearts
+2027-02-20,Premiership,Rangers,St. Mirren
+2027-02-20,Premiership,St. Johnstone,Kilmarnock
+2027-02-21,Superliga,FC København,Viborg FF
+2027-02-21,Superliga,FC Midtjylland,Odense BK
+2027-02-21,Superliga,Lyngby Boldklub,Brøndby IF
+2027-02-21,Superliga,Nordsjælland,Horsens
+2027-02-21,Superliga,Silkeborg IF,Randers FC
+2027-02-21,Superliga,Sønderjyske Fodbold,AGF
+2027-02-27,Bundesliga,Borussia Dortmund,FC Union Berlin
+2027-02-27,Bundesliga,FC Augsburg,Elversberg
+2027-02-27,Bundesliga,FC Köln,Eintracht Frankfurt
+2027-02-27,Bundesliga,FSV Mainz 05,Schalke 04
+2027-02-27,Bundesliga,Paderborn,Werder Bremen
+2027-02-27,Bundesliga,RB Leipzig,FC Bayern München
+2027-02-27,Bundesliga,SC Freiburg,Bayer 04 Leverkusen
+2027-02-27,Bundesliga,TSG Hoffenheim,Borussia Mönchengladbach
+2027-02-27,Bundesliga,VfB Stuttgart,Hamburger SV
+2027-02-27,Premier League,Aston Villa,Chelsea
+2027-02-27,Premier League,Coventry City,AFC Bournemouth
+2027-02-27,Premier League,Crystal Palace,Sunderland
+2027-02-27,Premier League,Everton,Nottingham Forest
+2027-02-27,Premier League,Fulham,Leeds United
+2027-02-27,Premier League,Hull City,Manchester City
+2027-02-27,Premier League,Ipswich Town,Brighton & Hove Albion
+2027-02-27,Premier League,Manchester United,Arsenal
+2027-02-27,Premier League,Newcastle United,Brentford
+2027-02-27,Premier League,Tottenham Hotspur,Liverpool
+2027-02-27,Premiership,Aberdeen,St. Johnstone
+2027-02-27,Premiership,Celtic,Rangers
+2027-02-27,Premiership,Dundee,Kilmarnock
+2027-02-27,Premiership,Hearts,Dundee United
+2027-02-27,Premiership,Motherwell,Falkirk
+2027-02-27,Premiership,St. Mirren,Hibernian
+2027-02-28,Superliga,AGF,FC København
+2027-02-28,Superliga,Brøndby IF,Nordsjælland
+2027-02-28,Superliga,Horsens,FC Midtjylland
+2027-02-28,Superliga,Odense BK,Lyngby Boldklub
+2027-02-28,Superliga,Randers FC,Sønderjyske Fodbold
+2027-02-28,Superliga,Viborg FF,Silkeborg IF
+2027-03-03,Bundesliga,Bayer 04 Leverkusen,TSG Hoffenheim
+2027-03-03,Bundesliga,Borussia Mönchengladbach,VfB Stuttgart
+2027-03-03,Bundesliga,Eintracht Frankfurt,Borussia Dortmund
+2027-03-03,Bundesliga,Elversberg,RB Leipzig
+2027-03-03,Bundesliga,FC Bayern München,SC Freiburg
+2027-03-03,Bundesliga,FC Union Berlin,FC Augsburg
+2027-03-03,Bundesliga,Hamburger SV,Paderborn
+2027-03-03,Bundesliga,Schalke 04,FC Köln
+2027-03-03,Bundesliga,Werder Bremen,FSV Mainz 05
+2027-03-03,Premier League,AFC Bournemouth,Tottenham Hotspur
+2027-03-03,Premier League,Arsenal,Crystal Palace
+2027-03-03,Premier League,Brentford,Ipswich Town
+2027-03-03,Premier League,Brighton & Hove Albion,Fulham
+2027-03-03,Premier League,Chelsea,Coventry City
+2027-03-03,Premier League,Leeds United,Hull City
+2027-03-03,Premier League,Liverpool,Aston Villa
+2027-03-03,Premier League,Manchester City,Everton
+2027-03-03,Premier League,Nottingham Forest,Newcastle United
+2027-03-03,Premier League,Sunderland,Manchester United
+2027-03-06,Bundesliga,Borussia Dortmund,FC Bayern München
+2027-03-06,Bundesliga,FC Köln,FC Union Berlin
+2027-03-06,Bundesliga,FSV Mainz 05,Elversberg
+2027-03-06,Bundesliga,Hamburger SV,Eintracht Frankfurt
+2027-03-06,Bundesliga,Paderborn,Borussia Mönchengladbach
+2027-03-06,Bundesliga,RB Leipzig,Schalke 04
+2027-03-06,Bundesliga,SC Freiburg,FC Augsburg
+2027-03-06,Bundesliga,TSG Hoffenheim,Werder Bremen
+2027-03-06,Bundesliga,VfB Stuttgart,Bayer 04 Leverkusen
+2027-03-07,Superliga,FC København,Randers FC
+2027-03-07,Superliga,FC Midtjylland,Viborg FF
+2027-03-07,Superliga,Lyngby Boldklub,Horsens
+2027-03-07,Superliga,Nordsjælland,Sønderjyske Fodbold
+2027-03-07,Superliga,Odense BK,AGF
+2027-03-07,Superliga,Silkeborg IF,Brøndby IF
+2027-03-13,Bundesliga,Bayer 04 Leverkusen,FC Köln
+2027-03-13,Bundesliga,Borussia Mönchengladbach,Hamburger SV
+2027-03-13,Bundesliga,Eintracht Frankfurt,Paderborn
+2027-03-13,Bundesliga,Elversberg,Borussia Dortmund
+2027-03-13,Bundesliga,FC Augsburg,RB Leipzig
+2027-03-13,Bundesliga,FC Bayern München,FSV Mainz 05
+2027-03-13,Bundesliga,FC Union Berlin,SC Freiburg
+2027-03-13,Bundesliga,Schalke 04,TSG Hoffenheim
+2027-03-13,Bundesliga,Werder Bremen,VfB Stuttgart
+2027-03-13,Premier League,AFC Bournemouth,Newcastle United
+2027-03-13,Premier League,Aston Villa,Hull City
+2027-03-13,Premier League,Chelsea,Arsenal
+2027-03-13,Premier League,Coventry City,Manchester City
+2027-03-13,Premier League,Crystal Palace,Fulham
+2027-03-13,Premier League,Leeds United,Brighton & Hove Albion
+2027-03-13,Premier League,Liverpool,Ipswich Town
+2027-03-13,Premier League,Manchester United,Everton
+2027-03-13,Premier League,Sunderland,Brentford
+2027-03-13,Premier League,Tottenham Hotspur,Nottingham Forest
+2027-03-13,Premiership,Aberdeen,St. Mirren
+2027-03-13,Premiership,Dundee United,Dundee
+2027-03-13,Premiership,Hibernian,Falkirk
+2027-03-13,Premiership,Kilmarnock,Hearts
+2027-03-13,Premiership,Rangers,Motherwell
+2027-03-13,Premiership,St. Johnstone,Celtic
+2027-03-14,Superliga,AGF,Nordsjælland
+2027-03-14,Superliga,FC København,Silkeborg IF
+2027-03-14,Superliga,Horsens,Odense BK
+2027-03-14,Superliga,Randers FC,FC Midtjylland
+2027-03-14,Superliga,Sønderjyske Fodbold,Lyngby Boldklub
+2027-03-14,Superliga,Viborg FF,Brøndby IF
