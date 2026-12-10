@@ -1,23 +1,9 @@
 name: Model validation
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'predict.py'
-      - 'track_predictions.py'
-      - 'compare_forebet.py'
-      - 'data/forebet_predictions.csv'
-      - 'compare_sofascore.py'
-      - 'data/sofascore_predictions.csv'
-      - 'evaluate.py'
-      - 'import_historical.py'
-      - 'data/fixtures.csv'
-      - 'data/results.csv'
-      - 'data/historical_results.csv'
-      - '.github/workflows/model-validation.yml'
+  # Full historical evaluation runs weekly, not on every data/code push.
   schedule:
-    - cron: '15 0 * * *'
+    - cron: '15 0 * * 0'
   workflow_dispatch:
 
 # Share the same lock as the daily data updater so both workflows cannot
