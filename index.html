@@ -137,6 +137,7 @@ function renderPlayed(){
  }
  appendLoadMore(rows,Math.min(rows.length,visibleLimit),renderPlayed);
 }
+function getDoubleChance(m){const h=Number(m.home_win),d=Number(m.draw),a=Number(m.away_win);if([m.home_win,m.draw,m.away_win].some(v=>v===null||v===undefined||v==='')||![h,d,a].every(Number.isFinite))return null;return {'Double chance 1X':h+d,'Double chance 12':h+a,'Double chance X2':d+a};}
 function createOkotPicks(m){
  if(m.status==='fixture_only')return null;
  const groups=[
@@ -195,7 +196,8 @@ function render(){
   const away=document.createElement('div');away.className='team';away.textContent=m.away_team||'Away';
   teams.append(home,vs,away);
   const markets=document.createElement('div');markets.className='markets';
-  [['Home',m.home_win,'primary'],['Draw',m.draw,''],['Away',m.away_win,''],['Over 2.5',m.over_2_5,'secondary'],['Under 2.5',m.under_2_5,''],['BTTS Yes',m.btts_yes,'secondary']].forEach(([label,value,style])=>{
+  const dc=getDoubleChance(m)||{};
+  [['Home',m.home_win,'primary'],['Draw',m.draw,''],['Away',m.away_win,''],['Double chance 1X',dc['Double chance 1X'],'secondary'],['Double chance 12',dc['Double chance 12'],'secondary'],['Double chance X2',dc['Double chance X2'],'secondary'],['Over 2.5',m.over_2_5,'secondary'],['Under 2.5',m.under_2_5,''],['BTTS Yes',m.btts_yes,'secondary']].forEach(([label,value,style])=>{
    const box=document.createElement('div');box.className='market '+style;
    const name=document.createElement('label');name.textContent=label;
    const val=document.createElement('b');val.textContent=pct(value);
