@@ -1,0 +1,40 @@
+name: Import Uganda Premier League results
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: okot-uganda-results-import
+  cancel-in-progress: false
+
+jobs:
+  import-upl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate importer logic
+        run: python import_uganda_upl.py --self-test
+      - name: Fetch and validate official UPL results
+        run: python import_uganda_upl.py --dry-run
+      - name: Import validated results to separate file
+        run: python import_uganda_upl.py
+      - name: Save separate Uganda dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/uganda_premier_league_results.csv
+          if git diff --cached --quiet; then
+            echo "No Uganda results changes to save."
+          else
+            git commit -m "Import verified Uganda Premier League results"
+            git push origin HEAD:main
+          fi
