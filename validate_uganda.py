@@ -155,6 +155,41 @@ def draw_classifier_probabilities(base, features, weights):
     }
 
 
+
+def select_draw_threshold(history):
+    """Choose a draw override threshold from prior out-of-fold predictions only."""
+    if len(history) < 15:
+        return 0.30
+    best_threshold, best_f1 = 0.30, -1.0
+    for step in range(12, 46):
+        threshold = step / 100.0
+        tp = fp = fn = 0
+        for probs, actual in history:
+            choose_draw = probs["draw"] >= threshold
+            if choose_draw and actual == "draw":
+                tp += 1
+            elif choose_draw:
+                fp += 1
+            elif actual == "draw":
+                fn += 1
+        f1 = (2 * tp / (2 * tp + fp + fn)) if (2 * tp + fp + fn) else 0.0
+        if f1 > best_f1:
+            best_threshold, best_f1 = threshold, f1
+    return best_threshold
+
+
+def apply_draw_threshold(probabilities, threshold):
+    """Override 1X2 winner to draw at a threshold; retain home/away ratio."""
+    if probabilities["draw"] < threshold:
+        return {**probabilities, "draw": min(probabilities["draw"], threshold - 1e-9)}
+    non_draw = probabilities["home"] + probabilities["away"]
+    return {
+        "home": (1.0 - probabilities["draw"]) * probabilities["home"] / max(1e-15, non_draw),
+        "draw": probabilities["draw"],
+        "away": (1.0 - probabilities["draw"]) * probabilities["away"] / max(1e-15, non_draw),
+    }
+
+
 def summarize_rows(rows):
     if not rows:
         return {"evaluated_matches": 0}
@@ -224,6 +259,9 @@ def main():
     dc_rhos = []
     draw_model_history = []
     draw_model_rows = []
+    threshold_history = []
+    threshold_rows = []
+    selected_thresholds = []
     evaluated_dates = []
 
     target_dates = sorted({
@@ -298,6 +336,11 @@ def main():
                 probabilities, features, draw_weights
             )
             draw_model_rows.append((candidate_probs, actual))
+            threshold = select_draw_threshold(threshold_history)
+            thresholded = apply_draw_threshold(candidate_probs, threshold)
+            threshold_rows.append((thresholded, actual))
+            selected_thresholds.append(threshold)
+            threshold_history.append((candidate_probs, actual))
         draw_model_history.append((features, int(actual == "draw")))
 
         # Online Dixon-Coles test: fit rho only on earlier evaluated results.
@@ -409,6 +452,12 @@ def main():
             "warmup_matches": 20,
             "baseline_same_holdout": summarize_rows(probability_rows[20:]),
             "draw_classifier": summarize_rows(draw_model_rows),
+            "threshold_tuned_classifier": summarize_rows(threshold_rows),
+            "threshold_selection": "Draw-probability threshold selected by draw F1 on prior out-of-fold classifier predictions only",
+            "threshold_min": round(min(selected_thresholds), 3) if selected_thresholds else None,
+            "threshold_max": round(max(selected_thresholds), 3) if selected_thresholds else None,
+            "threshold_mean": round(sum(selected_thresholds) / len(selected_thresholds), 3) if selected_thresholds else None,
+            "threshold_draw_recall_pct": round(100.0 * sum(1 for p, actual in threshold_rows if actual == "draw" and max(p, key=p.get) == "draw") / max(1, sum(1 for _, actual in threshold_rows if actual == "draw")), 2),
             "draw_recall_pct": round(100.0 * sum(1 for (p, actual) in draw_model_rows if actual == "draw" and max(p, key=p.get) == "draw") / max(1, sum(1 for _, actual in draw_model_rows if actual == "draw")), 2),
         },
         "walk_forward_dixon_coles": {
