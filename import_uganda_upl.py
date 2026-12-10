@@ -17,9 +17,9 @@ SOURCE_URL = "https://upl.co.ug/results/"
 OUTPUT = Path("data/uganda_premier_league_results.csv")
 COMPETITION = "UG-UPL"
 COLUMNS = ["date", "competition", "home_team", "away_team", "home_goals", "away_goals"]
-DATE_RE = re.compile(r"\\b(\\d{2}/\\d{2}/\\d{4})\\b")
-SCORE_RE = re.compile(r"\\b(\\d{1,2})\\s*[-–:]\\s*(\\d{1,2})\\b")
-TEAMS_RE = re.compile(r"(.+?)\\s+vs\\s+(.+)", re.IGNORECASE)
+DATE_RE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
+SCORE_RE = re.compile(r"\b(\d{1,2})\s*[-–:]\s*(\d{1,2})\b")
+TEAMS_RE = re.compile(r"(.+?)\s+vs\s+(.+)", re.IGNORECASE)
 
 
 class ResultLinkParser(HTMLParser):
