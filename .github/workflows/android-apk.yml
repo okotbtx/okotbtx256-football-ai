@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/android-apk.yml'
       - 'index.html'
+      - 'app/src/main/res/drawable/ic_launcher.xml'
 
 permissions:
   contents: read
@@ -81,6 +82,7 @@ jobs:
               <application
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:label="Okot Football AI"
+                  android:icon="@drawable/ic_launcher"
                   android:usesCleartextTraffic="false"
                   android:hardwareAccelerated="true">
                   <activity
