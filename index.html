@@ -378,6 +378,7 @@ fetch('./data/predictions.json',{cache:'default'})
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
+fetch('./data/all_sports_statistics.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const records=data&&data.matches?Object.values(data.matches):[];providerStatsByFixture={};records.forEach(item=>{providerStatsByFixture[providerFixtureKey(item)]=item;});render();}).catch(()=>{});
 const loadOptionalData=()=>Promise.all([
  fetch('./data/forebet_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('./data/sofascore_comparison.json',{cache:'default'}).then(r=>r.ok?r.json():null).catch(()=>null),
