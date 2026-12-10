@@ -23,8 +23,12 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tab{min-height:58px;padding:9px 6px}.match{padding:13px}.team{font-size:14px}}
 .comparison{background:linear-gradient(145deg,#102536,#0b1c29);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.comparison h3{margin:0 0 10px;font-size:16px}.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.comparison-metric{background:#091824;border:1px solid #1b3446;border-radius:10px;padding:10px}.comparison-metric span{display:block;color:var(--muted);font-size:10px}.comparison-metric strong{display:block;font-size:18px;margin-top:3px}.comparison-note{color:var(--muted);font-size:12px;margin-top:10px}.comparison-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.comparison-table th,.comparison-table td{text-align:left;padding:8px 5px;border-bottom:1px solid #1b3446}.comparison-table th{color:#91a7b8;font-weight:600}.confidence-pick{margin-top:11px;padding:10px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px;color:#a5f4ce;font-size:12px}.confidence-pick strong{color:#8df0bd;font-size:15px}.confidence-note{margin-top:8px;color:#91a7b8;font-size:11px}@media(max-width:390px){.comparison-grid{grid-template-columns:1fr 1fr}}.okot-picks{margin-top:11px;padding:11px 12px;border:1px solid #28664f;background:#102d29;border-radius:10px}.okot-picks-title{font-size:11px;font-weight:800;color:#a5f4ce;margin-bottom:8px}.okot-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.okot-pick{background:#091f1c;border:1px solid #285346;border-radius:8px;padding:9px;min-width:0}.okot-pick label{display:block;color:#91b6a7;font-size:10px}.okot-pick strong{display:block;color:#8df0bd;font-size:14px;margin-top:2px}.okot-pick small{display:block;color:#b2c9bf;font-size:10px;margin-top:2px}.okot-picks-note{color:#91a7b8;font-size:10px;margin-top:8px}@media(max-width:390px){.okot-picks-grid{grid-template-columns:1fr 1fr}}
 .detailed-stat-tile{margin-top:12px;border:1px solid #31536a;border-radius:12px;background:linear-gradient(145deg,#0b1d2a,#081722);overflow:hidden}
-.detailed-stat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;background:#102b3b;border-bottom:1px solid #29465a}
+.detailed-stat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;background:#102b3b;border-bottom:1px solid #29465a}
 .detailed-stat-head strong{font-size:13px;color:#b9f2dc}.detailed-stat-head span{font-size:10px;color:#9bb2c1}
+.detailed-stat-toggle{flex:0 0 auto;border:1px solid #376c65;background:#0b2230;color:#a5f4ce;border-radius:8px;padding:6px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.detailed-stat-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.detailed-stat-tile.is-collapsed .detailed-stat-head{border-bottom:0}
+.detailed-stat-tile.is-collapsed .detailed-stat-scroll{display:none}
 .detailed-stat-scroll{max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;scrollbar-width:thin;scrollbar-color:#47766e #0a1b27}
 .detailed-stat-scroll::-webkit-scrollbar{width:6px}.detailed-stat-scroll::-webkit-scrollbar-thumb{background:#47766e;border-radius:8px}
 .detailed-stat-section{margin:0 0 12px}.detailed-stat-section:last-child{margin-bottom:0}
@@ -238,8 +242,18 @@ function buildDetailedStats(m){
  const tile=document.createElement('section');tile.className='detailed-stat-tile';
  const head=document.createElement('div');head.className='detailed-stat-head';
  const title=document.createElement('strong');title.textContent='▤ Full match statistics';
- const hint=document.createElement('span');hint.textContent='Scroll for details ↓';head.append(title,hint);
+ const hint=document.createElement('span');hint.textContent='Scroll for details';
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='detailed-stat-toggle';toggle.textContent='Minimise';
+ toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Minimise full match statistics');
+ head.append(title,hint,toggle);
  const scroll=document.createElement('div');scroll.className='detailed-stat-scroll';
+ toggle.addEventListener('click',()=>{
+  const collapsed=tile.classList.toggle('is-collapsed');
+  toggle.textContent=collapsed?'Expand':'Minimise';
+  toggle.setAttribute('aria-expanded',String(!collapsed));
+  toggle.setAttribute('aria-label',(collapsed?'Expand':'Minimise')+' full match statistics');
+  hint.textContent=collapsed?'Details hidden':'Scroll for details';
+ });
  const show=value=>{if(value===null||value===undefined||value==='')return 'Unavailable';if(Array.isArray(value))return value.map(x=>typeof x==='object'?(x.name||x.player||JSON.stringify(x)):String(x)).join(', ');if(typeof value==='object')return value.name||value.player||JSON.stringify(value);return String(value);};
  const read=(obj,key)=>{const v=obj&&obj[key];return v===undefined||v===null||v===''?null:v;};
  const groups=[
