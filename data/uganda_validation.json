@@ -149,7 +149,7 @@
     },
     "threshold_tuned_classifier": {
       "evaluated_matches": 68,
-      "accuracy_pct": 54.41,
+      "accuracy_pct": 26.47,
       "multiclass_brier_score": 0.20117,
       "log_loss": 1.01088,
       "actual_outcomes": {
@@ -158,15 +158,18 @@
         "away": 20
       },
       "predicted_outcomes": {
-        "home": 40,
-        "away": 28
-      }
+        "home": 12,
+        "away": 1,
+        "draw": 55
+      },
+      "draw_recall_pct": 66.67,
+      "draw_precision_pct": 21.82
     },
     "threshold_selection": "Draw-probability threshold selected by draw F1 on prior out-of-fold classifier predictions only",
     "threshold_min": 0.12,
     "threshold_max": 0.3,
     "threshold_mean": 0.165,
-    "threshold_draw_recall_pct": 0.0,
+    "threshold_draw_recall_pct": 66.67,
     "draw_recall_pct": 0.0
   },
   "walk_forward_dixon_coles": {
