@@ -299,7 +299,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
 fetch('./data/predictions.json',{cache:'default'})
  .then(r=>{if(!r.ok)throw new Error('Predictions HTTP '+r.status);return r.json();})
  .then(data=>{
-  all=Array.isArray(data.predictions)?data.predictions:[];
+  all=(Array.isArray(data.predictions)?data.predictions:[]).filter(m=>m.status!=='fixture_only');
   $('totalStat').textContent=all.length.toLocaleString();
   $('trainingStat').textContent=Number(data.training_matches||0).toLocaleString();
   $('updatedStat').textContent=data.generated_at?new Date(data.generated_at).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—';
