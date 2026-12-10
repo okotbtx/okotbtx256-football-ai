@@ -133,8 +133,8 @@ function renderPlayed(){
    [['BTTS Yes',m.btts_yes],['BTTS No',m.btts_yes===''||m.btts_yes===undefined?'':100-Number(m.btts_yes)]]
   ];
   const okotPicks=hasPrediction?predictionGroups.map(group=>group.map(([label,value])=>({label,probability:Number(value)})).filter(p=>Number.isFinite(p.probability)&&p.probability>0&&p.probability<=100).sort((a,b)=>b.probability-a.probability)[0]).filter(Boolean).sort((a,b)=>b.probability-a.probability).slice(0,2):[];
-  const card=document.createElement('article');card.className='match';
-  const collapse=document.createElement('button');collapse.type='button';collapse.className='prediction-toggle';collapse.textContent='Minimise prediction';collapse.setAttribute('aria-expanded','true');collapse.setAttribute('aria-label','Minimise match prediction details');
+  const card=document.createElement('article');card.className='match prediction-collapsed';
+  const collapse=document.createElement('button');collapse.type='button';collapse.className='prediction-toggle';collapse.textContent='Expand prediction';collapse.setAttribute('aria-expanded','false');collapse.setAttribute('aria-label','Expand match prediction details');
   collapse.addEventListener('click',()=>{const isCollapsed=card.classList.toggle('prediction-collapsed');collapse.textContent=isCollapsed?'Expand prediction':'Minimise prediction';collapse.setAttribute('aria-expanded',String(!isCollapsed));collapse.setAttribute('aria-label',(isCollapsed?'Expand':'Minimise')+' match prediction details');});
   card.append(collapse);
   const top=document.createElement('div');top.className='match-top';
@@ -208,8 +208,8 @@ function render(){
   return;
  }
  for(const m of rows.slice(0,visibleLimit)){
-  const card=document.createElement('article');card.className='match';
-  const collapse=document.createElement('button');collapse.type='button';collapse.className='prediction-toggle';collapse.textContent='Minimise prediction';collapse.setAttribute('aria-expanded','true');collapse.setAttribute('aria-label','Minimise match prediction details');
+  const card=document.createElement('article');card.className='match prediction-collapsed';
+  const collapse=document.createElement('button');collapse.type='button';collapse.className='prediction-toggle';collapse.textContent='Expand prediction';collapse.setAttribute('aria-expanded','false');collapse.setAttribute('aria-label','Expand match prediction details');
   collapse.addEventListener('click',()=>{const isCollapsed=card.classList.toggle('prediction-collapsed');collapse.textContent=isCollapsed?'Expand prediction':'Minimise prediction';collapse.setAttribute('aria-expanded',String(!isCollapsed));collapse.setAttribute('aria-label',(isCollapsed?'Expand':'Minimise')+' match prediction details');});
   card.append(collapse);
   const top=document.createElement('div');top.className='match-top';
