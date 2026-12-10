@@ -352,25 +352,9 @@ def predict():
             continue
 
         competition = (match.get("competition") or "").strip()
-        # Domestic Ugandan competitions are listed even when no trustworthy
-        # historical results are available for their clubs. Do not fabricate
-        # probabilities from unrelated leagues; show the fixture without odds.
-        if competition.startswith("UG-"):
-            predictions.append({
-                "date": fixture_date.isoformat(),
-                "competition": competition,
-                "home_team": home,
-                "away_team": away,
-                "home_win": None, "draw": None, "away_win": None,
-                "over_2_5": None, "under_2_5": None,
-                "btts_yes": None, "btts_no": None,
-                "home_xg": None, "away_xg": None,
-                "most_likely_score": None,
-                "status": "fixture_only",
-                "model": "Fixture listing; insufficient verified local match history for a forecast",
-            })
-            skipped += 1
-            continue
+        # Use a verified global fallback for any competition when both clubs
+        # have sufficient historical results. If not, retain the fixture with
+        # an explicit no-forecast status rather than fabricating probabilities.
         if competition:
             if competition not in competition_cache:
                 competition_cache[competition] = build_team_stats(
@@ -394,6 +378,20 @@ def predict():
 
         if (home not in stats or away not in stats
                 or min(stats[home]["played"], stats[away]["played"]) < MIN_TEAM_MATCHES):
+            predictions.append({
+                "date": fixture_date.isoformat(),
+                "competition": competition,
+                "home_team": home,
+                "away_team": away,
+                "home_win": None, "draw": None, "away_win": None,
+                "over_2_5": None, "under_2_5": None,
+                "btts_yes": None, "btts_no": None,
+                "home_xg": None, "away_xg": None,
+                "most_likely_score": None,
+                "status": "fixture_only",
+                "statistics_source": "No verified team-level historical results",
+                "model": "Fixture listing; forecast withheld until both teams have sufficient verified history",
+            })
             skipped += 1
             continue
         elo_ratings = elo_snapshots.get(fixture_date, {})
