@@ -190,6 +190,44 @@ def apply_draw_threshold(probabilities, threshold):
     }
 
 
+
+def summarize_threshold_rows(rows):
+    """Score draw-threshold decisions while retaining untouched probabilities for proper scores."""
+    if not rows:
+        return {"evaluated_matches": 0}
+    correct = 0
+    brier = log_loss = 0.0
+    actual_counts, predicted_counts = Counter(), Counter()
+    true_draw_predictions = 0
+    for probabilities, actual, threshold in rows:
+        predicted = (
+            "draw" if probabilities["draw"] >= threshold
+            else max(("home", "away"), key=lambda label: probabilities[label])
+        )
+        correct += int(predicted == actual)
+        actual_counts[actual] += 1
+        predicted_counts[predicted] += 1
+        if predicted == "draw" and actual == "draw":
+            true_draw_predictions += 1
+        brier += sum(
+            (probabilities[label] - (1.0 if label == actual else 0.0)) ** 2
+            for label in ("home", "draw", "away")
+        ) / 3.0
+        log_loss -= math.log(max(1e-15, probabilities[actual]))
+    count = len(rows)
+    draw_actuals = actual_counts["draw"]
+    return {
+        "evaluated_matches": count,
+        "accuracy_pct": round(100.0 * correct / count, 2),
+        "multiclass_brier_score": round(brier / count, 5),
+        "log_loss": round(log_loss / count, 5),
+        "actual_outcomes": dict(actual_counts),
+        "predicted_outcomes": dict(predicted_counts),
+        "draw_recall_pct": round(100.0 * true_draw_predictions / max(1, draw_actuals), 2),
+        "draw_precision_pct": round(100.0 * true_draw_predictions / max(1, predicted_counts["draw"]), 2),
+    }
+
+
 def summarize_rows(rows):
     if not rows:
         return {"evaluated_matches": 0}
@@ -337,8 +375,7 @@ def main():
             )
             draw_model_rows.append((candidate_probs, actual))
             threshold = select_draw_threshold(threshold_history)
-            thresholded = apply_draw_threshold(candidate_probs, threshold)
-            threshold_rows.append((thresholded, actual))
+            threshold_rows.append((candidate_probs, actual, threshold))
             selected_thresholds.append(threshold)
             threshold_history.append((candidate_probs, actual))
         draw_model_history.append((features, int(actual == "draw")))
@@ -452,12 +489,12 @@ def main():
             "warmup_matches": 20,
             "baseline_same_holdout": summarize_rows(probability_rows[20:]),
             "draw_classifier": summarize_rows(draw_model_rows),
-            "threshold_tuned_classifier": summarize_rows(threshold_rows),
+            "threshold_tuned_classifier": summarize_threshold_rows(threshold_rows),
             "threshold_selection": "Draw-probability threshold selected by draw F1 on prior out-of-fold classifier predictions only",
             "threshold_min": round(min(selected_thresholds), 3) if selected_thresholds else None,
             "threshold_max": round(max(selected_thresholds), 3) if selected_thresholds else None,
             "threshold_mean": round(sum(selected_thresholds) / len(selected_thresholds), 3) if selected_thresholds else None,
-            "threshold_draw_recall_pct": round(100.0 * sum(1 for p, actual in threshold_rows if actual == "draw" and max(p, key=p.get) == "draw") / max(1, sum(1 for _, actual in threshold_rows if actual == "draw")), 2),
+            "threshold_draw_recall_pct": summarize_threshold_rows(threshold_rows)["draw_recall_pct"],
             "draw_recall_pct": round(100.0 * sum(1 for (p, actual) in draw_model_rows if actual == "draw" and max(p, key=p.get) == "draw") / max(1, sum(1 for _, actual in draw_model_rows if actual == "draw")), 2),
         },
         "walk_forward_dixon_coles": {
