@@ -198,6 +198,12 @@ jobs:
           }
           EOF
 
+      - name: Restore stable Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: okot-android-debug-keystore-v1
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
