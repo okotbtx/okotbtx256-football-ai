@@ -85,7 +85,7 @@ footer{padding:32px 0 24px;text-align:center;color:#7890a1;font-size:11px}footer
 const $=id=>document.getElementById(id),matchesEl=$('matches'),searchEl=$('search'),competitionEl=$('competition');
 window.addEventListener('error',event=>{const message=event.message||'Unknown JavaScript error';matchesEl.innerHTML='<div class="error">Dashboard script error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Script error';});
 window.addEventListener('unhandledrejection',event=>{const reason=event.reason;const message=reason&&reason.message?reason.message:String(reason||'Unknown loading error');matchesEl.innerHTML='<div class="error">Dashboard loading error: '+String(message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div>';$('countLabel').textContent='Loading error';});
-let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[];
+let all=[],played=[],filter='all',generatedAt=null,forebetReport=null,sofascoreReport=null,forebetRows=[],sofascoreRows=[],betpawaOdds={};
 const pct=v=>(v===null||v===undefined||v==='')?'—':(Number.isFinite(Number(v))?Number(v).toFixed(1)+'%':'—');
 const valueMarketFields=[['Home win','home_win'],['Draw','draw'],['Away win','away_win'],['Over 2.5','over_2_5'],['Under 2.5','under_2_5'],['BTTS Yes','btts_yes'],['BTTS No','btts_no']];
 let savedValueChecks={};
@@ -101,21 +101,30 @@ function updateValueResult(panel){
  result.className='value-result '+(edge>2?'good':edge< -2?'bad':'');
  result.innerHTML='<strong>'+status+'</strong> · Fair odds: '+fair.toFixed(2)+' · Estimated edge: '+(edge>0?'+':'')+edge.toFixed(1)+'%';
 }
+function getAutoOdds(m){return betpawaOdds.matches?.find(o=>o.date===m.date&&normalizeTeam(o.home_team)===normalizeTeam(m.home_team)&&normalizeTeam(o.away_team)===normalizeTeam(m.away_team))||null;}
+function normalizeTeam(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/\\b(fc|sc|afc|cf|club)\\b/g,'').replace(/[^a-z0-9]/g,'');}
 function createValueChecker(m){
+ const auto=getAutoOdds(m);
  const options=valueMarketFields.filter(([label,key])=>m[key]!==null&&m[key]!==undefined&&m[key]!==''&&Number.isFinite(Number(m[key]))&&Number(m[key])>0);
  if(!options.length)return null;
  const key=valueCheckKey(m),saved=savedValueChecks[key]||{};
  const panel=document.createElement('section');panel.className='value-checker';panel.dataset.valueKey=key;
- const title=document.createElement('div');title.className='value-title';title.textContent='VALUE BET CHECKER';
+ const title=document.createElement('div');title.className='value-title';title.textContent='BETPAWA UGANDA · VALUE BET CHECKER';
  const controls=document.createElement('div');controls.className='value-controls';
  const select=document.createElement('select');select.className='value-market';select.setAttribute('aria-label','Select betting market');
  options.forEach(([label,field])=>{const option=document.createElement('option');option.value=field;option.textContent=label+' · '+Number(m[field]).toFixed(1)+'%';option.dataset.probability=m[field];select.append(option);});
  if(options.some(([,field])=>field===saved.market))select.value=saved.market;
- const odds=document.createElement('input');odds.className='bookmaker-odds';odds.type='number';odds.min='1.01';odds.step='0.01';odds.inputMode='decimal';odds.placeholder='Bookmaker odds';odds.setAttribute('aria-label','Bookmaker decimal odds');odds.value=saved.odds||'';
+ const odds=document.createElement('input');odds.className='bookmaker-odds';odds.type='number';odds.min='1.01';odds.step='0.01';odds.inputMode='decimal';odds.placeholder='BetPawa decimal odds';odds.setAttribute('aria-label','BetPawa Uganda decimal odds');
+ const autoStatus=document.createElement('div');autoStatus.className='value-result';
+ function fillAuto(){const field=select.value;const price=auto?.odds?.[field];if(price&&Number(price)>1){odds.value=Number(price).toFixed(2);odds.dataset.auto='true';}else{odds.value=saved.market===field?(saved.odds||''):'';odds.dataset.auto='false';}}
+ if(auto){fillAuto();autoStatus.textContent='Automatic BetPawa price · updated '+(auto.updated_at?new Date(auto.updated_at).toLocaleString():'time unavailable')+'.';}
+ else{odds.value=saved.odds||'';autoStatus.textContent='BetPawa odds unavailable for this match. You can enter the price manually.';}
  controls.append(select,odds);
  const result=document.createElement('div');result.className='value-result';
- const note=document.createElement('div');note.className='value-result';note.textContent='Uses your entered decimal odds. Potential value is not a prediction guarantee.';
- panel.append(title,controls,result,note);updateValueResult(panel);return panel;
+ const note=document.createElement('div');note.className='value-result';note.textContent='Value estimate = model probability × decimal odds − 1. Not a guarantee of profit.';
+ panel.append(title,controls,autoStatus,result,note);
+ select.addEventListener('change',()=>{if(auto){fillAuto();updateValueResult(panel);}saveValueCheck(panel);});
+ updateValueResult(panel);return panel;
 }
 function saveValueCheck(panel){
  const key=panel.dataset.valueKey,market=panel.querySelector('.value-market').value,odds=panel.querySelector('.bookmaker-odds').value;
@@ -250,6 +259,7 @@ fetch('./data/predictions.json',{cache:'no-store'})
  })
  .catch(err=>{matchesEl.innerHTML='<div class="error">Could not load predictions. Please refresh the page and try again.</div>'; $('countLabel').textContent='Unavailable';console.error(err)});
 
+fetch('./data/odds.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{betpawaOdds=data||{};if(filter!=='compare')render();}).catch(()=>{betpawaOdds={};});
 Promise.all([
  fetch('./data/forebet_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('./data/sofascore_comparison.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
