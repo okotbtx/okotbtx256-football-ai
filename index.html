@@ -312,19 +312,31 @@ function buildDetailedStats(m){
  });
  if(provider.statistics&&provider.statistics.length){
   const section=document.createElement('section');section.className='detailed-stat-section';
-  const heading=document.createElement('h4');heading.textContent='MATCH STATISTICS · SPORTMONKS';section.append(heading);
+  const heading=document.createElement('h4');heading.textContent='MATCH STATISTICS · PITCHAPI';section.append(heading);
   provider.statistics.forEach(item=>{const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=item.type||'Match metric';const home=document.createElement('span');home.textContent=item.home===undefined?'Unavailable':item.home;const away=document.createElement('span');away.textContent=item.away===undefined?'Unavailable':item.away;row.append(label,home,away);section.append(row);});
   scroll.append(section);
  }
  if(provider.missing_players){
   const missing=provider.missing_players;
   if((missing.home&&missing.home.length)||(missing.away&&missing.away.length)){
-   const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='REPORTED MISSING PLAYERS · SPORTMONKS';section.append(heading);
+   const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='REPORTED MISSING PLAYERS';section.append(heading);
    [['Home',missing.home],['Away',missing.away]].forEach(pair=>{const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=pair[0]+' absentees';const value=document.createElement('span');value.style.gridColumn='span 2';value.textContent=show(pair[1]||[]);row.append(label,value);section.append(row);});scroll.append(section);
   }
  }
+ if(provider.home_lineup||provider.away_lineup){
+  const section=document.createElement('section');section.className='detailed-stat-section';
+  const heading=document.createElement('h4');heading.textContent='STARTING LINE-UPS · PITCHAPI';section.append(heading);
+  [['Home',provider.home_lineup],['Away',provider.away_lineup]].forEach(([side,lineup])=>{
+   if(!lineup)return;
+   const row=document.createElement('div');row.className='detailed-stat-row';
+   const label=document.createElement('span');label.textContent=side+' · '+(lineup.formation||'Formation unavailable')+' · '+(lineup.confirmed?'Confirmed':'Predicted');
+   const value=document.createElement('span');value.style.gridColumn='span 2';value.textContent=show(lineup.starters||[]);
+   row.append(label,value);section.append(row);
+  });
+  scroll.append(section);
+ }
  if(provider.venue||provider.referee||provider.status){
-  const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='MATCH DETAILS · SPORTMONKS';section.append(heading);
+  const section=document.createElement('section');section.className='detailed-stat-section';const heading=document.createElement('h4');heading.textContent='MATCH DETAILS · PITCHAPI';section.append(heading);
   [['Venue',provider.venue],['Referee',provider.referee],['Status',provider.status]].forEach(pair=>{if(!pair[1])return;const row=document.createElement('div');row.className='detailed-stat-row';const label=document.createElement('span');label.textContent=pair[0];const value=document.createElement('span');value.style.gridColumn='span 2';value.textContent=show(pair[1]);row.append(label,value);section.append(row);});scroll.append(section);
  }
  const source=document.createElement('div');source.className='detailed-stat-note';
