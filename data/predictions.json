@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T10:08:06.974665+00:00",
+  "generated_at": "2026-12-10T10:09:15.903094+00:00",
   "model": "Competition-aware recency-weighted venue Poisson with Bayesian shrinkage and Elo",
   "training_matches": 6640,
   "fixtures_considered": 49,
@@ -21,15 +21,15 @@
       "competition": "UG-UPL",
       "home_team": "Blacks Power FC",
       "away_team": "Kataka FC",
-      "home_win": 44.95,
-      "draw": 26.29,
-      "away_win": 28.76,
-      "over_2_5": 46.6,
-      "under_2_5": 53.4,
-      "btts_yes": 50.86,
-      "btts_no": 49.14,
-      "home_xg": 1.44,
-      "away_xg": 1.1,
+      "home_win": 43.13,
+      "draw": 26.52,
+      "away_win": 30.35,
+      "over_2_5": 46.37,
+      "under_2_5": 53.63,
+      "btts_yes": 50.99,
+      "btts_no": 49.01,
+      "home_xg": 1.4,
+      "away_xg": 1.13,
       "most_likely_score": "1-1",
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
@@ -54,15 +54,15 @@
       "competition": "UG-UPL",
       "home_team": "Lugazi FC",
       "away_team": "UPDF FC",
-      "home_win": 28.97,
-      "draw": 30.86,
-      "away_win": 40.17,
-      "over_2_5": 31.6,
-      "under_2_5": 68.4,
-      "btts_yes": 38.9,
-      "btts_no": 61.1,
-      "home_xg": 0.88,
-      "away_xg": 1.09,
+      "home_win": 30.1,
+      "draw": 30.99,
+      "away_win": 38.91,
+      "over_2_5": 31.48,
+      "under_2_5": 68.52,
+      "btts_yes": 38.96,
+      "btts_no": 61.04,
+      "home_xg": 0.9,
+      "away_xg": 1.07,
       "most_likely_score": "0-1",
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
@@ -87,15 +87,15 @@
       "competition": "UG-UPL",
       "home_team": "Vipers SC",
       "away_team": "KCCA FC",
-      "home_win": 34.03,
-      "draw": 33.39,
-      "away_win": 32.58,
-      "over_2_5": 25.74,
-      "under_2_5": 74.26,
+      "home_win": 34.73,
+      "draw": 33.37,
+      "away_win": 31.9,
+      "over_2_5": 25.76,
+      "under_2_5": 74.24,
       "btts_yes": 34.12,
       "btts_no": 65.88,
-      "home_xg": 0.89,
-      "away_xg": 0.86,
+      "home_xg": 0.9,
+      "away_xg": 0.85,
       "most_likely_score": "0-0",
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
@@ -319,9 +319,9 @@
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
         "matches": 5,
-        "form": "L-W-D-D-W",
-        "goals_scored_avg": 1.6,
-        "goals_conceded_avg": 1.8,
+        "form": "W-D-D-W-W",
+        "goals_scored_avg": 2.2,
+        "goals_conceded_avg": 0.4,
         "source": "verified results dataset"
       },
       "away_recent_stats": {
@@ -352,9 +352,9 @@
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
         "matches": 5,
-        "form": "L-W-L-D-L",
-        "goals_scored_avg": 1.6,
-        "goals_conceded_avg": 2.4,
+        "form": "W-L-D-L-L",
+        "goals_scored_avg": 1.8,
+        "goals_conceded_avg": 2.0,
         "source": "verified results dataset"
       },
       "away_recent_stats": {
@@ -418,9 +418,9 @@
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
         "matches": 5,
-        "form": "L-L-W-W-L",
+        "form": "L-W-W-L-L",
         "goals_scored_avg": 0.6,
-        "goals_conceded_avg": 1.2,
+        "goals_conceded_avg": 0.6,
         "source": "verified results dataset"
       },
       "away_recent_stats": {
@@ -537,9 +537,9 @@
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
         "matches": 5,
-        "form": "L-W-L-D-L",
-        "goals_scored_avg": 1.6,
-        "goals_conceded_avg": 2.4,
+        "form": "W-L-D-L-L",
+        "goals_scored_avg": 1.8,
+        "goals_conceded_avg": 2.0,
         "source": "verified results dataset"
       },
       "away_recent_stats": {
@@ -843,9 +843,9 @@
       },
       "away_recent_stats": {
         "matches": 5,
-        "form": "L-W-D-D-W",
-        "goals_scored_avg": 1.6,
-        "goals_conceded_avg": 1.8,
+        "form": "W-D-D-W-W",
+        "goals_scored_avg": 2.2,
+        "goals_conceded_avg": 0.4,
         "source": "verified results dataset"
       },
       "statistics_source": "Verified historical match results",
@@ -869,9 +869,9 @@
       "model": "Competition-aware recency-weighted venue Poisson with Elo adjustment",
       "home_recent_stats": {
         "matches": 5,
-        "form": "L-L-W-W-L",
+        "form": "L-W-W-L-L",
         "goals_scored_avg": 0.6,
-        "goals_conceded_avg": 1.2,
+        "goals_conceded_avg": 0.6,
         "source": "verified results dataset"
       },
       "away_recent_stats": {
@@ -1041,9 +1041,9 @@
       },
       "away_recent_stats": {
         "matches": 5,
-        "form": "L-W-L-D-L",
-        "goals_scored_avg": 1.6,
-        "goals_conceded_avg": 2.4,
+        "form": "W-L-D-L-L",
+        "goals_scored_avg": 1.8,
+        "goals_conceded_avg": 2.0,
         "source": "verified results dataset"
       },
       "statistics_source": "Verified historical match results",
@@ -1074,9 +1074,9 @@
       },
       "away_recent_stats": {
         "matches": 5,
-        "form": "L-L-W-W-L",
+        "form": "L-W-W-L-L",
         "goals_scored_avg": 0.6,
-        "goals_conceded_avg": 1.2,
+        "goals_conceded_avg": 0.6,
         "source": "verified results dataset"
       },
       "statistics_source": "Verified historical match results",
