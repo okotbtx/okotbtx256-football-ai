@@ -6,6 +6,7 @@ on:
     paths:
       - 'update_data.py'
       - 'predict.py'
+      - 'update_data.py'
       - 'track_predictions.py'
       - 'data/local_fixtures.csv'
       - 'data/uganda_premier_league_results.csv'
