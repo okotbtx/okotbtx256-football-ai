@@ -7,6 +7,7 @@ on:
       - 'update_data.py'
       - 'predict.py'
       - 'update_data.py'
+      - 'import_scottish_results.py'
       - 'track_predictions.py'
       - 'data/local_fixtures.csv'
       - 'data/uganda_premier_league_results.csv'
@@ -41,6 +42,12 @@ jobs:
 
       - name: Validate paginated fixture importer
         run: python update_data.py --self-test
+
+      - name: Validate Scottish results importer
+        run: python import_scottish_results.py --self-test
+
+      - name: Import Scottish Premiership historical results
+        run: python import_scottish_results.py
 
       - name: Update football data
         env:
