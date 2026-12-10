@@ -31,8 +31,9 @@ def load_results():
     The exact match key includes date, competition, and both team names.
     """
     historical_path = DATA / "historical_results.csv"
+    uganda_path = DATA / "uganda_premier_league_results.csv"
     combined = {}
-    for path in (historical_path, RESULTS):
+    for path in (historical_path, uganda_path, RESULTS):
         for row in read_csv(path):
             match_date = parse_date(row.get("date"))
             home = (row.get("home_team") or "").strip()
