@@ -56,12 +56,26 @@ def parse_archive(html, today=None):
     found = {}
     rejected = {"postponed_or_unplayed": 0, "invalid_or_future": 0, "not_result_link": 0}
 
-    for text in parser.links:
-        date_match = DATE_RE.search(text)
-        score_match = SCORE_RE.search(text)
+    links = parser.links
+    index = 0
+    while index < len(links):
+        date_match = DATE_RE.search(links[index])
         if not date_match:
             rejected["not_result_link"] += 1
+            index += 1
             continue
+
+        # UPL currently renders date, score and team pairing as adjacent links.
+        # Collect this card until the next date link (or three fields).
+        parts = [links[index]]
+        look = index + 1
+        while look < len(links) and len(parts) < 4 and not DATE_RE.search(links[look]):
+            parts.append(links[look])
+            look += 1
+        index = max(index + 1, look)
+        text = " ".join(parts)
+
+        score_match = SCORE_RE.search(text)
         if not score_match:
             rejected["postponed_or_unplayed"] += 1
             continue
